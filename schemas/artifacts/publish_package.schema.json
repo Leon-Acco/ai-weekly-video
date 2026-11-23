@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "publish_package",
+  "type": "object",
+  "required": ["week", "lang", "title", "description", "hashtags"],
+  "properties": {
+    "week": { "type": "string" },
+    "lang": { "enum": ["zh", "en"] },
+    "title": { "type": "string", "maxLength": 100, "description": "标题：有点击理由，不夸大事实" },
+    "description": { "type": "string", "description": "自然语言描述，含本期核心主题关键词" },
+    "hashtags": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string" } },
+    "cover": { "type": "object", "properties": { "path": { "type": "string" }, "headline": { "type": "string" } } },
+    "comment_question": { "type": "string", "description": "评论区讨论问题（真实值得讨论，非求关注）" },
+    "ai_disclosure": { "type": "boolean", "description": "本期是否使用了逼真 AI 生成画面（须按平台要求标注）" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["story", "title", "url"],
+        "properties": {
+          "story": { "enum": ["s1", "s2", "s3"] },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "source_name": { "type": "string" },
+          "date": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

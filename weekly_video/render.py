@@ -1,49 +1,75 @@
 # -*- coding: utf-8 -*-
-"""④ 渲染：生成 HyperFrames 项目（9:16 竖屏）并渲染成 MP4。
+"""render：scene_plan + 品牌 playbook → HyperFrames 项目 → zh/en 双成片。
 
-布局结构（60 秒版）：
-  hook(4s) → overview(5s) → news×3(各~14s) → opinion(7s) → outro(3s)
-视觉规范：黑底 + 科技蓝，全程字幕（重点词放大），图片 Ken Burns 慢推，
-场景直接切换，中文字体用系统 PingFang SC（@font-face local）。
+架构：
+- styles/ai-weekly.yaml（playbook）是视觉唯一事实源 → 编译为 CSS variables 注入所有 composition
+- artifacts/scene_plan.json 决定镜头序列；script.{lang}.json 的 timing 决定段落时长（音频自适应）
+- asset_manifest.json 提供每镜头素材（降级到 text_card 自动适配）
+- 门禁：hyperframes lint → check → render，任一失败即中止（不可跳过）
 """
 from __future__ import annotations
 
 import json
 import logging
+import os
 import shutil
 import subprocess
 from pathlib import Path
+
+import yaml
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger("render")
 
 PROJ_ROOT = Path(__file__).resolve().parent.parent
+PLAYBOOK_PATH = PROJ_ROOT / "styles" / "ai-weekly.yaml"
 
-# 分类标签配色（科技蓝基调 + 语义强调色）
-CATEGORY_COLOR = {
-    "突破": ("#3b82f6", "BREAKTHROUGH"),
-    "产品": ("#22c55e", "PRODUCT"),
-    "商业": ("#f59e0b", "BUSINESS"),
-    "影响": ("#a78bfa", "IMPACT"),
-}
+# 渲染必须用 ego lite（HyperFrames 自带 Chrome 在部分环境启动挂起——已验证的坑）
+EGO_BROWSER = "/Applications/ego lite.app/Contents/MacOS/ego lite"
+
+
+def load_playbook() -> dict:
+    """加载品牌 playbook（视觉/节奏/quality_rules 的唯一事实源）"""
+    with open(PLAYBOOK_PATH, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def css_vars(pb: dict) -> str:
+    """playbook visual_language → CSS custom properties"""
+    vl = pb["visual_language"]
+    return "\n".join(f"    --{k.replace('_', '-')}: {v};" for k, v in {
+        "bg": vl["bg"], "bg-alt": vl["bg_alt"], "surface": vl["surface"],
+        "accent": vl["accent"], "accent-cyan": vl["accent_cyan"],
+        "text-primary": vl["text_primary"], "text-secondary": vl["text_secondary"],
+        "text-dim": vl["text_dim"], "line": vl["line"],
+        "font-zh": pb["typography"]["zh"]["family"],
+        "font-en": pb["typography"]["en"]["family"],
+        "font-brand": pb["typography"]["brand"]["family"],
+    }.items())
+
 
 FONT_FACE = """
-    @font-face {
-      font-family: 'PingFangLocal';
-      src: local('PingFang SC');
-    }
+    @font-face { font-family: 'PingFangLocal'; src: local('PingFang SC'); }
+    @font-face { font-family: 'PingFang SC'; src: local('PingFang SC'); }
+    @font-face { font-family: 'Inter'; src: local('Inter'); }
 """
 
-# 各场景通用底色/文字样式
-BASE_CSS = """
-    #root { position: absolute; inset: 0; background: #0a0e14;
-            font-family: 'PingFangLocal', 'Noto Sans JP', sans-serif; overflow: hidden; }
+
+def base_css(pb: dict, extra: str = "") -> str:
+    """所有 composition 共用的根样式（来自 playbook token）"""
+    return f"""
+    :root {{
+{css_vars(pb)}
+    }}
+    #root {{ position: absolute; inset: 0; background: var(--bg);
+            font-family: var(--font-zh); overflow: hidden; }}
+{extra}
 """
 
 
 def _timeline_js(comp_id: str, tweens: list[str]) -> str:
     """组装场景的 paused GSAP timeline 并注册"""
-    body = "\n      ".join(tweens)
+    body = "\n      ".join(t for t in tweens if t)
     return f"""
     <script>
       const tl = gsap.timeline({{ paused: true }});
@@ -53,228 +79,306 @@ def _timeline_js(comp_id: str, tweens: list[str]) -> str:
 """
 
 
-def scene_hook(text: str) -> str:
-    """钩子场景：大字快闪（0-4s）"""
+def _entry_anim(sel: str, start: float, dur: float = 0.35) -> str:
+    """playbook title_entrance 的标准实现：淡入 + 上移"""
+    return (f'tl.fromTo("{sel}", {{opacity: 0, y: 50}}, '
+            f'{{opacity: 1, y: 0, duration: {dur}, ease: "power3.out"}}, {start});')
+
+
+def _media_element(comp: str, entry: dict, lang: str) -> tuple[str, str, str]:
+    """素材 → (HTML, CSS, ken-burns tween)。无素材返回纯色面。"""
+    path = entry.get("path") if entry else None
+    if not path:
+        return "", "", ""
+    ext = Path(path).suffix
+    src = f"assets/{entry['scene_id']}{ext}"
+    if ext == ".mp4":
+        html = (f'<video id="{comp}-media" class="clip" data-start="0" data-duration="15" '
+                f'src="{src}" autoplay muted loop playsinline></video>')
+        css = (f'#{comp}-media {{ position: absolute; inset: 0; width: 100%; height: 100%; '
+               f'object-fit: cover; }}')
+        return html, css, ""
+    html = (f'<div id="{comp}-mwrap" class="clip" data-start="0" data-duration="15">'
+            f'<img id="{comp}-media" src="{src}" alt=""></div>')
+    css = (f'#{comp}-mwrap {{ position: absolute; inset: 60px; border-radius: 28px; '
+           f'overflow: hidden; }} #{comp}-media {{ width: 100%; height: 100%; '
+           f'object-fit: cover; }}')
+    # playbook ken_burns: 1.12 → 1.0 慢推
+    tween = (f'tl.fromTo("#{comp}-media", {{scale: 1.12}}, '
+             f'{{scale: 1.0, duration: 14, ease: "none"}}, 0);')
+    return html, css, tween
+
+
+def _category_tag(story: dict | None, pb: dict) -> tuple[str, str]:
+    """分类标签 → (中英文字, 颜色)"""
+    if not story:
+        return "", "var(--accent)"
+    cat = story.get("category", "breakthrough")
+    c = pb["categories"].get(cat, pb["categories"]["breakthrough"])
+    return f'{c["zh"]} · {c["en"]}', c["color"]
+
+
+INTRO_CSS = """
+    #bi-logo { position: absolute; top: 700px; width: 100%; text-align: center;
+      font-family: var(--font-brand); font-size: 110px; font-weight: 900;
+      letter-spacing: 6px; color: var(--text-primary); }
+    #bi-tag { position: absolute; top: 860px; width: 100%; text-align: center;
+      font-size: 38px; letter-spacing: 10px; color: var(--accent);
+      font-weight: 700; font-family: var(--font-en); }
+    #bi-vol { position: absolute; top: 990px; width: 100%; text-align: center;
+      font-size: 44px; color: var(--accent-cyan); letter-spacing: 8px; font-weight: 700; }
+    #bi-date { position: absolute; top: 1090px; width: 100%; text-align: center;
+      font-size: 40px; color: var(--text-dim); letter-spacing: 3px; }
+    #bi-line { position: absolute; left: 220px; top: 960px; width: 0; height: 6px;
+      background: var(--accent); }
+"""
+
+
+def comp_brand_intro(pb: dict, project: dict, comp_id: str, dur: float) -> str:
+    """片头：AI WEEKLY + VOL + 日期 + tagline"""
+    d0 = f"{project['week_start'][5:].replace('-', ' / ')} ~ {project['week_end'][5:].replace('-', ' / ')}"
     return f"""<template>
-  <style>{FONT_FACE}
-    {BASE_CSS}
-    #hook-line {{ position: absolute; left: 90px; right: 90px; top: 760px;
-      font-size: 84px; font-weight: 800; color: #f2f5f9; line-height: 1.28;
-      letter-spacing: 2px; }}
-    #hook-brand {{ position: absolute; left: 90px; bottom: 200px;
-      font-size: 34px; letter-spacing: 10px; color: #60a5fa; font-weight: 700; }}
-    #hook-bar {{ position: absolute; left: 0; top: 700px; width: 14px; height: 300px;
-      background: #3b82f6; }}
+  <style>{FONT_FACE}{base_css(pb, INTRO_CSS)}
   </style>
-  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <div id="hook-bar"></div>
-    <div id="hook-line" class="clip" data-start="0.2" data-duration="3.6">{text}</div>
-    <div id="hook-brand" class="clip" data-start="0.6" data-duration="3.2">AI WEEKLY</div>
+  <div id="root" data-composition-id="{comp_id}" data-width="1080" data-height="1920">
+    <div id="bi-logo" class="clip" data-start="0.1" data-duration="{dur - 0.2}">AI WEEKLY</div>
+    <div id="bi-tag" class="clip" data-start="0.4" data-duration="{dur - 0.5}">{pb['identity']['tagline']}</div>
+    <div id="bi-line" class="clip" data-start="0.3" data-duration="{dur - 0.4}"></div>
+    <div id="bi-vol" class="clip" data-start="0.6" data-duration="{dur - 0.7}">VOL. {project['vol']:02d}</div>
+    <div id="bi-date" class="clip" data-start="0.8" data-duration="{dur - 0.9}">{d0}</div>
   </div>
-  {_timeline_js("hook", [
-      'tl.fromTo("#hook-line", {opacity: 0, scale: 1.14, filter: "blur(10px)"}, {opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out"}, 0.2);',
-      'tl.fromTo("#hook-brand", {opacity: 0, x: -40}, {opacity: 1, x: 0, duration: 0.3, ease: "power2.out"}, 0.6);',
-      'tl.fromTo("#hook-bar", {scaleY: 0}, {scaleY: 1, duration: 0.3, ease: "power3.out", transformOrigin: "top"}, 0.2);',
+  {_timeline_js(comp_id, [
+      _entry_anim("#bi-logo", 0.1, 0.4),
+      'tl.fromTo("#bi-line", {width: 0}, {width: 640, duration: 0.5, ease: "power3.inOut"}, 0.3);',
+      _entry_anim("#bi-vol", 0.6, 0.35),
+      'tl.fromTo("#bi-date", {opacity: 0}, {opacity: 1, duration: 0.4}, 0.8);',
   ])}
 </template>
 """
 
 
-def scene_overview(vol: int, date_range: str) -> str:
-    """概览场景：栏目卡 AI WEEKLY · VOL.xx + 日期（4-10s）"""
+OUTRO_CSS = """
+    #bo-wrap { position: absolute; inset: 0; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; }
+    #bo-logo { font-size: 90px; font-weight: 900; color: var(--accent);
+      letter-spacing: 6px; margin-bottom: 50px; font-family: var(--font-brand); }
+    #bo-text { font-size: 56px; color: var(--text-primary); font-weight: 700; }
+"""
+
+
+def comp_brand_outro(pb: dict, text: str, comp_id: str, dur: float) -> str:
+    """片尾：logo + 收束语"""
     return f"""<template>
-  <style>{FONT_FACE}
-    {BASE_CSS}
-    #ov-wrap {{ position: absolute; inset: 0; display: flex;
-      flex-direction: column; justify-content: center; align-items: center; }}
-    #ov-logo {{ font-size: 110px; font-weight: 900; letter-spacing: 6px;
-      color: #f2f5f9; font-family: 'Montserrat', sans-serif; }}
-    #ov-vol {{ font-size: 44px; color: #60a5fa; letter-spacing: 8px;
-      margin-top: 26px; font-weight: 700; }}
-    #ov-date {{ font-size: 40px; color: #94a3b8; margin-top: 60px; letter-spacing: 3px; }}
-    #ov-line {{ width: 0; height: 6px; background: #3b82f6; margin-top: 44px; }}
+  <style>{FONT_FACE}{base_css(pb, OUTRO_CSS)}
   </style>
-  <div id="root" data-composition-id="overview" data-width="1080" data-height="1920">
-    <div id="ov-wrap">
-      <div id="ov-logo" class="clip" data-start="0.1" data-duration="4.6">AI WEEKLY</div>
-      <div id="ov-vol" class="clip" data-start="0.4" data-duration="4.3">VOL. {vol:02d}</div>
-      <div id="ov-line" class="clip" data-start="0.3" data-duration="4.4"></div>
-      <div id="ov-date" class="clip" data-start="0.6" data-duration="4.1">{date_range}</div>
+  <div id="root" data-composition-id="{comp_id}" data-width="1080" data-height="1920">
+    <div id="bo-wrap">
+      <div id="bo-logo" class="clip" data-start="0.1" data-duration="{dur}">AI WEEKLY</div>
+      <div id="bo-text" class="clip" data-start="0.3" data-duration="{dur - 0.3}">{text}</div>
     </div>
   </div>
-  {_timeline_js("overview", [
-      'tl.fromTo("#ov-logo", {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 0.4, ease: "power3.out"}, 0.1);',
-      'tl.fromTo("#ov-vol", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 0.4);',
-      'tl.fromTo("#ov-line", {width: 0}, {width: 640, duration: 0.5, ease: "power3.inOut"}, 0.3);',
-      'tl.fromTo("#ov-date", {opacity: 0}, {opacity: 1, duration: 0.4}, 0.6);',
+  {_timeline_js(comp_id, [
+      'tl.fromTo("#bo-logo", {opacity: 0, scale: 0.85}, {opacity: 1, scale: 1, duration: 0.4, ease: "power3.out"}, 0.1);',
+      'tl.fromTo("#bo-text", {opacity: 0}, {opacity: 1, duration: 0.35}, 0.3);',
   ])}
 </template>
 """
 
 
-def scene_news(idx: int, item: dict, image_rel: str | None, caption: str) -> str:
-    """新闻场景：分类标签 + 配图 Ken Burns + 大标题 + 底部字幕（每条约 14s）"""
-    comp = f"news{idx}"
-    color, cat_en = CATEGORY_COLOR.get(item.get("category", "突破"), CATEGORY_COLOR["突破"])
-    img_tag = (f'<div id="{comp}-imgwrap" class="clip" data-start="0" data-duration="13.8">'
-               f'<img id="{comp}-img" src="{image_rel}" alt=""></div>') if image_rel else ""
-    img_css = (f"#{comp}-imgwrap {{ position: absolute; left: 60px; right: 60px; top: 340px; "
-               f"height: 800px; border-radius: 28px; overflow: hidden; }} "
-               f"#{comp}-img {{ width: 100%; height: 100%; object-fit: cover; }}") if image_rel else ""
-    img_tween = (f'tl.fromTo("#{comp}-img", {{scale: 1.12}}, '
-                 f'{{scale: 1.0, duration: 13.5, ease: "none"}}, 0);') if image_rel else ""
+def comp_content(pb: dict, scene: dict, story: dict | None, asset: dict | None,
+                 cue_text: str | None, lang: str, comp_id: str, dur: float) -> str:
+    """内容场景：text_card / stat_card / product_shot / article_visual / broll / insight_card / comparison"""
+    stype = scene["type"]
+    tag_text, tag_color = _category_tag(story, pb)
+    media_html, media_css, media_tween = _media_element(comp_id, asset, lang)
+    overlay = scene.get("text_overlay") or ""
+    sfx = scene.get("sfx_hint") or "none"
+
+    # 类型专属布局
+    if stype == "stat_card":
+        main_html = (f'<div id="{comp_id}-big" class="clip" data-start="0.2" data-duration="{dur}">'
+                     f'{scene.get("text_overlay") or ""}</div>')
+        main_css = (f'#{comp_id}-big {{ position: absolute; top: 760px; width: 100%; '
+                    f'text-align: center; font-size: 150px; font-weight: 900; '
+                    f'color: var(--accent-cyan); font-family: var(--font-en); }}')
+        main_tween = ('tl.fromTo("#' + comp_id + '-big", {opacity: 0, scale: 1.3}, '
+                      '{opacity: 1, scale: 1, duration: 0.4, ease: "power4.out"}, 0.2);')
+    elif stype == "insight_card":
+        main_html = (f'<div id="{comp_id}-quote" class="clip" data-start="0.1" data-duration="{dur}">"</div>'
+                     f'<div id="{comp_id}-big" class="clip" data-start="0.3" data-duration="{dur}">{overlay}</div>')
+        main_css = (f'#{comp_id}-quote {{ position: absolute; left: 70px; top: 560px; font-size: 180px; '
+                    f'color: var(--accent); line-height: 1; }} '
+                    f'#{comp_id}-big {{ position: absolute; left: 90px; right: 90px; top: 820px; '
+                    f'font-size: 62px; font-weight: 700; color: var(--text-primary); line-height: 1.45; }}')
+        main_tween = _entry_anim(f"#{comp_id}-big", 0.3, 0.45)
+    else:
+        # text_card / product_shot / article_visual / broll / comparison：标题叠加在媒体上
+        title_y = "1160px" if media_html else "800px"
+        main_html = (f'<div id="{comp_id}-title" class="clip" data-start="0.3" data-duration="{dur}">'
+                     f'{overlay}</div>')
+        main_css = (f'#{comp_id}-title {{ position: absolute; left: 60px; right: 60px; top: {title_y}; '
+                    f'font-size: 58px; font-weight: 800; color: var(--text-primary); line-height: 1.3; '
+                    f'{"text-shadow: 0 4px 24px rgba(10,14,20,0.9);" if media_html else ""}}}')
+        main_tween = _entry_anim(f"#{comp_id}-title", 0.3)
+
+    # 分类标签 + 底部进度条（品牌元素）
+    tag_html = (f'<div id="{comp_id}-tag" class="clip" data-start="0.1" data-duration="{dur}">{tag_text}</div>'
+                if tag_text else "")
+    tag_css = (f'#{comp_id}-tag {{ position: absolute; left: 60px; top: 150px; padding: 14px 32px; '
+               f'border-radius: 14px; color: {tag_color}; border: 3px solid {tag_color}; '
+               f'font-size: 38px; font-weight: 700; letter-spacing: 4px; }}') if tag_text else ""
+    tag_tween = (f'tl.fromTo("#{comp_id}-tag", {{opacity: 0, x: -50}}, {{opacity: 1, x: 0, duration: 0.3, ease: "power2.out"}}, 0.1);'
+                 if tag_text else "")
+    bar_html = (f'<div id="{comp_id}-bar" class="clip" data-start="0" data-duration="{dur}"></div>')
+    bar_css = f'#{comp_id}-bar {{ position: absolute; left: 0; bottom: 0; height: 10px; background: {tag_color}; }}'
+    bar_tween = (f'tl.fromTo("#{comp_id}-bar", {{scaleX: 0}}, {{scaleX: 1, duration: {dur}, ease: "none", '
+                 f'transformOrigin: "left"}}, 0);')
+
+    # 字幕 cue（最多两行，来自 script subtitles）
+    cap_html = cap_css = ""
+    if cue_text:
+        cap_html = (f'<div id="{comp_id}-cap" class="clip" data-start="0.4" data-duration="{dur}" '
+                    f'data-layout-allow-caption-zone>{cue_text}</div>')
+        cap_css = (f'#{comp_id}-cap {{ position: absolute; left: 60px; right: 60px; top: 1560px; '
+                   f'font-size: 34px; color: var(--text-secondary); line-height: 1.5; '
+                   f'background: var(--bg); padding: 8px 16px; border-radius: 12px; }}')
+    else:
+        cap_html = ""
+
     return f"""<template>
-  <style>{FONT_FACE}
-    {BASE_CSS}
-    #{comp}-tag {{ position: absolute; left: 60px; top: 150px; padding: 16px 34px;
-      border-radius: 14px; color: {color}; border: 3px solid {color};
-      font-size: 38px; font-weight: 700; letter-spacing: 4px; }}
-    #{comp}-num {{ position: absolute; right: 60px; top: 130px; font-size: 100px;
-      font-weight: 900; color: #1e293b; font-family: 'Montserrat', sans-serif; }}
-    {img_css}
-    #{comp}-title {{ position: absolute; left: 60px; right: 60px; top: 1200px;
-      font-size: 58px; font-weight: 800; color: #f2f5f9; line-height: 1.3; }}
-    #{comp}-cap {{ position: absolute; left: 60px; right: 60px; top: 1610px;
-      font-size: 34px; color: #cbd5e1; line-height: 1.5; }}
-    #{comp}-cap b {{ color: #60a5fa; font-size: 40px; }}
-    #{comp}-bar {{ position: absolute; left: 0; bottom: 0; height: 10px; background: {color}; }}
+  <style>{FONT_FACE}{base_css(pb, media_css + main_css + tag_css + bar_css + cap_css)}
   </style>
-  <div id="root" data-composition-id="{comp}" data-width="1080" data-height="1920">
-    <div id="{comp}-tag" class="clip" data-start="0.1" data-duration="13.7">{item.get("category", "突破")} · {cat_en}</div>
-    <div id="{comp}-num" class="clip" data-start="0.2" data-duration="13.6">0{idx}</div>
-    {img_tag}
-    <div id="{comp}-title" class="clip" data-start="0.3" data-duration="13.5">{item["title"]}</div>
-    <div id="{comp}-cap" class="clip" data-start="0.5" data-duration="13.3" data-layout-allow-caption-zone>{caption}</div>
-    <div id="{comp}-bar" class="clip" data-start="0" data-duration="14"></div>
+  <div id="root" data-composition-id="{comp_id}" data-width="1080" data-height="1920">
+    {media_html}
+    {tag_html}
+    {main_html}
+    {bar_html}
+    {cap_html}
   </div>
-  {_timeline_js(comp, [
-      f'tl.fromTo("#{comp}-tag", {{opacity: 0, x: -50}}, {{opacity: 1, x: 0, duration: 0.3, ease: "power2.out"}}, 0.1);',
-      f'tl.fromTo("#{comp}-title", {{opacity: 0, y: 50}}, {{opacity: 1, y: 0, duration: 0.35, ease: "power3.out"}}, 0.3);',
-      f'tl.fromTo("#{comp}-cap", {{opacity: 0}}, {{opacity: 1, duration: 0.3}}, 0.5);',
-      f'tl.fromTo("#{comp}-bar", {{scaleX: 0}}, {{scaleX: 1, duration: 13.8, ease: "none", transformOrigin: "left"}}, 0);',
-      img_tween,
+  {_timeline_js(comp_id, [
+      tag_tween,
+      main_tween,
+      bar_tween,
+      media_tween,
+      'tl.fromTo("#' + comp_id + '-cap", {opacity: 0}, {opacity: 1, duration: 0.3}, 0.4);' if cue_text else "",
   ])}
 </template>
 """
 
 
-def scene_opinion(text: str) -> str:
-    """观点场景：引号 + 观点文案（50-57s）"""
-    return f"""<template>
-  <style>{FONT_FACE}
-    {BASE_CSS}
-    #op-quote {{ position: absolute; left: 70px; top: 420px; font-size: 200px;
-      color: #3b82f6; font-family: 'Playfair Display', serif; line-height: 1; }}
-    #op-text {{ position: absolute; left: 90px; right: 90px; top: 720px;
-      font-size: 66px; font-weight: 700; color: #f2f5f9; line-height: 1.45; }}
-    #op-label {{ position: absolute; left: 90px; top: 160px; font-size: 36px;
-      letter-spacing: 8px; color: #60a5fa; font-weight: 700; }}
-  </style>
-  <div id="root" data-composition-id="opinion" data-width="1080" data-height="1920">
-    <div id="op-label" class="clip" data-start="0.1" data-duration="6.7">本周观点 · MY TAKE</div>
-    <div id="op-quote" class="clip" data-start="0.2" data-duration="6.6">"</div>
-    <div id="op-text" class="clip" data-start="0.3" data-duration="6.5">{text}</div>
-  </div>
-  {_timeline_js("opinion", [
-      'tl.fromTo("#op-quote", {opacity: 0, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)"}, 0.2);',
-      'tl.fromTo("#op-text", {opacity: 0, y: 60}, {opacity: 1, y: 0, duration: 0.45, ease: "power3.out"}, 0.3);',
-      'tl.fromTo("#op-label", {opacity: 0, x: -30}, {opacity: 1, x: 0, duration: 0.3}, 0.1);',
-  ])}
-</template>
-"""
+def _highlight_cue(cue: dict) -> str:
+    """字幕 cue → HTML（highlight 词用 accent-cyan 强调）"""
+    text = cue.get("text", "")
+    for kw in (cue.get("highlight") or [])[:2]:
+        if kw and kw in text:
+            text = text.replace(kw, f'<b>{kw}</b>', 1)
+    return text
 
 
-def scene_outro(text: str) -> str:
-    """收尾场景：logo 尾板（57-60s）"""
-    return f"""<template>
-  <style>{FONT_FACE}
-    {BASE_CSS}
-    #ot-wrap {{ position: absolute; inset: 0; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; }}
-    #ot-text {{ font-size: 56px; color: #f2f5f9; font-weight: 700; }}
-    #ot-logo {{ font-size: 90px; font-weight: 900; color: #3b82f6; letter-spacing: 6px;
-      margin-bottom: 50px; font-family: 'Montserrat', sans-serif; }}
-  </style>
-  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
-    <div id="ot-wrap">
-      <div id="ot-logo" class="clip" data-start="0.1" data-duration="2.8">AI WEEKLY</div>
-      <div id="ot-text" class="clip" data-start="0.3" data-duration="2.6">{text}</div>
-    </div>
-  </div>
-  {_timeline_js("outro", [
-      'tl.fromTo("#ot-logo", {opacity: 0, scale: 0.85}, {opacity: 1, scale: 1, duration: 0.4, ease: "power3.out"}, 0.1);',
-      'tl.fromTo("#ot-text", {opacity: 0}, {opacity: 1, duration: 0.35}, 0.3);',
-  ])}
-</template>
-"""
+def _render_project(rdir: Path, out_mp4: Path) -> dict:
+    """lint → check → render（门禁，任一失败即中止）"""
+    for cmd in (["npx", "hyperframes", "lint"], ["npx", "hyperframes", "check"]):
+        r = subprocess.run(cmd, cwd=rdir, capture_output=True, text=True)
+        if r.returncode != 0:
+            log.error(f"{cmd[-1]} 未通过:\n{r.stdout[-1500:]}\n{r.stderr[-500:]}")
+            return {"ok": False, "stage": cmd[-1], "dir": str(rdir)}
+        log.info(f"hyperframes {cmd[-1]} ✓")
+    env = {**os.environ, "PUPPETEER_EXECUTABLE_PATH": EGO_BROWSER}
+    r = subprocess.run(["npx", "hyperframes", "render", ".", "--output", str(out_mp4)],
+                       cwd=rdir, capture_output=True, text=True, timeout=1200, env=env)
+    if r.returncode == 0 and out_mp4.exists():
+        return {"ok": True, "video": str(out_mp4)}
+    log.error(f"渲染失败:\n{r.stdout[-1500:]}\n{r.stderr[-800:]}")
+    return {"ok": False, "stage": "render", "dir": str(rdir)}
 
 
-def hl_caption(text: str, keywords: list[str]) -> str:
-    """字幕文本：关键词放大高亮"""
-    out = text
-    for kw in keywords:
-        if kw and kw in out:
-            out = out.replace(kw, f"<b>{kw}</b>", 1)
-    return out
+def _build_one_language(lang: str, ep_dir: Path, pb: dict, plan: dict,
+                        script: dict, manifest: dict, project: dict) -> dict:
+    """单语言：组装 HyperFrames 项目 → 渲染"""
+    asset_by_scene = {e["scene_id"]: e for e in manifest["entries"]}
+    stories = {}   # s1/s2/s3 → selected story（标签色需要）
+    sel_path = ep_dir / "artifacts" / "selected_news.json"
+    if sel_path.exists():
+        stories = {s["id"]: s for s in json.loads(sel_path.read_text(encoding="utf-8"))["stories"]}
 
-
-def run(out_dir: Path, force: bool = False) -> dict:
-    """主入口：script.json + timing + assets → HyperFrames 项目 → MP4"""
-    script = json.loads((out_dir / "script.json").read_text(encoding="utf-8"))
     timing = script.get("timing") or {}
     if not timing:
-        raise RuntimeError("timing 为空：请先运行 tts 阶段")
-    rdir = out_dir / "render"
-    if rdir.exists() and force:
+        raise RuntimeError("script timing 为空：请先运行 tts 阶段")
+    gap = float(pb["audio"].get("gap_seconds", 0.4))
+
+    # 段落时长（timing + gap，末段不加）
+    seg_ids = [s["id"] for s in script["segments"]]
+    seg_dur = {}
+    for i, sid in enumerate(seg_ids):
+        base = timing.get(sid, 6.0)
+        seg_dur[sid] = round(base + (gap if i < len(seg_ids) - 1 else 0.0), 2)
+
+    # 段内镜头时长按 scene.seconds 等比缩放以填满段落（音频自适应）
+    scenes_by_seg: dict[str, list[dict]] = {}
+    for sc in plan["scenes"]:
+        scenes_by_seg.setdefault(sc["seg"], []).append(sc)
+    for sid, scs in scenes_by_seg.items():
+        total_hint = sum(sc["seconds"] for sc in scs) or 1.0
+        acc = 0.0
+        for sc in scs:
+            sc["_dur"] = round(sc["seconds"] / total_hint * seg_dur.get(sid, 6.0), 2)
+            acc += sc["_dur"]
+        scs[-1]["_dur"] = round(scs[-1]["_dur"] + (seg_dur.get(sid, 6.0) - acc), 2)  # 舍入补偿
+
+    # 项目目录
+    rdir = ep_dir / "renders" / f"hf-{lang}"
+    if rdir.exists():
         shutil.rmtree(rdir)
-    (rdir / "compositions").mkdir(parents=True, exist_ok=True)
-    (rdir / "assets").mkdir(exist_ok=True)
+    (rdir / "compositions").mkdir(parents=True)
+    (rdir / "assets").mkdir()
 
-    # 拷贝媒体素材
-    shutil.copy(out_dir / "narration.mp3", rdir / "assets" / "narration.mp3")
-    for item in script["items"]:
-        img = (item.get("assets") or {}).get("image")
-        if img:
-            ext = Path(img).suffix or ".png"
-            shutil.copy(img, rdir / "assets" / f"{item['id']}{ext}")
+    shutil.copy(ep_dir / "assets" / "audio" / f"narration.{lang}.mp3",
+                rdir / "assets" / "narration.mp3")
+    for e in manifest["entries"]:
+        if e.get("path"):
+            src = ep_dir / e["path"]
+            if src.exists():
+                shutil.copy(src, rdir / "assets" / f"{e['scene_id']}{src.suffix}")
 
-    # 场景顺序与时长（对齐旁白 timing）
-    seq = [("hook", script["hook"]), ("overview", script["overview"])] + \
-          [(f"news{i+1}", it) for i, it in enumerate(script["items"])] + \
-          [("opinion", script["opinion"]), ("outro", script["outro"])]
-    gap = 0.4
+    # 场景 composition + 时间轴挂载
+    cues_by_seg: dict[str, list[dict]] = {}
+    for seg in script["segments"]:
+        cues_by_seg[seg["id"]] = seg.get("subtitles") or []
+
     hosts, cursor = [], 0.0
-    for sid, seg in seq:
-        dur = max(timing.get(seg["id"], 6.0) + gap, 2.0)
-        hosts.append((sid, seg, round(cursor, 2), round(dur, 2)))
-        cursor += dur
+    for seg_id in seg_ids:
+        scs = scenes_by_seg.get(seg_id, [])
+        cues = cues_by_seg.get(seg_id, [])
+        for j, sc in enumerate(scs):
+            comp_id = sc["id"]
+            dur = max(sc["_dur"], 1.0)
+            cue = cues[j % len(cues)] if cues else None
+            cue_text = _highlight_cue(cue) if cue else None
+            story = stories.get(sc["seg"]) if sc["seg"].startswith("s") else None
+            if sc["type"] == "brand_intro":
+                html = comp_brand_intro(pb, project, comp_id, dur)
+            elif sc["type"] == "brand_outro":
+                outro_seg = next(s for s in script["segments"] if s["id"] == "outro")
+                html = comp_brand_outro(pb, outro_seg.get("on_screen") or outro_seg["narration"],
+                                        comp_id, dur)
+            else:
+                html = comp_content(pb, sc, story, asset_by_scene.get(comp_id),
+                                    cue_text, lang, comp_id, dur)
+            (rdir / "compositions" / f"{comp_id}.html").write_text(html, encoding="utf-8")
+            hosts.append((comp_id, round(cursor, 2), dur))
+            cursor += dur
+        # 段落内无镜头（scene_plan 覆盖不全）→ 用黑场 text_card 兜底
+        if not scs:
+            log.warning(f"段落 {seg_id} 在 scene_plan 中无镜头，跳过挂载")
     total = round(cursor, 2)
 
-    # 生成场景文件
-    date_range = script["week"].replace("_", " ~ ").replace("2026-", "").replace("-", " / ")
-    scenes = {
-        "hook": scene_hook(script["hook"]["narration"]),
-        "overview": scene_overview(script.get("vol", 1), date_range),
-        "opinion": scene_opinion(script["opinion"]["narration"]),
-        "outro": scene_outro(script["outro"]["narration"]),
-    }
-    for i, item in enumerate(script["items"]):
-        img = (item.get("assets") or {}).get("image")
-        img_rel = f"assets/{item['id']}{Path(img).suffix}" if img else None
-        cap = hl_caption(item["narration"], item.get("keywords", [])[:2])
-        scenes[f"news{i+1}"] = scene_news(i + 1, item, img_rel, cap)
-    for name, html in scenes.items():
-        (rdir / "compositions" / f"{name}.html").write_text(html, encoding="utf-8")
-
-    # index.html：场景挂载 + 旁白音轨
     mounts = "\n".join(
-        f"""      <div id="{sid}" data-composition-id="{sid}"
-        data-composition-src="compositions/{sid}.html"
+        f"""      <div id="{cid}" data-composition-id="{cid}"
+        data-composition-src="compositions/{cid}.html"
         data-start="{start}" data-duration="{dur}"
         data-track-kind="graphics"
         data-width="1080" data-height="1920"></div>"""
-        for sid, seg, start, dur in hosts
-    )
+        for cid, start, dur in hosts)
     index = f"""<html>
   <head>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
@@ -294,32 +398,33 @@ def run(out_dir: Path, force: bool = False) -> dict:
 </html>
 """
     (rdir / "index.html").write_text(index, encoding="utf-8")
-    log.info(f"HyperFrames 项目已生成 → {rdir}（总长 {total}s，{len(hosts)} 场景）")
+    log.info(f"[{lang}] HyperFrames 项目 → {rdir}（总长 {total}s，{len(hosts)} 镜头）")
 
-    # lint + check 门禁
-    for cmd in (["npx", "hyperframes", "lint"], ["npx", "hyperframes", "check"]):
-        r = subprocess.run(cmd, cwd=rdir, capture_output=True, text=True)
-        if r.returncode != 0:
-            log.error(f"{cmd[-1]} 未通过:\n{r.stdout[-1500:]}\n{r.stderr[-500:]}")
-            return {"ok": False, "stage": cmd[-1], "dir": str(rdir)}
-        log.info(f"hyperframes {cmd[-1]} ✓")
+    out_mp4 = ep_dir / "renders" / f"AI-Weekly.{lang}.mp4"
+    result = _render_project(rdir, out_mp4)
+    result["seconds"] = total
+    return result
 
-    # 渲染 MP4（render 命令接收项目文件夹）
-    # 注意：HyperFrames 自带 Chrome 在部分环境下启动挂起，指定 ego lite 浏览器
-    import os
-    env = {**os.environ,
-           "PUPPETEER_EXECUTABLE_PATH": "/Applications/ego lite.app/Contents/MacOS/ego lite"}
-    r = subprocess.run(["npx", "hyperframes", "render", ".",
-                        "--output", "../AI-Weekly.mp4"],
-                       cwd=rdir, capture_output=True, text=True, timeout=1200, env=env)
-    final = out_dir / "AI-Weekly.mp4"
-    if r.returncode == 0 and final.exists():
-        log.info(f"成片 → {final}")
-        return {"ok": True, "video": str(final), "seconds": total}
-    log.error(f"渲染失败:\n{r.stdout[-1500:]}\n{r.stderr[-800:]}")
-    return {"ok": False, "stage": "render", "dir": str(rdir)}
+
+def run_render(ep_dir: Path, force: bool = False) -> dict:
+    """主入口：scene_plan + 双语 script + asset_manifest → zh/en 双成片"""
+    pb = load_playbook()
+    from weekly_video import schemas
+    plan = schemas.read_artifact(ep_dir, "scene_plan.json")
+    manifest = schemas.read_artifact(ep_dir, "asset_manifest.json")
+    project = json.loads((ep_dir / "project.json").read_text(encoding="utf-8"))
+
+    results = {}
+    for lang in ("zh", "en"):
+        script = schemas.read_artifact(ep_dir, f"script.{lang}.json")
+        log.info(f"=== 渲染 [{lang}] ===")
+        results[lang] = _build_one_language(lang, ep_dir, pb, plan, script, manifest, project)
+        if not results[lang]["ok"]:
+            return {"ok": False, "lang": lang, **results[lang]}
+        log.info(f"[{lang}] 成片 → {results[lang]['video']}（{results[lang]['seconds']}s）")
+    return {"ok": True, "languages": results}
 
 
 if __name__ == "__main__":
     import sys
-    print(run(Path(sys.argv[1])))
+    print(run_render(Path(sys.argv[1])))

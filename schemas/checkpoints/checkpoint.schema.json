@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "checkpoint",
+  "type": "object",
+  "required": ["stage", "status", "updated_at"],
+  "properties": {
+    "stage": { "type": "string" },
+    "status": { "enum": ["in_progress", "awaiting_human", "completed", "failed"] },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "human_approved": { "type": ["boolean", "null"] },
+    "approved_by": { "type": ["string", "null"] },
+    "artifacts": {
+      "type": "array",
+      "description": "本阶段产出的 canonical artifact 文件名",
+      "items": { "type": "string" }
+    },
+    "partial_progress": {
+      "type": ["object", "null"],
+      "description": "阶段内恢复点：如 completed_segment_ids / completed_scene_ids / completed_story_ids",
+      "additionalProperties": true
+    },
+    "notes": { "type": ["string", "null"] },
+    "error": { "type": ["string", "null"] }
+  }
+}

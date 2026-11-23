@@ -10,6 +10,9 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "pyyaml>=6.0",
     "yt-dlp>=2025.1.1",
+    "feedparser>=6.0",
+    "jsonschema>=4.20",
+    "pillow>=10.0",
 ]
 
 [tool.uv.sources]

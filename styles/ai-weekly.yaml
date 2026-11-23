@@ -1,0 +1,89 @@
+# AI WEEKLY 品牌 playbook：视觉/声音/节奏的唯一事实源
+# render.py 读取本文件编译为 CSS variables；reviewer 按 quality_rules 硬约束检查
+version: 1.0.0
+series: ai-weekly
+
+identity:
+  name: AI WEEKLY
+  tagline: THE FUTURE, IN 60 SECONDS.
+  mood: 科技纪录片 + 国际科技媒体
+  canvas: { width: 1080, height: 1920, fps: 30 }
+
+visual_language:
+  bg: "#0a0e14"            # 主底色
+  bg_alt: "#111827"
+  surface: "#1e293b"       # 卡片/底衬
+  accent: "#3b82f6"        # 科技蓝（品牌主色）
+  accent_cyan: "#22d3ee"   # 高亮青（重点词/数字）
+  text_primary: "#f2f5f9"
+  text_secondary: "#cbd5e1"
+  text_dim: "#64748b"
+  line: "#1e293b"
+
+categories:                 # 栏目分类标签（中英对照 + 语义色）
+  breakthrough: { en: BREAKTHROUGH, zh: 突破, color: "#3b82f6" }
+  agents:       { en: AGENTS,     zh: 智能体, color: "#22c55e" }
+  tools:        { en: TOOLS,      zh: 工具, color: "#f59e0b" }
+  business:     { en: BUSINESS,   zh: 商业, color: "#a78bfa" }
+  future:       { en: FUTURE,     zh: 未来, color: "#f472b6" }
+
+value_tags: [BREAKTHROUGH, PRODUCTIVITY, OPPORTUNITY, IMPACT]
+
+typography:
+  zh: { family: "'PingFangLocal', 'PingFang SC', sans-serif", weight_title: 800, weight_body: 700 }
+  en: { family: "'Inter', 'Helvetica Neue', Arial, sans-serif", weight_title: 800, weight_body: 700 }
+  brand: { family: "'Inter', 'Montserrat', sans-serif", weight: 900, letter_spacing: "6px" }
+  subtitle:
+    color: "#ffffff"
+    highlight_color: "#22d3ee"
+    max_lines: 2
+    en_words_per_line: [5, 8]      # 每行 5~8 词
+    zh_chars_per_line: [10, 16]
+    position: "画面中下部安全区（top 72%~80%）"
+    bg_when_needed: "rgba(10,14,20,0.55)"
+    animation: "轻微淡入 + 关键词强调；禁止逐词跳动"
+
+motion:
+  transitions_whitelist: [cut, fade, slide_up]   # 转场白名单，禁用花哨转场
+  pacing_rules:
+    min_scene_hold_seconds: 1.0
+    product_shot_max_seconds: 6.0
+    stat_card_max_seconds: 2.5
+  ken_burns: { scale_from: 1.12, scale_to: 1.0, ease: "none" }
+  title_entrance: "fromTo opacity 0→1, y 50→0, 0.35s power3.out"
+  bar_entrance: "scaleY/scaleX 0→1, 0.3s power3.out"
+
+audio:
+  voice:                      # 结构化词表（OmniVoice 不支持自由文本 instruct）
+    zh:
+      instruct: "女，青年，中音调"
+      language: "chinese"
+      speed: 1.05
+    en:
+      instruct: "female, young adult, american accent, moderate pitch"
+      language: "english"
+      speed: 1.0
+  loudnorm: true
+  gap_seconds: 0.4
+  music_layers:                    # 音乐分层（占位说明；音源后续接入）
+    - { layer: "ambience_low", usage: "开场建立气氛" }
+    - { layer: "electronic_beat", usage: "新闻主体" }
+    - { layer: "impact_hits", usage: "标题/关键数据出现" }
+    - { layer: "mechanical_ui", usage: "产品操作/界面切换" }
+  rule: "人声永远优先于背景音乐；重点新闻处音乐适当让位停顿"
+
+brand_elements:
+  intro: "AI WEEKLY logo + VOL.xx + 日期（蓝线展开）"
+  outro: "AI WEEKLY logo + SEE YOU NEXT WEEK. / 下期见"
+  corner_bug: "左下 AI WEEKLY 小标（新闻段常驻）"
+  progress_bar: "底部 6px 分类色进度条"
+
+quality_rules:               # reviewer 硬约束
+  - "可信度 <60 分的新闻禁入；无可靠来源不得上视频"
+  - "画面上的数字必须与 script/selected_news 一致，且能在 digest 追溯"
+  - "不伪造产品界面；概念演示不得说成已上线功能"
+  - "逼真 AI 生成画面必须标注 AI-GENERATED"
+  - "成片总长 55~65 秒"
+  - "字幕 ≤2 行；en 每行 5~8 词；zh 每行 10~16 字"
+  - "宁缺毋滥：只有 2 条重要新闻时只讲 2 条"
+  - "渲染前 hyperframes lint/check 必须通过，不得跳过"

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "script",
+  "type": "object",
+  "required": ["week", "lang", "segments"],
+  "properties": {
+    "week": { "type": "string" },
+    "lang": { "enum": ["zh", "en"] },
+    "theme_headline": { "type": "string" },
+    "segments": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "narration", "subtitles"],
+        "properties": {
+          "id": { "enum": ["hook", "intro", "s1", "s2", "s3", "insight", "outro"] },
+          "kind": { "enum": ["hook", "intro", "story", "insight", "outro"] },
+          "story_ref": { "enum": ["s1", "s2", "s3", null] },
+          "narration": { "type": "string", "description": "配音稿（zh ≤58 字/段；en 总词数 115~135）" },
+          "subtitles": {
+            "type": "array",
+            "description": "屏幕字幕 cue，按出现顺序（outro 可为空，用 on_screen）",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string", "maxLength": 80 },
+                "highlight": { "type": "array", "items": { "type": "string" }, "description": "高亮词（科技蓝强调）" },
+                "stat": { "type": ["string", "null"], "description": "大字号数字展示（如有）" }
+              }
+            }
+          },
+          "on_screen": { "type": "string", "description": "固定画面文字（标题/标签等）" }
+        }
+      }
+    },
+    "insight_statement": { "type": "string", "description": "本期观点（必须是有立场的判断，非新闻复述）" },
+    "total_word_count": { "type": "integer" }
+  }
+}

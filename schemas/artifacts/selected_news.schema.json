@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "selected_news",
+  "type": "object",
+  "required": ["week", "theme", "stories"],
+  "properties": {
+    "week": { "type": "string" },
+    "theme": {
+      "type": "object",
+      "required": ["headline", "one_liner"],
+      "properties": {
+        "headline": { "type": "string", "description": "本期主题，英文大写短语，如 THE RISE OF AI AGENTS", "maxLength": 60 },
+        "one_liner": { "type": "string", "description": "一句话主题陈述（中英双语字段各一）" },
+        "one_liner_en": { "type": "string" }
+      }
+    },
+    "stories": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "category", "candidate_ids", "title", "title_en", "facts", "impact", "scores"],
+        "properties": {
+          "id": { "enum": ["s1", "s2", "s3"] },
+          "role": { "enum": ["lead", "product", "trend"], "description": "1+1+1：主新闻/产品新闻/趋势新闻" },
+          "category": { "enum": ["breakthrough", "agents", "tools", "business", "future"] },
+          "value_tag": { "enum": ["BREAKTHROUGH", "PRODUCTIVITY", "OPPORTUNITY", "IMPACT"] },
+          "candidate_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "title": { "type": "string", "description": "中文标题（口语可念）" },
+          "title_en": { "type": "string" },
+          "facts": {
+            "type": "array",
+            "minItems": 2,
+            "description": "经核验的事实列表，每条须可追溯到 digest 候选",
+            "items": { "type": "string" }
+          },
+          "demo": { "type": ["string", "null"], "description": "可演示/可展示的内容描述（无则 null）" },
+          "impact": { "type": "string", "description": "对普通人的影响（Emotional ROI）" },
+          "source_urls": { "type": "array", "items": { "type": "string", "format": "uri" } },
+          "scores": {
+            "type": "object",
+            "required": ["impact", "novelty", "visual", "interest", "utility", "credibility", "total"],
+            "properties": {
+              "impact": { "type": "integer", "minimum": 0, "maximum": 25 },
+              "novelty": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "visual": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "interest": { "type": "integer", "minimum": 0, "maximum": 15 },
+              "utility": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "credibility": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "total": { "type": "integer", "minimum": 60, "maximum": 100 }
+            }
+          },
+          "rationale": { "type": "string", "description": "入选理由（同步进 decision_log）" }
+        }
+      }
+    },
+    "rejected_notable": {
+      "type": "array",
+      "description": "落选的值得注意候选（含落选理由，供人工审核复核）",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "reason"],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

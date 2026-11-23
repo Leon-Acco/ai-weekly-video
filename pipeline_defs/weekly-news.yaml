@@ -1,0 +1,97 @@
+# AI WEEKLY 唯一管线 manifest：阶段契约与审批门
+# agent 按 stages 顺序推进；produces/required_artifacts_in 是阶段间硬契约（schema 校验 fail-fast）
+name: weekly-news
+version: 1.0.0
+category: news-video
+stability: stable
+description: AI WEEKLY 每周 AI 进化报告 —— 双语（zh/en）60 秒 TikTok 栏目
+
+orchestration:
+  mode: executive-producer        # agent 全程主导，人工门处停下
+  max_revisions_per_stage: 3
+  series: ai-weekly
+
+stages:
+  - id: research
+    skill: skills/pipelines/weekly-news/research-director.md
+    produces: news_digest
+    required_artifacts_in: []
+    tools_available: [fetch-digest]
+    review_focus: >
+      覆盖度：官方源/社区源/媒体源三层是否都拉到；日报条目是否完整并入；
+      去重是否正确（跨源重复只保留信息最全一条并合并 provenance）；
+      每条候选的 tier/date/source 字段齐全。
+    success_criteria: news_digest.json 通过 schema 校验，候选 ≥ 15 条
+    human_approval_default: false
+
+  - id: select
+    skill: skills/pipelines/weekly-news/editor-director.md
+    produces: selected_news
+    required_artifacts_in: [news_digest]
+    tools_available: []
+    review_focus: >
+      六维评分有依据（引用 digest 内容）；可信度 <60 分的候选未进入；
+      1+1+1 结构成立（主新闻/产品新闻/趋势新闻）；三条新闻共同指向本期主题；
+      theme 一句话成立；decision_log 记录了选题理由。
+    success_criteria: selected_news.json 通过 schema 校验，含 theme + 2~3 条新闻
+    human_approval_default: true     # 门 1：新闻审核
+
+  - id: script
+    skill: skills/pipelines/weekly-news/script-director.md
+    produces: script
+    required_artifacts_in: [selected_news]
+    tools_available: []
+    review_focus: >
+      每条新闻遵循 问题→事实→演示→影响 结构；en 稿是本地化写作而非直译；
+      en 总词数 115~135；zh 旁白每段 ≤58 字；数字与专名与 selected_news 一致；
+      subtitles 符合字幕规范（≤2 行，en 每行 5~8 词）；价值标签正确。
+    success_criteria: script.zh.json 与 script.en.json 均通过 schema 校验
+    human_approval_default: true     # 门 2：脚本审核
+
+  - id: storyboard
+    skill: skills/pipelines/weekly-news/storyboard-director.md
+    produces: scene_plan
+    required_artifacts_in: [script]
+    tools_available: []
+    review_focus: >
+      镜头总量 12~20；60/25/15 配比大致成立；每镜头有明确信息价值；
+      时长总和与目标 55~65s 匹配；每镜头的 asset_need 可执行（URL 或明确检索词）；
+      重点新闻（主新闻）含 product_shot 演示镜头。
+    success_criteria: scene_plan.json 通过 schema 校验
+    human_approval_default: false
+
+  - id: assets
+    skill: skills/pipelines/weekly-news/asset-director.md
+    produces: asset_manifest
+    required_artifacts_in: [scene_plan, selected_news]
+    tools_available: [assets]
+    review_focus: >
+      降级链执行正确（video > article_image > og_image > text_card）；
+      每条素材记录 provenance（来源 URL + license 说明）；
+      无伪造界面；下载失败条目正确降级未阻塞。
+    success_criteria: asset_manifest.json 通过 schema 校验，每条新闻有可用视觉或 text_card
+    human_approval_default: false
+
+  - id: compose
+    skill: skills/pipelines/weekly-news/compose-director.md
+    produces: renders
+    required_artifacts_in: [scene_plan, script, asset_manifest]
+    tools_available: [tts, render]
+    review_focus: >
+      zh/en 双成片均已渲染；hyperframes lint/check 通过（硬门禁）；
+      总长 55~65s；字幕与旁白同步；品牌元素（色板/字体/片头片尾）来自 playbook；
+      数字/专名在画面上无误。
+    success_criteria: renders/AI-Weekly.zh.mp4 与 AI-Weekly.en.mp4 存在且时长 55~65s
+    human_approval_default: true     # 门 3：成片审核
+
+  - id: publish
+    skill: skills/pipelines/weekly-news/publish-director.md
+    produces: publish_package
+    required_artifacts_in: [renders, script, selected_news]
+    tools_available: [publish]
+    review_focus: >
+      封面符合品牌模板；标题有点击理由但不夸大事实；
+      描述含本期核心主题关键词；hashtag 3~5 个相关；sources.md 链接可访问；
+      评论区讨论问题已设计。
+    success_criteria: publish/ 含 cover.png, title.txt, description.txt, hashtags.txt, sources.md
+    human_approval_default: false

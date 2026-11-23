@@ -1,104 +1,306 @@
 # -*- coding: utf-8 -*-
-"""命令行入口：编排周报视频流水线的各阶段。
+"""命令行入口：AI WEEKLY 管线的工具层。
 
-用法：
-  weekly-video curate --latest [--force]     ① 生成周报脚本
-  weekly-video tts [--force]                 ② 配音（读 output/<week>/script.json）
-  weekly-video fetch-assets                  ③ 素材采集（待实现）
-  weekly-video render                        ④ 渲染（待实现）
-  weekly-video make --latest                 全流程
+架构纪律：这里只有工具与持久化，没有编排与判断——
+阶段顺序、选题、写稿、分镜、审查由 agent 按 pipeline_defs/weekly-news.yaml 与 skills/ 执行。
+
+工具清单：
+  init          建 episode 目录骨架 + project.json
+  fetch-digest  拉英文源 RSS + Obsidian 日报 → artifacts/news_digest.json
+  tts           OmniVoice 配音（zh/en）
+  assets        按 scene_plan 采集素材 → artifacts/asset_manifest.json
+  render        scene_plan → HyperFrames → zh/en 成片
+  publish       封面/标题/描述/来源清单 → publish/
+  checkpoint    状态查询 / 推进 / 人工批准
 """
 from __future__ import annotations
 
 import argparse
+import json
+import logging
 import os
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+log = logging.getLogger("cli")
+
 PROJ_ROOT = Path(__file__).resolve().parent.parent
 
 
-def latest_report_date() -> date:
-    """找 Obsidian 日报目录里最近一期的日期"""
+def _load_cfg() -> dict:
+    """读 config.yaml"""
     import yaml
-    cfg = yaml.safe_load((PROJ_ROOT / "config.yaml").read_text(encoding="utf-8"))
-    vault = Path(cfg["paths"]["vault_daily"])
-    dates = []
-    for f in vault.glob("AI-News-*.md"):
-        try:
-            dates.append(datetime.strptime(f.stem.replace("AI-News-", ""), "%Y-%m-%d").date())
-        except ValueError:
-            continue
-    if not dates:
-        raise FileNotFoundError("未找到任何 AI-News-*.md 日报")
-    return max(dates)
+    return yaml.safe_load((PROJ_ROOT / "config.yaml").read_text(encoding="utf-8"))
 
 
-def resolve_out_dir(args) -> Path:
-    """周窗口 = 窗口终点往前 7 天；产物目录 output/<start>_<end>"""
-    end = (datetime.strptime(args.week, "%Y-%m-%d").date()
-           if getattr(args, "week", None) else latest_report_date())
-    start = end - timedelta(days=6)
-    return PROJ_ROOT / "output" / f"{start.isoformat()}_{end.isoformat()}"
-
-
-def stage_curate(args):
-    from weekly_video import curate
-    end = (datetime.strptime(args.week, "%Y-%m-%d").date()
-           if args.week else latest_report_date())
-    out = resolve_out_dir(args)
-    curate.run(out, end, force=args.force)
-
-
-def stage_tts(args):
-    from weekly_video import tts
-    out = resolve_out_dir(args)
-    # 代理环境（HF 元数据检查 / 首次 wheel 拉取需要）
-    proxy = None
-    import yaml
-    cfg = yaml.safe_load((PROJ_ROOT / "config.yaml").read_text(encoding="utf-8"))
+def _apply_proxy(cfg: dict) -> None:
+    """代理环境（RSS 拉取 / HF 元数据检查需要）"""
     proxy = cfg.get("assets", {}).get("proxy")
     if proxy:
         os.environ.setdefault("HTTPS_PROXY", proxy)
         os.environ.setdefault("HTTP_PROXY", proxy)
-    print(tts.run(out, force=args.force))
 
 
-def stage_fetch(args):
-    from weekly_video import fetch_assets
-    out = resolve_out_dir(args)
-    print(fetch_assets.run(out, force=args.force))
+def week_window(week_arg: str | None) -> tuple[date, date]:
+    """周窗口 = 窗口终点往前 7 天；终点默认最新日报日期"""
+    if week_arg:
+        end = datetime.strptime(week_arg, "%Y-%m-%d").date()
+    else:
+        vault = Path(_load_cfg()["paths"]["vault_daily"])
+        dates = []
+        for f in vault.glob("AI-News-*.md"):
+            try:
+                dates.append(datetime.strptime(f.stem.replace("AI-News-", ""), "%Y-%m-%d").date())
+            except ValueError:
+                continue
+        if not dates:
+            raise FileNotFoundError("未找到任何 AI-News-*.md 日报")
+        end = max(dates)
+    return end - timedelta(days=6), end
 
 
-def stage_render(args):
+def iso_week_tag(end) -> str:
+    """episode 目录名：ISO 周标签，如 2026-W48"""
+    iso = end.isocalendar()
+    return f"{iso[0]}-W{iso[1]:02d}"
+
+
+def resolve_episode(args) -> Path:
+    """定位 episode 目录：--dir 优先；否则按 --week 匹配；否则取最新"""
+    d = getattr(args, "dir", None)
+    if d:
+        p = Path(d).expanduser()
+        return p if p.is_absolute() else PROJ_ROOT / p
+    episodes_root = PROJ_ROOT / "episodes"
+    week = getattr(args, "week", None)
+    if week:
+        start, end = week_window(week)
+        p = episodes_root / iso_week_tag(end)
+        if not (p / "project.json").exists():
+            raise FileNotFoundError(f"episode 不存在: {p}（先运行 init）")
+        return p
+    dirs = [p for p in episodes_root.glob("*/project.json")]
+    if not dirs:
+        raise FileNotFoundError("episodes/ 下没有任何 episode（先运行 init）")
+    return max(dirs, key=lambda p: p.parent.name).parent
+
+
+# ── init ──────────────────────────────────────────────
+
+def cmd_init(args):
+    """建 episode 目录骨架 + project.json（series 归组 + 期号）"""
+    start, end = week_window(args.week)
+    tag = iso_week_tag(end)
+    ep_dir = PROJ_ROOT / "episodes" / tag
+    if (ep_dir / "project.json").exists() and not args.force:
+        print(f"[init] {ep_dir} 已存在，跳过（--force 重建骨架）")
+        return ep_dir
+    # 期号：排除本 episode 外的已有 project.json 数 + 1（force 重建时保持期号稳定）
+    vol = len([p for p in (PROJ_ROOT / "episodes").glob("*/project.json")
+               if p.parent != ep_dir]) + 1
+    project = {
+        "project_id": tag,
+        "series": "ai-weekly",
+        "vol": max(vol, 1),
+        "week_start": start.isoformat(),
+        "week_end": end.isoformat(),
+        "iso_week": tag,
+        "created_at": datetime.now().isoformat(timespec="seconds"),
+    }
+    for sub in ["artifacts", "assets/images", "assets/footage", "assets/audio",
+                "assets/generated", "renders", "history", "publish"]:
+        (ep_dir / sub).mkdir(parents=True, exist_ok=True)
+    if not (ep_dir / "decision_log.json").exists():
+        (ep_dir / "decision_log.json").write_text("[]", encoding="utf-8")
+    (ep_dir / "project.json").write_text(
+        json.dumps(project, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[init] {project['vol']} 期 · {start}~{end} → {ep_dir}")
+    return ep_dir
+
+
+# ── fetch-digest ──────────────────────────────────────
+
+def cmd_fetch_digest(args):
+    """拉取三层英文源 RSS + Obsidian 日报 → 合并去重 → news_digest.json"""
+    from datetime import datetime as dt
+    from weekly_video import sources, digest
+    from weekly_video import schemas
+
+    ep_dir = resolve_episode(args)
+    project = json.loads((ep_dir / "project.json").read_text(encoding="utf-8"))
+    start = dt.fromisoformat(project["week_start"])
+    end = dt.fromisoformat(project["week_end"])
+    cfg = _load_cfg()
+    _apply_proxy(cfg)
+    proxy = cfg.get("assets", {}).get("proxy")
+
+    pool: list[dict] = []
+    sources_used = []
+    for src in cfg.get("sources", []):
+        items, ok = sources.fetch_rss(src, proxy, start)
+        pool.extend(items)
+        sources_used.append({"id": src["id"], "tier": src["tier"], "ok": ok, "count": len(items)})
+
+    daily_items, has_daily = digest.collect_daily_items(
+        Path(cfg["paths"]["vault_daily"]), start.date(), end.date())
+    pool.extend(daily_items)
+    sources_used.append({"id": "obsidian-daily", "tier": "digest",
+                         "ok": has_daily, "count": len(daily_items)})
+
+    # 跨期去重：data/seen_news.json 记录往期已报道过的 URL/标题键
+    seen_path = PROJ_ROOT / "data" / "seen_news.json"
+    seen = json.loads(seen_path.read_text(encoding="utf-8")) if seen_path.exists() else {}
+    cur_week = project["iso_week"]
+
+    merged = sources.merge_candidates(pool)
+    candidates = []
+    for it in merged:
+        key = sources.normalize_url(it.get("url") or "") or f"title:{sources.title_key(it['title'])}"
+        if key in seen and seen[key] != cur_week:
+            continue   # 往期已报道，跳过
+        seen[key] = cur_week
+        candidates.append(it)
+    for i, c in enumerate(candidates):
+        c["id"] = f"c{i+1:03d}"
+        c["first_seen"] = cur_week
+        c["visual_potential"] = None   # agent 补齐判断字段
+
+    digest_data = {
+        "week": f"{project['week_start']}_{project['week_end']}",
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "sources_used": sources_used,
+        "candidates": candidates,
+    }
+    out = schemas.write_artifact(ep_dir, "news_digest", digest_data, "news_digest.json")
+    seen_path.parent.mkdir(exist_ok=True)
+    seen_path.write_text(json.dumps(seen, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ok_n = sum(1 for s in sources_used if s["ok"])
+    print(f"[fetch-digest] 候选 {len(candidates)} 条（{ok_n}/{len(sources_used)} 源成功）→ {out}")
+    for s in sources_used:
+        mark = "✓" if s["ok"] else "✗"
+        print(f"  {mark} [{s['tier']:<9}] {s['id']}: {s['count']}")
+    print("next: agent 按 research-director 补 visual_potential，然后写 research checkpoint")
+    return out
+
+
+# ── tts / assets / render ─────────────────────────────
+
+def cmd_tts(args):
+    """OmniVoice 配音（zh/en 双轨）"""
+    from weekly_video import tts
+    cfg = _load_cfg()
+    _apply_proxy(cfg)
+    ep_dir = resolve_episode(args)
+    print(tts.run_tts(ep_dir, force=args.force))
+
+
+def cmd_assets(args):
+    """按 scene_plan.asset_need 采集素材"""
+    from weekly_video.fetch_assets import run_assets
+    ep_dir = resolve_episode(args)
+    print(run_assets(ep_dir, force=args.force))
+
+
+def cmd_render(args):
+    """scene_plan → HyperFrames 渲染 zh/en 成片"""
     from weekly_video import render
-    out = resolve_out_dir(args)
-    print(render.run(out, force=args.force))
+    ep_dir = resolve_episode(args)
+    print(render.run_render(ep_dir, force=args.force))
 
 
-def stage_make(args):
-    stage_curate(args)
-    stage_tts(args)
-    stage_fetch(args)
-    stage_render(args)
+def cmd_publish(args):
+    """生成发布审核包（封面/来源清单/package 骨架）"""
+    from weekly_video.publish import run_publish
+    ep_dir = resolve_episode(args)
+    print(run_publish(ep_dir))
+
+
+# ── checkpoint ────────────────────────────────────────
+
+def cmd_checkpoint(args):
+    """checkpoint 状态查询 / 推进 / 人工批准"""
+    from weekly_video import checkpoint as ckpt
+    ep_dir = resolve_episode(args)
+    if args.checkpoint_cmd == "status":
+        print(ckpt.status_report(ep_dir))
+    elif args.checkpoint_cmd == "approve":
+        path = ckpt.approve(ep_dir, args.stage, approved_by="user")
+        print(f"[approve] {args.stage} → completed (human_approved) → {path}")
+    elif args.checkpoint_cmd == "set":
+        path = ckpt.write_checkpoint(
+            ep_dir, args.stage, args.status,
+            partial_progress=json.loads(args.partial) if args.partial else None,
+            notes=args.notes)
+        print(f"[set] {args.stage} → {args.status} → {path}")
 
 
 def main():
     p = argparse.ArgumentParser(prog="weekly-video",
-                                description="AI 周报一分钟视频自动化生产线")
+                                description="AI WEEKLY 内容引擎（工具层）")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    def common(sp):
-        sp.add_argument("--latest", action="store_true", help="使用最新日报日期（默认行为）")
-        sp.add_argument("--week", help="周窗口终点 YYYY-MM-DD（默认最新日报日期）")
-        sp.add_argument("--force", action="store_true", help="忽略已有产物强制重跑")
+    def ep_args(sp, need_ep=True):
+        sp.add_argument("--week", help="周窗口终点 YYYY-MM-DD（定位 episode）")
+        sp.add_argument("--dir", help="episode 目录（优先于 --week）")
 
-    for name, fn in [("curate", stage_curate), ("tts", stage_tts),
-                     ("fetch-assets", stage_fetch), ("render", stage_render),
-                     ("make", stage_make)]:
-        sp = sub.add_parser(name)
-        common(sp)
-        sp.set_defaults(func=fn)
+    sp = sub.add_parser("init", help="建 episode 目录骨架")
+    ep_args(sp, need_ep=False)
+    sp.add_argument("--force", action="store_true")
+    sp.set_defaults(func=cmd_init)
+
+    sp = sub.add_parser("fetch-digest", help="拉取信息源 → news_digest.json")
+    ep_args(sp)
+    sp.set_defaults(func=cmd_fetch_digest)
+
+    def _not_ready(name):
+        def f(a):
+            print(f"[{name}] 该阶段工具尚未接入（对应 Phase 未实施）")
+        return f
+
+    sp = sub.add_parser("tts", help="OmniVoice 配音（zh/en）→ narration.{zh,en}.mp3")
+    ep_args(sp)
+    sp.add_argument("--force", action="store_true")
+    try:
+        from weekly_video import tts as tts_mod
+        if hasattr(tts_mod, "run_tts"):
+            sp.set_defaults(func=cmd_tts)
+        else:
+            sp.set_defaults(func=_not_ready("tts"))
+    except ImportError:
+        sp.set_defaults(func=_not_ready("tts"))
+
+    sp = sub.add_parser("assets", help="按 scene_plan 采集素材 → asset_manifest.json")
+    ep_args(sp)
+    sp.add_argument("--force", action="store_true")
+    sp.set_defaults(func=cmd_assets)
+
+    sp = sub.add_parser("render", help="scene_plan → HyperFrames → zh/en 成片")
+    ep_args(sp)
+    sp.add_argument("--force", action="store_true")
+    try:
+        from weekly_video import render as render_mod
+        if hasattr(render_mod, "run_render"):
+            sp.set_defaults(func=cmd_render)
+        else:
+            sp.set_defaults(func=_not_ready("render"))
+    except ImportError:
+        sp.set_defaults(func=_not_ready("render"))
+
+    sp = sub.add_parser("publish", help="发布审核包 → publish/")
+    ep_args(sp)
+    sp.add_argument("--force", action="store_true")
+    sp.set_defaults(func=cmd_publish)
+
+    sp = sub.add_parser("checkpoint", help="阶段状态管理")
+    ep_args(sp)
+    sp.add_argument("checkpoint_cmd", choices=["status", "approve", "set"])
+    sp.add_argument("--stage")
+    sp.add_argument("--status", choices=["in_progress", "awaiting_human", "completed", "failed"])
+    sp.add_argument("--partial", help="partial_progress JSON")
+    sp.add_argument("--notes")
+    sp.set_defaults(func=cmd_checkpoint)
 
     args = p.parse_args()
     args.func(args)

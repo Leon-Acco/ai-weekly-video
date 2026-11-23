@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "asset_manifest",
+  "type": "object",
+  "required": ["week", "entries"],
+  "properties": {
+    "week": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "mode", "path"],
+        "properties": {
+          "scene_id": { "type": "string", "description": "对应的 scene_plan 场景 id" },
+          "mode": { "enum": ["video", "article_image", "og_image", "generated_visual", "text_card"],
+                    "description": "实际落地的素材档位（降级链结果）" },
+          "path": { "type": ["string", "null"], "description": "episode 相对路径；text_card 时为 null" },
+          "source_url": { "type": ["string", "null"] },
+          "license_note": { "type": ["string", "null"], "description": "版权说明：官方 OG/文章配图/自制录屏/AI 生成（须标注）" },
+          "width": { "type": ["integer", "null"] },
+          "duration_seconds": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "failed_attempts": {
+      "type": "array",
+      "description": "采集失败记录（降级纪律审计）",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene_id": { "type": "string" },
+          "url": { "type": "string" },
+          "error": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,13 +1,9 @@
 # -*- coding: utf-8 -*-
-"""③ 素材采集：为每条新闻抓取配图 / 视频片段。
+"""assets 工具：按 scene_plan 的 asset_need 采集真实素材 → asset_manifest.json。
 
-采集策略（对应"图片为主 + 点缀视频"）：
-- 主路径：source_url 文章页 → og:image / twitter:image meta（量子位文章必有）
-- 次路径：正文第一张大 <img>（og 缺失时）
-- GitHub 链接：直接用 opengraph.github.com 官方 OG 图
-- 视频升级：item["video_url"] 显式配置时用 yt-dlp 截前 N 秒（后续再自动挖掘文章内嵌视频）
-- 降级链：video > article_image > og_image > text_card（render 阶段排版兜底）
-- 稳定性：单条失败不阻塞，幂等可重跑
+降级链：video > article_image > og_image > text_card（永不因下载失败卡死）。
+每条素材记录 provenance（source_url + license_note）——可信度底线。
+product_screenshot 等 agent 自制素材由 agent 补登 manifest，工具只做自动采集部分。
 """
 from __future__ import annotations
 
@@ -19,18 +15,30 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
+import yaml
 from bs4 import BeautifulSoup
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
-log = logging.getLogger("fetch")
+log = logging.getLogger("assets")
 
+PROJ_ROOT = Path(__file__).resolve().parent.parent
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+# license 提示语（人工审核与发布披露的依据）
+LICENSE_GITHUB_OG = "GitHub 官方 OG 图（github.com 生成）"
+LICENSE_ARTICLE_FMT = "文章官方配图，来源 {url}"
+LICENSE_AI = "AI-GENERATED（须按平台要求披露）"
+
+
+def _load_cfg() -> dict:
+    with open(PROJ_ROOT / "config.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
 
 
 def _client(proxy: str | None) -> httpx.Client:
     return httpx.Client(
-        headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"},
+        headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8"},
         proxy=proxy, timeout=30, follow_redirects=True,
     )
 
@@ -99,9 +107,11 @@ def github_og(url: str) -> str | None:
 
 
 def download(url: str, dest: Path, proxy: str | None, referer: str | None = None) -> bool:
-    """下载文件到 dest（后缀按 Content-Type 纠正；带 Referer 过图床防盗链）"""
+    """下载文件到 dest（后缀按 Content-Type 纠正；带 Referer 过防盗链）。
+
+    坑（已验证）：图床 CDN 对浏览器 UA 返回缩略/异常响应，下载必须用非浏览器 UA。
+    """
     try:
-        # 注意：图床 CDN 对浏览器 UA 返回缩略/异常响应，图片下载必须用非浏览器 UA
         headers = {"User-Agent": "curl/8.7.1", "Accept": "*/*"}
         if referer:
             headers["Referer"] = referer
@@ -144,12 +154,12 @@ def image_width(path: Path) -> int:
 
 def fetch_video_clip(video_url: str, dest_mp4: Path, proxy: str | None,
                      max_seconds: float) -> bool:
-    """yt-dlp 截取视频前 N 秒（需系统已装 yt-dlp，走代理）"""
-    cmd = ["uv", "run", "yt-dlp",
+    """yt-dlp 截取视频前 N 秒（走代理）"""
+    cmd = ["uv", "run", "--no-sync", "yt-dlp",
            "--download-sections", f"*0-{max_seconds}",
            "-f", "mp4", "--no-playlist", "-o", str(dest_mp4), video_url]
-    env_extra = {"HTTPS_PROXY": proxy, "HTTP_PROXY": proxy} if proxy else {}
     import os
+    env_extra = {"HTTPS_PROXY": proxy, "HTTP_PROXY": proxy} if proxy else {}
     env = {**os.environ, **env_extra}
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=180)
@@ -159,79 +169,110 @@ def fetch_video_clip(video_url: str, dest_mp4: Path, proxy: str | None,
         return False
 
 
-def run(out_dir: Path, force: bool = False) -> dict:
-    """主入口：按 script.json 采集素材，结果回写 assets 字段"""
-    import yaml
-    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config.yaml")
-                         .read_text(encoding="utf-8"))
+def _candidate_images(url: str, proxy: str | None) -> list[tuple[str, str]]:
+    """一个 URL 的图片候选（GitHub 走官方 OG；其余抓页面）"""
+    if not url:
+        return []
+    host = urlparse(url).netloc
+    if host.endswith("github.com"):
+        og = github_og(url)
+        return [(og, "og_image")] if og else []
+    try:
+        return fetch_page_images(url, proxy)
+    except Exception as e:  # noqa: BLE001
+        log.warning(f"页面解析失败 {url[:80]}: {e}")
+        return []
+
+
+def collect_scene_asset(scene: dict, ep_dir: Path, proxy: str | None,
+                        vmax: float, used_urls: set[str]) -> tuple[dict, dict]:
+    """为单个场景采集素材。返回 (manifest entry, failed_attempt 或 None)"""
+    need = scene.get("asset_need") or {}
+    sid = scene["id"]
+    kind = need.get("kind", "article_image")
+    images_dir = ep_dir / "assets" / "images"
+    footage_dir = ep_dir / "assets" / "footage"
+    images_dir.mkdir(parents=True, exist_ok=True)
+    footage_dir.mkdir(parents=True, exist_ok=True)
+
+    # AI 生成画面：工具不生成，登记占位交 agent
+    if kind == "generated_visual":
+        return ({"scene_id": sid, "mode": "generated_visual", "path": None,
+                 "source_url": None, "license_note": LICENSE_AI,
+                 "width": None, "duration_seconds": None}, None)
+
+    url = need.get("url")
+    # ① 视频片段
+    if kind == "video_clip" and url:
+        dest = footage_dir / f"{sid}.mp4"
+        if fetch_video_clip(url, dest, proxy, vmax):
+            return ({"scene_id": sid, "mode": "video", "path": str(dest.relative_to(ep_dir)),
+                     "source_url": url, "license_note": LICENSE_ARTICLE_FMT.format(url=url),
+                     "width": None, "duration_seconds": vmax}, None)
+        log.info(f"  {sid} 视频失败，降级图片")
+
+    # ② 图片：依次尝试候选（跨场景去重 + 宽度 ≥600）
+    for cand_url, cand_mode in _candidate_images(url, proxy):
+        if not cand_url or cand_url in used_urls:
+            continue
+        dest = images_dir / sid
+        for old in images_dir.glob(f"{sid}.*"):
+            old.unlink(missing_ok=True)
+        if download(cand_url, dest, proxy, referer=url):
+            actual = next(images_dir.glob(f"{sid}.*"))
+            w = image_width(actual)
+            if w >= 600:
+                used_urls.add(cand_url)
+                return ({"scene_id": sid, "mode": cand_mode,
+                         "path": str(actual.relative_to(ep_dir)),
+                         "source_url": cand_url,
+                         "license_note": LICENSE_ARTICLE_FMT.format(url=url),
+                         "width": w, "duration_seconds": None}, None)
+            log.info(f"  {sid} 跳过小图({w}px)")
+    # ③ 降级兜底：文字卡
+    return ({"scene_id": sid, "mode": "text_card", "path": None,
+             "source_url": url, "license_note": None,
+             "width": None, "duration_seconds": None}, {
+        "scene_id": sid, "url": url or "(无 URL)", "error": "无可采素材，降级 text_card"})
+
+
+def run_assets(ep_dir: Path, force: bool = False) -> Path:
+    """主入口：scene_plan.asset_need → 素材落盘 + asset_manifest.json（fail-fast 校验）"""
+    from weekly_video import schemas
+
+    cfg = _load_cfg()
     proxy = cfg.get("assets", {}).get("proxy")
     vmax = float(cfg.get("assets", {}).get("video_max_seconds", 5))
 
-    script_path = out_dir / "script.json"
-    script = json.loads(script_path.read_text(encoding="utf-8"))
-    assets_dir = out_dir / "assets"
+    plan = schemas.read_artifact(ep_dir, "scene_plan.json")
+    existing = {}
+    mf_path = ep_dir / "artifacts" / "asset_manifest.json"
+    if mf_path.exists() and not force:
+        existing = {e["scene_id"]: e for e in schemas.read_artifact(ep_dir, "asset_manifest.json")["entries"]}
 
-    used_urls: set[str] = set()   # 跨条目去重：避免多条新闻用同一张图
-    for item in script["items"]:
-        aid = assets_dir / item["id"]
-        aid.mkdir(parents=True, exist_ok=True)
-        # 已采集且非 force → 跳过（幂等）
-        if item.get("assets", {}).get("mode") and not force:
+    used_urls: set[str] = set()
+    entries: list[dict] = []
+    failed: list[dict] = []
+    scenes = [sc for sc in plan["scenes"] if sc.get("asset_need")]
+    for sc in scenes:
+        if sc["id"] in existing and existing[sc["id"]]["mode"] != "text_card" and not force:
+            entries.append(existing[sc["id"]])   # 幂等：已成功的跳过
+            if existing[sc["id"]].get("source_url"):
+                used_urls.add(existing[sc["id"]]["source_url"])
             continue
+        entry, fail = collect_scene_asset(sc, ep_dir, proxy, vmax, used_urls)
+        entries.append(entry)
+        if fail:
+            failed.append(fail)
+        log.info(f"  {sc['id']}: {entry['mode']}" + (f" ← {entry['source_url'][:60]}" if entry.get("source_url") else ""))
 
-        mode, img_path, vid_path, img_url = "text_card", None, None, None
-
-        # ① 视频升级（显式配置才启用）
-        vurl = item.get("video_url")
-        if vurl:
-            dest = aid / "clip.mp4"
-            if fetch_video_clip(vurl, dest, proxy, vmax):
-                mode, vid_path = "video", str(dest)
-                log.info(f"  {item['id']} 视频 ✓ {vurl[:60]}")
-
-        # ② 图片（视频成功也抓一张做封面备份）
-        if mode == "text_card":
-            if item.get("source_url"):
-                host = urlparse(item["source_url"]).netloc
-                if host.endswith("github.com"):
-                    og = github_og(item["source_url"])
-                    candidates = [(og, "og_image")] if og else []
-                else:
-                    candidates = fetch_page_images(item["source_url"], proxy)
-                # 依次尝试候选：跨条目去重 + 宽度 ≥600px 才收
-                for cand_url, cand_mode in candidates:
-                    if cand_url in used_urls:
-                        continue
-                    for old in aid.glob("image.*"):
-                        old.unlink(missing_ok=True)
-                    if download(cand_url, aid / "image", proxy,
-                                 referer=item.get("source_url")):
-                        img_path = str(next(aid.glob("image.*")))
-                        if image_width(Path(img_path)) >= 600:
-                            mode, img_url = cand_mode, cand_url
-                            used_urls.add(cand_url)
-                            break
-                        log.info(f"  {item['id']} 跳过小图({image_width(Path(img_path))}px)")
-                        img_path = None
-                if not img_path:
-                    mode = "text_card"
-            if img_url and download(img_url, aid / "image", proxy,
-                                    referer=item.get("source_url")):
-                img_path = str(next(aid.glob("image.*")))
-                log.info(f"  {item['id']} 图片[{mode}] ✓ {img_url[:60]}")
-            else:
-                mode = "text_card"   # 降级兜底：纯排版卡
-                log.info(f"  {item['id']} 降级为文字卡")
-
-        item["assets"] = {"mode": mode, "image": img_path, "video": vid_path,
-                          "image_source": img_url if mode != "text_card" else None}
-
-    script_path.write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
-    ok = sum(1 for it in script["items"] if it["assets"]["mode"] != "text_card")
-    log.info(f"素材就绪 {ok}/{len(script['items'])} 条 → {assets_dir}")
-    return {"with_visual": ok, "total": len(script["items"])}
+    manifest = {"week": plan["week"], "entries": entries, "failed_attempts": failed}
+    out = schemas.write_artifact(ep_dir, "asset_manifest", manifest, "asset_manifest.json")
+    ok = sum(1 for e in entries if e["mode"] != "text_card")
+    log.info(f"素材就绪 {ok}/{len(entries)} → {out}")
+    return out
 
 
 if __name__ == "__main__":
     import sys
-    print(run(Path(sys.argv[1])))
+    print(run_assets(Path(sys.argv[1])))

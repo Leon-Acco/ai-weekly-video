@@ -31,7 +31,8 @@
               "lighting_key": { "enum": ["studio_dark", "blue_glow", "natural", "high_key"] }
             }
           },
-          "text_overlay": { "type": ["string", "null"], "description": "叠加的关键文字（标题/标签）" },
+          "text_overlay": { "type": ["string", "null"], "description": "叠加的关键文字（共享/中文）" },
+          "text_overlay_en": { "type": ["string", "null"], "description": "英文版画面文字（en 渲染优先于 text_overlay）" },
           "asset_need": {
             "type": ["object", "null"],
             "description": "素材需求（assets 阶段执行；null 表示纯排版场景）",

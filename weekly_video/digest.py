@@ -36,10 +36,13 @@ def parse_daily_tldr(md_path: Path) -> list[dict]:
         summary = part[1] if len(part) > 1 else title
         summary = summary.split(" — [")[0].split(" —[")[0]
         link = RE_MD_LINK.search(body)
+        # TL;DR 一条可能带多个来源链接（如 量子位 + 官方），全部保留备查
+        all_links = [m.group(2) for m in RE_MD_LINK.finditer(body)]
         items.append({
             "title": clean_for_speech(title)[:200],
             "summary": clean_for_speech(summary)[:600],
-            "url": link.group(2) if link else None,
+            "url": all_links[0] if all_links else None,
+            "extra_urls": all_links[1:],
             "published": d.isoformat(),
             "source_name": md_path.stem,
             "source_tier": "digest",

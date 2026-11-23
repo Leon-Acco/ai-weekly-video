@@ -191,7 +191,8 @@ def comp_content(pb: dict, scene: dict, story: dict | None, asset: dict | None,
     stype = scene["type"]
     tag_text, tag_color = _category_tag(story, pb)
     media_html, media_css, media_tween = _media_element(comp_id, asset, lang)
-    overlay = scene.get("text_overlay") or ""
+    # 画面文字按语言取（text_overlay_en 优先，缺省回落共享 text_overlay）
+    overlay = scene.get(f"text_overlay_{lang}") or scene.get("text_overlay") or ""
     sfx = scene.get("sfx_hint") or "none"
 
     # 类型专属布局

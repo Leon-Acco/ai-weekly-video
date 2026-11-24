@@ -262,7 +262,8 @@ def comp_text_card(pb: dict, comp_id: str, dur: float, num: str, tag: str, color
 
 
 def comp_fact_panel(pb: dict, comp_id: str, dur: float, num: str, tag: str, color: str,
-                    claim: str, rows: list[dict], source: str | None) -> str:
+                    claim: str, rows: list[dict], source: str | None,
+                    panel_title: str | None = None) -> str:
     """数据面板：日报表格化——主张 + 表头 + 关键数据行（label 左 / 数值右）+ 来源标注。
 
     行数自适应：5 行紧凑表占满内容带（350~1330），行高与字号随之缩放。
@@ -275,8 +276,9 @@ def comp_fact_panel(pb: dict, comp_id: str, dur: float, num: str, tag: str, colo
     row_gap = 0
 
     # 表头（对齐日报表格列名）
+    thead_text = panel_title or "KEY DATA · 关键数据/能力"
     header = (f'<div id="{comp_id}-thead" class="clip en" data-start="0.35" data-duration="20">'
-              f'KEY DATA · 关键数据/能力</div>')
+              f'{thead_text}</div>')
     head_css += (f'#{comp_id}-thead {{ position: absolute; left: 66px; top: 374px;'
                  f' font-size: 26px; letter-spacing: 4px; color: var(--faint); font-weight: 700; }}'
                  f'#{comp_id}-thead-line {{ position: absolute; left: 66px; right: 66px; top: 420px;'
@@ -516,10 +518,15 @@ def _build_project(ep_dir: Path, pb: dict, plan: dict, scripts: dict[str, dict],
                 comp_id = sc["id"]
                 dur = max(sc["seconds"], 1.0)
                 story = stories.get(sc["seg"]) if sc["seg"].startswith("s") else None
-                cat = (story or {}).get("category", "breakthrough")
-                cinfo = vl.get(cat, vl["breakthrough"])
-                tag = f'{cinfo["zh"]} · {cinfo["en"]}'
-                color = cinfo["color"]
+                if sc["seg"] == "roundup":
+                    tag, color = "SIGNALS · 信号", pb["visual_language"]["accent"]
+                else:
+                    # 快讯段（s4/s5，selected_news 之外）按内容指定分类
+                    default_cat = {"s4": "tools", "s5": "breakthrough"}.get(sc["seg"], "breakthrough")
+                    cat = (story or {}).get("category", default_cat)
+                    cinfo = vl.get(cat, vl["breakthrough"])
+                    tag = f'{cinfo["zh"]} · {cinfo["en"]}'
+                    color = cinfo["color"]
                 num = sc["seg"][-1].upper() if sc["seg"].startswith("s") else ""
                 ov = (sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or "")
                 asset = asset_by_scene.get(comp_id)
@@ -545,7 +552,8 @@ def _build_project(ep_dir: Path, pb: dict, plan: dict, scripts: dict[str, dict],
                 elif st == "fact_panel":
                     rows = sc.get("data_rows") or []
                     html = comp_fact_panel(pb, comp_id, dur, num, tag, color,
-                                           ov, rows, sc.get("source_note"))
+                                           ov, rows, sc.get("source_note"),
+                                           panel_title=sc.get("panel_title"))
                 elif st in ("article_visual", "product_shot") and img:
                     html = comp_article_visual(pb, comp_id, dur, num, tag, color, img, ov, [],
                                                source=sc.get("source_note"))

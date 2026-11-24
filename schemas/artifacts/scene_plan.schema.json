@@ -2,63 +2,220 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "scene_plan",
   "type": "object",
-  "required": ["week", "target_seconds", "scenes"],
+  "required": [
+    "week",
+    "target_seconds",
+    "scenes"
+  ],
   "properties": {
-    "week": { "type": "string" },
-    "target_seconds": { "type": "number", "minimum": 55, "maximum": 65 },
+    "week": {
+      "type": "string"
+    },
+    "target_seconds": {
+      "type": "number",
+      "minimum": 55,
+      "maximum": 65
+    },
     "scenes": {
       "type": "array",
       "minItems": 12,
-      "maxItems": 20,
+      "maxItems": 26,
       "items": {
         "type": "object",
-        "required": ["id", "seg", "type", "seconds"],
+        "required": [
+          "id",
+          "seg",
+          "type",
+          "seconds"
+        ],
         "properties": {
-          "id": { "pattern": "^sc[0-9]{2}$" },
-          "seg": { "enum": ["hook", "intro", "s1", "s2", "s3", "insight", "outro"], "description": "所属脚本段落" },
+          "id": {
+            "pattern": "^sc[0-9]{2}$"
+          },
+          "seg": {
+            "enum": [
+              "hook",
+              "intro",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5",
+              "roundup",
+              "insight",
+              "outro"
+            ],
+            "description": "所属脚本段落"
+          },
           "type": {
-            "enum": ["brand_intro", "text_card", "stat_card", "product_shot", "broll",
-                     "article_visual", "comparison", "insight_card", "fact_panel", "brand_outro"],
+            "enum": [
+              "brand_intro",
+              "text_card",
+              "stat_card",
+              "product_shot",
+              "broll",
+              "article_visual",
+              "comparison",
+              "insight_card",
+              "fact_panel",
+              "brand_outro"
+            ],
             "description": "fact_panel=关键数据面板（日报格式：标签+数值行+来源标注）"
           },
-          "seconds": { "type": "number", "minimum": 1, "maximum": 16 },
+          "seconds": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 16
+          },
           "shot_language": {
             "type": "object",
             "description": "镜头语言（A氛围/B产品/C信息/D观点 四类）",
             "properties": {
-              "camera_movement": { "enum": ["static", "slow_push", "slow_pull", "pan_left", "pan_right", "ken_burns", "handheld"] },
-              "lens_feel": { "enum": ["wide", "normal", "macro", "tele"] },
-              "lighting_key": { "enum": ["studio_dark", "blue_glow", "natural", "high_key"] }
-            }
-          },
-          "text_overlay": { "type": ["string", "null"], "description": "叠加的关键文字（共享/中文）" },
-          "text_overlay_en": { "type": ["string", "null"], "description": "英文版画面文字（en 渲染优先于 text_overlay）" },
-          "data_rows": {
-            "type": ["array", "null"],
-            "description": "fact_panel 场景的关键数据行（对齐日报「关键数据/能力」列）",
-            "items": {
-              "type": "object",
-              "required": ["label", "value"],
-              "properties": {
-                "label": { "type": "string" },
-                "value": { "type": "string" }
+              "camera_movement": {
+                "enum": [
+                  "static",
+                  "slow_push",
+                  "slow_pull",
+                  "pan_left",
+                  "pan_right",
+                  "ken_burns",
+                  "handheld"
+                ]
+              },
+              "lens_feel": {
+                "enum": [
+                  "wide",
+                  "normal",
+                  "macro",
+                  "tele"
+                ]
+              },
+              "lighting_key": {
+                "enum": [
+                  "studio_dark",
+                  "blue_glow",
+                  "natural",
+                  "high_key"
+                ]
               }
             }
           },
-          "source_note": { "type": ["string", "null"], "description": "来源标注（如：量子位 · 已核实）" },
-          "asset_need": {
-            "type": ["object", "null"],
-            "description": "素材需求（assets 阶段执行；null 表示纯排版场景）",
-            "properties": {
-              "kind": { "enum": ["product_screenshot", "article_image", "og_image", "video_clip", "generated_visual"] },
-              "url": { "type": ["string", "null"], "description": "已知具体 URL（文章页/仓库/图片）" },
-              "query": { "type": ["string", "null"], "description": "检索词（无 URL 时）" },
-              "story_ref": { "enum": ["s1", "s2", "s3", null] },
-              "min_seconds": { "type": ["number", "null"] }
+          "text_overlay": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "叠加的关键文字（共享/中文）"
+          },
+          "text_overlay_en": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "英文版画面文字（en 渲染优先于 text_overlay）"
+          },
+          "data_rows": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "fact_panel 场景的关键数据行（对齐日报「关键数据/能力」列）",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "value"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
             }
           },
-          "sfx_hint": { "type": ["string", "null"], "enum": [null, "impact", "mechanical", "whoosh", "chime", "none"] },
-          "note": { "type": ["string", "null"] }
+          "source_note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "来源标注（如：量子位 · 已核实）"
+          },
+          "asset_need": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "素材需求（assets 阶段执行；null 表示纯排版场景）",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "product_screenshot",
+                  "article_image",
+                  "og_image",
+                  "video_clip",
+                  "generated_visual"
+                ]
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "已知具体 URL（文章页/仓库/图片）"
+              },
+              "query": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "检索词（无 URL 时）"
+              },
+              "story_ref": {
+                "enum": [
+                  "s1",
+                  "s2",
+                  "s3",
+                  null
+                ]
+              },
+              "min_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "sfx_hint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "impact",
+              "mechanical",
+              "whoosh",
+              "chime",
+              "none"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "panel_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "fact_panel 表头标题（默认 KEY DATA · 关键数据/能力；速览板块用如 GITHUB TRENDING · 开源榜）"
+          }
         }
       }
     }

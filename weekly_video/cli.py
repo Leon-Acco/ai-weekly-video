@@ -204,10 +204,12 @@ def cmd_assets(args):
 
 
 def cmd_render(args):
-    """scene_plan → HyperFrames 渲染 zh/en 成片"""
+    """scene_plan → HyperFrames HTML 项目；--video 时才渲染 MP4（HTML 确认后）"""
     from weekly_video import render
     ep_dir = resolve_episode(args)
-    print(render.run_render(ep_dir, force=args.force))
+    langs = args.lang.split(",") if getattr(args, "lang", None) else None
+    print(render.run_render(ep_dir, force=args.force, langs=langs,
+                            render_video=bool(getattr(args, "video", False))))
 
 
 def cmd_publish(args):
@@ -276,17 +278,12 @@ def main():
     sp.add_argument("--force", action="store_true")
     sp.set_defaults(func=cmd_assets)
 
-    sp = sub.add_parser("render", help="scene_plan → HyperFrames → zh/en 成片")
+    sp = sub.add_parser("render", help="scene_plan → HyperFrames HTML（--video 渲染 MP4）")
     ep_args(sp)
     sp.add_argument("--force", action="store_true")
-    try:
-        from weekly_video import render as render_mod
-        if hasattr(render_mod, "run_render"):
-            sp.set_defaults(func=cmd_render)
-        else:
-            sp.set_defaults(func=_not_ready("render"))
-    except ImportError:
-        sp.set_defaults(func=_not_ready("render"))
+    sp.add_argument("--lang", help="逗号分隔语言（默认 zh,en）")
+    sp.add_argument("--video", action="store_true", help="HTML 确认后渲染 MP4")
+    sp.set_defaults(func=cmd_render)
 
     sp = sub.add_parser("publish", help="发布审核包 → publish/")
     ep_args(sp)

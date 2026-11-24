@@ -137,6 +137,11 @@ def cmd_fetch_digest(args):
 
     pool: list[dict] = []
     sources_used = []
+    # 完整采集流程：RSS 三层 + 量子位 API + GitHub Trending + HF Papers（日报 skill 方法）
+    from weekly_video import collect_full
+    full_pool, full_used = collect_full.collect_all(proxy, project["week_start"] + "T00:00:00")
+    pool.extend(full_pool)
+    sources_used.extend(full_used)
     for src in cfg.get("sources", []):
         items, ok = sources.fetch_rss(src, proxy, start)
         pool.extend(items)

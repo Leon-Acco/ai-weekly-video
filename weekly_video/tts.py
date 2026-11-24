@@ -56,11 +56,20 @@ def _est_seconds(text: str, lang: str) -> float:
 def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
     """合成单段。返回是否成功。"""
     try:
-        audios = model.generate(
-            text=text, instruct=voice_cfg["instruct"],
-            speed=float(voice_cfg.get("speed", 1.0)),
-            language=voice_cfg.get("language"),   # zh: chinese / en: english
-            denoise=True, postprocess_output=True)
+        # 克隆模式优先（ref_audio + ref_text → 音色完全一致），否则走 instruct+seed
+        ref_audio = voice_cfg.get("ref_audio")
+        if ref_audio and Path(ref_audio).exists():
+            audios = model.generate(
+                text=text, language=voice_cfg.get("language"),
+                ref_audio=ref_audio, ref_text=voice_cfg.get("ref_text"),
+                denoise=True, postprocess_output=True)
+        else:
+            audios = model.generate(
+                text=text, instruct=voice_cfg["instruct"],
+                speed=float(voice_cfg.get("speed", 1.0)),
+                language=voice_cfg.get("language"),
+                seed=int(voice_cfg.get("seed", 20261124)),
+                denoise=True, postprocess_output=True)
         from omnivoice.utils.audio import save_audio
         save_audio(str(out_wav), audios[0], model.sampling_rate)
         return True
@@ -129,9 +138,14 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
     silence_wav(gap_wav, gap, int(sr_probe.stdout.strip()))
 
     mp3 = audio_dir / f"narration.{lang}.mp3"
+    # 响度标准化（EBU R128）：声音洪亮、全片电平一致
+    ln = vcfg.get("loudnorm", True)
+    loud_filter = (f"loudnorm=I={vcfg.get('loudnorm_I', -13)}:TP=-1.5:LRA=11"
+                   if ln else "anull")
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-         "-i", str(lst), "-ar", "44100", "-b:a", "128k", str(mp3)],
+         "-i", str(lst), "-af", loud_filter, "-ar", "44100", "-ac", "2",
+         "-b:a", "192k", str(mp3)],
         check=True, cwd=seg_dir,
     )
     total = probe_duration(mp3)
@@ -171,8 +185,10 @@ def run_tts(ep_dir: Path, force: bool = False) -> dict:
     gap = float(cfg.get("voice", {}).get("gap_seconds", 0.4))
     all_fallback = []
     for lang in ("zh", "en"):
+        vcfg = {**voice_cfgs.get(lang, {}), **{k: v for k, v in voice_cfgs.items()
+                                               if k in ("seed", "loudnorm", "loudnorm_I")}}
         timing, fb = _tts_one_language(lang, scripts[lang], audio_dir,
-                                       voice_cfgs[lang], gap, force, model)
+                                       vcfg, gap, force, model)
         all_fallback += [f"{lang}:{s}" for s in fb]
         mp3 = audio_dir / f"narration.{lang}.mp3"
         result[lang] = {"narration": str(mp3), "total_seconds": round(probe_duration(mp3), 1)}

@@ -10,3 +10,5 @@ assets/cache/
 
 # 模型缓存不在项目内（在 ~/.cache/huggingface）
 weekly_video/topapi.env
+# 克隆声源（他人声音样本，不入库）
+episodes/*/assets/voice/

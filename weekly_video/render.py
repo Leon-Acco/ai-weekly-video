@@ -450,6 +450,13 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             f'data-start="{start}" data-duration="{d}" '
             f'data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>'
             for cid, start, d in hosts)
+        # 旁白音轨（存在即挂载——声画一体）
+        audio_tag = ""
+        narration_mp3 = ep_dir / "assets" / "audio" / f"narration.{lang}.mp3"
+        if narration_mp3.exists():
+            shutil.copy(narration_mp3, rdir / "assets" / "narration.mp3")
+            audio_tag = ('      <audio id="narration" class="clip" src="assets/narration.mp3" '
+                         f'data-start="0" data-volume="1"></audio>\n')
         index = f"""<html>
   <head>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
@@ -458,7 +465,7 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}"
          data-width="{W}" data-height="{H}">
 {mounts}
-    </div>
+{audio_tag}    </div>
     <script>
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
     </script>

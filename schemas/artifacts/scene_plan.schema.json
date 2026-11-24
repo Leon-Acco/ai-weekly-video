@@ -14,7 +14,7 @@
     "target_seconds": {
       "type": "number",
       "minimum": 55,
-      "maximum": 65
+      "maximum": 240
     },
     "scenes": {
       "type": "array",
@@ -41,6 +41,14 @@
               "s3",
               "s4",
               "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "sec-oss",
+              "sec-papers",
+              "sec-trends",
               "roundup",
               "insight",
               "outro"
@@ -49,6 +57,7 @@
           },
           "type": {
             "enum": [
+              "scroll_story",
               "brand_intro",
               "text_card",
               "stat_card",
@@ -58,7 +67,9 @@
               "comparison",
               "insight_card",
               "fact_panel",
-              "brand_outro"
+              "brand_outro",
+              "data_card",
+              "ai_visual"
             ],
             "description": "fact_panel=关键数据面板（日报格式：标签+数值行+来源标注）"
           },
@@ -215,6 +226,13 @@
               "null"
             ],
             "description": "fact_panel 表头标题（默认 KEY DATA · 关键数据/能力；速览板块用如 GITHUB TRENDING · 开源榜）"
+          },
+          "bg_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "AI 生成背景图（暗化铺底）"
           }
         }
       }

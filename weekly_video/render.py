@@ -258,6 +258,123 @@ def comp_outro(pb: dict, comp_id: str, dur: float, vol: int, text: str) -> str:
     ])
 
 
+
+def comp_data_card(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
+                   seg_label: str, lang: str, bg_image: Path | None = None) -> str:
+    """数据卡：无真实截图的事件——大数字 + 关键行 + 逐句字幕（品牌块驻留）"""
+    claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
+    rows = sc.get("data_rows") or []
+    stat = sc.get("stat")
+    cues = sc.get("cues") or []
+    body = ""
+    if bg_image:
+        body = (f'<div class="bghold" data-layout-ignore>'
+                f'<img src="assets/{comp_id}-bg{bg_image.suffix}" alt=""></div>'
+                f'<div class="bgdim" data-layout-ignore></div>')
+    body += f"""
+    <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
+    {_brand(vol, seg_label)}
+    """
+    css = f"""
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 180px; right: 60px;
+      font-size: 48px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
+      display: flex; justify-content: space-between; align-items: flex-end; }}
+    #{comp_id}-claim::after {{ content: '{(sc.get("source_note") or "")}'; font-size: 24px;
+      color: #8b98a9; font-weight: 400; }}
+    """
+    tweens = [
+        f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, y: 24 }}, '
+        f'{{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, 0.25);',
+    ]
+    top = 300
+    if stat:
+        body += (f'<div id="{comp_id}-stat" class="clip en brand" data-start="0.4" '
+                 f'data-duration="20">{stat}</div>')
+        css += (f'#{comp_id}-stat {{ position: absolute; left: 40px; right: 40px; top: {top}px;'
+                f' text-align: center; font-size: 130px; font-weight: 900; color: #22d3ee; }}')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-stat", {{ opacity: 0, scale: 1.25, filter: "blur(8px)" }}, '
+            f'{{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }}, 0.4);')
+        top += 190
+    for i, row in enumerate(rows):
+        rt = top + i * 120
+        body += (
+            f'<div class="row" id="{comp_id}-r{i}" data-start="{0.6 + i * 0.3:.2f}" data-duration="20">'
+            f'<div class="row-label">{row["label"]}</div>'
+            f'<div class="row-value">{row["value"]}</div></div>')
+        css += (f'#{comp_id}-r{i} {{ top: {rt}px; }}')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-r{i}", {{ opacity: 0, x: -40, filter: "blur(4px)" }}, '
+            f'{{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }}, '
+            f'{0.6 + i * 0.3:.2f});')
+    css += """
+    .row { position: absolute; left: 60px; right: 60px; height: 100px;
+      display: flex; align-items: center; justify-content: space-between; gap: 26px;
+      background: rgba(30,41,59,0.5); border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 18px; padding: 0 36px; box-sizing: border-box; }
+    .row-label { font-size: 32px; color: #94a3b8; font-weight: 700; }
+    .row-value { font-size: 36px; font-weight: 800; color: #f2f5f9;
+      font-family: 'Inter', 'PingFangLocal', sans-serif; text-align: right; }
+    """
+    # 逐句字幕
+    for i, cue in enumerate(cues):
+        start = cue["t"] if i > 0 else 0.15
+        cend = cues[i + 1]["t"] if i + 1 < len(cues) else dur
+        cdur = max(round(cend - start, 2), 0.8)
+        body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
+                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
+            f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
+    return _page(comp_id, css, body, tweens)
+
+
+
+def comp_ai_visual(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
+                   seg_label: str, lang: str, img_path: Path) -> str:
+    """AI 生成图场景：全幅慢推 + 大字断言 + 逐句字幕（氛围/示意，标注 AI-GENERATED）"""
+    img_src = f"assets/{comp_id}{img_path.suffix}"
+    claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
+    cues = sc.get("cues") or []
+    body = f"""
+    <div class="bghold" data-layout-ignore><img id="{comp_id}-bg" src="{img_src}" alt=""></div>
+    <div class="bgdim" data-layout-ignore></div>
+    <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
+    <div id="{comp_id}-tag" class="clip en" data-start="0.3" data-duration="20">AI-GENERATED</div>
+    {_brand(vol, seg_label)}
+    """
+    css = f"""
+    .bghold {{ position: absolute; inset: 0; overflow: hidden; }}
+    .bghold img {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      object-fit: cover; }}
+    .bgdim {{ position: absolute; inset: 0;
+      background: linear-gradient(rgba(10,14,20,0.35), rgba(10,14,20,0.55)); }}
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 180px; right: 60px;
+      font-size: 56px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
+      text-shadow: 0 4px 24px rgba(10,14,20,0.8);
+      display: flex; justify-content: space-between; align-items: flex-end; }}
+    #{comp_id}-tag {{ position: absolute; right: 60px; top: 246px; font-size: 22px;
+      letter-spacing: 4px; color: rgba(242,245,249,0.55); }}
+    """
+    tweens = [
+        f'tl.fromTo("#{comp_id}-bg", {{ scale: 1.08 }}, {{ scale: 1.18, duration: {dur}, '
+        f'ease: "none" }}, 0);',
+        f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, filter: "blur(8px)" }}, '
+        f'{{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }}, 0.15);',
+        f'tl.fromTo("#{comp_id}-tag", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.3);',
+    ]
+    for i, cue in enumerate(cues):
+        start = cue["t"] if i > 0 else 0.15
+        cend = cues[i + 1]["t"] if i + 1 < len(cues) else dur
+        cdur = max(round(cend - start, 2), 0.8)
+        body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
+                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
+            f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
+    return _page(comp_id, css, body, tweens)
+
+
 SEG_LABELS = {"hook": "一周 AI 大事", "s1": "第一件", "s2": "第二件", "s3": "第三件",
               "insight": "本周观点", "outro": "下期见"}
 
@@ -297,6 +414,22 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
                 shutil.copy(plate, rdir / "assets" / f"{comp_id}{plate.suffix}")
                 html = comp_scroll_story(pb, sc, comp_id, dur, project["vol"],
                                          seg_label, plate, lang)
+            elif st == "ai_visual":
+                img = ep_dir / sc["plate"]
+                if not img.exists():
+                    raise FileNotFoundError(f"AI 图缺失: {img}")
+                shutil.copy(img, rdir / "assets" / f"{comp_id}{img.suffix}")
+                html = comp_ai_visual(pb, sc, comp_id, dur, project["vol"],
+                                      seg_label, lang, img)
+            elif st == "data_card":
+                bg = None
+                if sc.get("bg_image"):
+                    bg_src = ep_dir / sc["bg_image"]
+                    if bg_src.exists():
+                        shutil.copy(bg_src, rdir / "assets" / f"{comp_id}-bg{bg_src.suffix}")
+                        bg = bg_src
+                html = comp_data_card(pb, sc, comp_id, dur, project["vol"],
+                                      seg_label, lang, bg_image=bg)
             elif st == "insight_card":
                 html = comp_insight(pb, comp_id, dur, project["vol"],
                                     sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or "")

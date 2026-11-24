@@ -23,7 +23,7 @@
     "segments": {
       "type": "array",
       "minItems": 6,
-      "maxItems": 11,
+      "maxItems": 16,
       "items": {
         "type": "object",
         "required": [
@@ -42,6 +42,14 @@
               "s3",
               "s4",
               "s5",
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "sec-oss",
+              "sec-papers",
+              "sec-trends",
               "roundup",
               "insight",
               "outro"

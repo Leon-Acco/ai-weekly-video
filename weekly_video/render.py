@@ -261,8 +261,63 @@ def comp_text_card(pb: dict, comp_id: str, dur: float, num: str, tag: str, color
     ])
 
 
+def comp_fact_panel(pb: dict, comp_id: str, dur: float, num: str, tag: str, color: str,
+                    claim: str, rows: list[dict], source: str | None) -> str:
+    """数据面板：日报格式——主张标题 + 关键数据行（label/value）逐行入场 + 来源标注"""
+    head_html, head_css = _story_head(comp_id, num, tag, color)
+    foot_html, foot_css = _story_foot(comp_id, color)
+    row_html, row_css, row_tl = "", "", ""
+    top0 = 470
+    for i, r in enumerate(rows):
+        top = top0 + i * 250
+        val = r["value"]
+        val_cls = "num" if any(ch.isdigit() for ch in val) else "txt"
+        row_html += (
+            f'<div class="row" id="{comp_id}-r{i}" data-start="{0.5 + i * 0.4:.2f}" data-duration="20">'
+            f'<div class="row-label">{r["label"]}</div>'
+            f'<div class="row-value {val_cls}">{val}</div></div>')
+        row_css += (f'#{comp_id}-r{i} {{ top: {top}px; }}')
+        row_tl += (f'tl.fromTo("#{comp_id}-r{i}", {{ opacity: 0, x: -44, filter: "blur(5px)" }}, '
+                   f'{{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }}, '
+                   f'{0.5 + i * 0.4:.2f});')
+    src_html = src_css = ""
+    if source:
+        src_html = (f'<div id="{comp_id}-src" class="clip" data-start="0.6" data-duration="20">'
+                    f'来源：{source.replace("已核实", "")}<span class="check">✓已核实</span></div>')
+        src_css = (f'#{comp_id}-src {{ position: absolute; left: 66px; top: 1240px;'
+                   f' font-size: 27px; color: var(--faint); letter-spacing: 1px; }}'
+                   f'#{comp_id}-src .check {{ color: var(--cyan); }}')
+    style = f"""
+    {head_css}{foot_css}{row_css}{src_css}
+    #{comp_id}-claim {{ position: absolute; left: 66px; top: 350px; right: 66px;
+      font-size: 52px; font-weight: 800; line-height: 1.3; }}
+    .row {{ position: absolute; left: 66px; right: 66px; height: 215px;
+      background: rgba(30,41,59,0.55); border: 1px solid rgba(59,130,246,0.28);
+      border-radius: 22px; padding: 34px 40px; box-sizing: border-box; }}
+    .row-label {{ font-size: 32px; color: var(--dim); font-weight: 700; letter-spacing: 2px; }}
+    .row-value {{ margin-top: 16px; font-size: 50px; font-weight: 800; color: var(--ink);
+      letter-spacing: 1px; font-family: 'Inter', 'PingFangLocal', sans-serif; }}
+    .row-value.num {{ color: var(--cyan); }}
+    """
+    return _page(comp_id, style, f"""
+    {head_html}
+    <div id="{comp_id}-claim" class="clip" data-start="0.25" data-duration="20">{claim}</div>
+    {row_html}
+    {src_html}
+    {foot_html}
+""", [
+        f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, y: 30, filter: "blur(5px)" }}, '
+        f'{{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }}, 0.25);',
+        row_tl,
+        f'tl.fromTo("#{comp_id}-src", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.6);',
+        f'tl.fromTo("#{comp_id}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur}, ease: "none", transformOrigin: "left" }}, 0);',
+        f'tl.fromTo("#{comp_id}-ghost", {{ opacity: 0, x: 60 }}, {{ opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }}, 0);',
+        f'tl.fromTo("#{comp_id}-tagchip", {{ opacity: 0, x: -36 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }}, 0.15);',
+    ])
+
+
 def comp_article_visual(pb: dict, comp_id: str, dur: float, num: str, tag: str, color: str,
-                        img_src: str, claim: str, highlight: list[str]) -> str:
+                        img_src: str, claim: str, highlight: list[str], source: str | None = None) -> str:
     """图文卡：圆角图片卡（慢推）+ 底部渐隐 + 图下大字断言"""
     head_html, head_css = _story_head(comp_id, num, tag, color)
     foot_html, foot_css = _story_foot(comp_id, color)
@@ -277,6 +332,8 @@ def comp_article_visual(pb: dict, comp_id: str, dur: float, num: str, tag: str, 
       object-fit: cover; }}
     #{comp_id}-shade {{ position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
       background: linear-gradient(transparent, rgba(10,14,20,0.85)); }}
+    #{comp_id}-src {{ position: absolute; right: 84px; top: 1002px; font-size: 26px;
+      color: var(--dim); letter-spacing: 1px; text-shadow: 0 2px 8px rgba(10,14,20,0.8); }}
     """
     return _page(comp_id, style, f"""
     {head_html}
@@ -284,6 +341,7 @@ def comp_article_visual(pb: dict, comp_id: str, dur: float, num: str, tag: str, 
       <img src="{img_src}" alt="">
       <div id="{comp_id}-shade"></div>
     </div>
+    {f'<div id="{comp_id}-src" class="clip en" data-start="0.9" data-duration="20" data-layout-allow-overlap>{source}</div>' if source else ""}
     {claim_html}
     {foot_html}
 """, [
@@ -398,7 +456,7 @@ def _build_project(ep_dir: Path, pb: dict, plan: dict, scripts: dict[str, dict],
     seg_order = [s["id"] for s in scripts["zh"]["segments"]]
     asset_by_scene = {e["scene_id"]: e for e in manifest["entries"]}
     stories = _story_meta(ep_dir)
-    gap = 0.3
+    gap = 0.1
 
     for lang in langs:
         script = scripts[lang]
@@ -459,8 +517,13 @@ def _build_project(ep_dir: Path, pb: dict, plan: dict, scripts: dict[str, dict],
                     ins = next(s for s in script["segments"] if s["id"] == "insight")
                     hl = (ins["subtitles"][0].get("highlight") if ins.get("subtitles") else []) or []
                     html = comp_insight(pb, comp_id, dur, ov, hl)
+                elif st == "fact_panel":
+                    rows = sc.get("data_rows") or []
+                    html = comp_fact_panel(pb, comp_id, dur, num, tag, color,
+                                           ov, rows, sc.get("source_note"))
                 elif st in ("article_visual", "product_shot") and img:
-                    html = comp_article_visual(pb, comp_id, dur, num, tag, color, img, ov, [])
+                    html = comp_article_visual(pb, comp_id, dur, num, tag, color, img, ov, [],
+                                               source=sc.get("source_note"))
                 elif st == "broll" and sid == "hook":
                     # 钩子主张取旁白第一分句（主题句只做小字标签）
                     hk = next(s for s in script["segments"] if s["id"] == "hook")

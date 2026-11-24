@@ -18,8 +18,8 @@
           "seg": { "enum": ["hook", "intro", "s1", "s2", "s3", "insight", "outro"], "description": "所属脚本段落" },
           "type": {
             "enum": ["brand_intro", "text_card", "stat_card", "product_shot", "broll",
-                     "article_visual", "comparison", "insight_card", "brand_outro"],
-            "description": "brand_intro/outro=品牌动画; product_shot=真实产品界面/演示; broll=氛围镜头; stat_card=数字; comparison=对比"
+                     "article_visual", "comparison", "insight_card", "fact_panel", "brand_outro"],
+            "description": "fact_panel=关键数据面板（日报格式：标签+数值行+来源标注）"
           },
           "seconds": { "type": "number", "minimum": 1, "maximum": 16 },
           "shot_language": {
@@ -33,6 +33,19 @@
           },
           "text_overlay": { "type": ["string", "null"], "description": "叠加的关键文字（共享/中文）" },
           "text_overlay_en": { "type": ["string", "null"], "description": "英文版画面文字（en 渲染优先于 text_overlay）" },
+          "data_rows": {
+            "type": ["array", "null"],
+            "description": "fact_panel 场景的关键数据行（对齐日报「关键数据/能力」列）",
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": { "type": "string" },
+                "value": { "type": "string" }
+              }
+            }
+          },
+          "source_note": { "type": ["string", "null"], "description": "来源标注（如：量子位 · 已核实）" },
           "asset_need": {
             "type": ["object", "null"],
             "description": "素材需求（assets 阶段执行；null 表示纯排版场景）",

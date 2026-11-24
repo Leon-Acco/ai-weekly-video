@@ -24,6 +24,18 @@ stages:
     success_criteria: news_digest.json 通过 schema 校验，候选 ≥ 15 条
     human_approval_default: false
 
+  - id: plan
+    skill: skills/pipelines/weekly-news/plan-director.md
+    produces: episode_plan
+    required_artifacts_in: [news_digest]
+    tools_available: []
+    review_focus: >
+      全部大事一件不少；每件事有叙事线（问题→事实→影响）与画面方案
+      （真实截图页 / AI 生成图，AI 图不得伪造界面或现场）；
+      时长预算与旁白字数匹配（6.9字/s）；AI 图清单与截图页清单可执行。
+    success_criteria: episode_plan.json 覆盖 digest 全部重要事件
+    human_approval_default: true     # 门 0：制作规划审核
+
   - id: select
     skill: skills/pipelines/weekly-news/editor-director.md
     produces: selected_news
@@ -72,11 +84,22 @@ stages:
     success_criteria: asset_manifest.json 通过 schema 校验，每条新闻有可用视觉或 text_card
     human_approval_default: false
 
+  - id: voice
+    skill: skills/pipelines/weekly-news/voice-director.md
+    produces: narration
+    required_artifacts_in: [script]
+    tools_available: [tts]
+    review_focus: >
+      VoiceStudio 播报按 cue 时间轴逐段合成；语速与画面节拍匹配；
+      无 fallback 段或已人工确认；音轨回填 HTML 后时长一致。
+    success_criteria: assets/audio/narration.{zh,en}.mp3 与 HTML 时长一致
+    human_approval_default: false
+
   - id: compose
     skill: skills/pipelines/weekly-news/compose-director.md
     produces: renders
     required_artifacts_in: [scene_plan, script, asset_manifest]
-    tools_available: [tts, render]
+    tools_available: [tts, render, ai_image, capture]
     review_focus: >
       zh/en 双成片均已渲染；hyperframes lint/check 通过（硬门禁）；
       总长 55~65s；字幕与旁白同步；品牌元素（色板/字体/片头片尾）来自 playbook；

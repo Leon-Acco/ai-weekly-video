@@ -22,7 +22,7 @@
     },
     "segments": {
       "type": "array",
-      "minItems": 7,
+      "minItems": 6,
       "maxItems": 11,
       "items": {
         "type": "object",

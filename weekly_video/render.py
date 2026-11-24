@@ -263,51 +263,76 @@ def comp_text_card(pb: dict, comp_id: str, dur: float, num: str, tag: str, color
 
 def comp_fact_panel(pb: dict, comp_id: str, dur: float, num: str, tag: str, color: str,
                     claim: str, rows: list[dict], source: str | None) -> str:
-    """数据面板：日报格式——主张标题 + 关键数据行（label/value）逐行入场 + 来源标注"""
+    """数据面板：日报表格化——主张 + 表头 + 关键数据行（label 左 / 数值右）+ 来源标注。
+
+    行数自适应：5 行紧凑表占满内容带（350~1330），行高与字号随之缩放。
+    """
     head_html, head_css = _story_head(comp_id, num, tag, color)
     foot_html, foot_css = _story_foot(comp_id, color)
+    n = max(len(rows), 1)
+    top0 = 452          # 表头下的首行
+    row_h = min(150, (1235 - top0) // n) if n > 4 else 165
+    row_gap = 0
+
+    # 表头（对齐日报表格列名）
+    header = (f'<div id="{comp_id}-thead" class="clip en" data-start="0.35" data-duration="20">'
+              f'KEY DATA · 关键数据/能力</div>')
+    head_css += (f'#{comp_id}-thead {{ position: absolute; left: 66px; top: 374px;'
+                 f' font-size: 26px; letter-spacing: 4px; color: var(--faint); font-weight: 700; }}'
+                 f'#{comp_id}-thead-line {{ position: absolute; left: 66px; right: 66px; top: 420px;'
+                 f' height: 2px; background: rgba(59,130,246,0.4); }}')
+    header += f'<div id="{comp_id}-thead-line" class="clip" data-start="0.4" data-duration="20"></div>'
+
     row_html, row_css, row_tl = "", "", ""
-    top0 = 470
     for i, r in enumerate(rows):
-        top = top0 + i * 250
+        top = top0 + 20 + i * row_h
         val = r["value"]
         val_cls = "num" if any(ch.isdigit() for ch in val) else "txt"
+        alt = " alt" if i % 2 == 0 else ""
         row_html += (
-            f'<div class="row" id="{comp_id}-r{i}" data-start="{0.5 + i * 0.4:.2f}" data-duration="20">'
-            f'<div class="row-label">{r["label"]}</div>'
+            f'<div class="row{alt}" id="{comp_id}-r{i}" data-start="{0.5 + i * 0.28:.2f}" data-duration="20">'
+            f'<div class="row-label"><span class="ridx">{i + 1:02d}</span>{r["label"]}</div>'
             f'<div class="row-value {val_cls}">{val}</div></div>')
-        row_css += (f'#{comp_id}-r{i} {{ top: {top}px; }}')
-        row_tl += (f'tl.fromTo("#{comp_id}-r{i}", {{ opacity: 0, x: -44, filter: "blur(5px)" }}, '
-                   f'{{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }}, '
-                   f'{0.5 + i * 0.4:.2f});')
+        row_css += f'#{comp_id}-r{i} {{ top: {top}px; height: {row_h - 12}px; }}'
+        row_tl += (f'tl.fromTo("#{comp_id}-r{i}", {{ opacity: 0, x: -40, filter: "blur(4px)" }}, '
+                   f'{{ opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }}, '
+                   f'{0.5 + i * 0.28:.2f});')
     src_html = src_css = ""
     if source:
         src_html = (f'<div id="{comp_id}-src" class="clip" data-start="0.6" data-duration="20">'
                     f'来源：{source.replace("已核实", "")}<span class="check">✓已核实</span></div>')
-        src_css = (f'#{comp_id}-src {{ position: absolute; left: 66px; top: 1240px;'
+        src_css = (f'#{comp_id}-src {{ position: absolute; left: 66px; top: 1258px;'
                    f' font-size: 27px; color: var(--faint); letter-spacing: 1px; }}'
                    f'#{comp_id}-src .check {{ color: var(--cyan); }}')
     style = f"""
     {head_css}{foot_css}{row_css}{src_css}
-    #{comp_id}-claim {{ position: absolute; left: 66px; top: 350px; right: 66px;
-      font-size: 52px; font-weight: 800; line-height: 1.3; }}
-    .row {{ position: absolute; left: 66px; right: 66px; height: 215px;
-      background: rgba(30,41,59,0.55); border: 1px solid rgba(59,130,246,0.28);
-      border-radius: 22px; padding: 34px 40px; box-sizing: border-box; }}
-    .row-label {{ font-size: 32px; color: var(--dim); font-weight: 700; letter-spacing: 2px; }}
-    .row-value {{ margin-top: 16px; font-size: 50px; font-weight: 800; color: var(--ink);
-      letter-spacing: 1px; font-family: 'Inter', 'PingFangLocal', sans-serif; }}
+    #{comp_id}-claim {{ position: absolute; left: 66px; top: 296px; right: 66px;
+      font-size: 48px; font-weight: 800; line-height: 1.25; }}
+    .row {{ position: absolute; left: 66px; right: 66px; box-sizing: border-box;
+      display: flex; align-items: center; justify-content: space-between; gap: 30px;
+      border-bottom: 1px solid rgba(148,163,184,0.14); }}
+    .row.alt {{ background: rgba(30,41,59,0.30); }}
+    .row-label {{ font-size: 31px; color: var(--dim); font-weight: 700; letter-spacing: 1px;
+      white-space: nowrap; display: flex; align-items: center; gap: 16px; }}
+    .row-label .ridx {{ font-family: 'Space Mono', monospace; font-size: 26px;
+      color: var(--accent); font-weight: 700; }}
+    .row-value {{ font-size: 40px; font-weight: 800; color: var(--ink);
+      letter-spacing: 0px; font-family: 'Inter', 'PingFangLocal', sans-serif;
+      text-align: right; line-height: 1.25; }}
     .row-value.num {{ color: var(--cyan); }}
     """
     return _page(comp_id, style, f"""
     {head_html}
     <div id="{comp_id}-claim" class="clip" data-start="0.25" data-duration="20">{claim}</div>
+    {header}
     {row_html}
     {src_html}
     {foot_html}
 """, [
         f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, y: 30, filter: "blur(5px)" }}, '
         f'{{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }}, 0.25);',
+        f'tl.fromTo("#{comp_id}-thead-line", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.4, ease: "power3.inOut", transformOrigin: "left" }}, 0.4);',
+        f'tl.fromTo("#{comp_id}-thead", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.35);',
         row_tl,
         f'tl.fromTo("#{comp_id}-src", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.6);',
         f'tl.fromTo("#{comp_id}-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {dur}, ease: "none", transformOrigin: "left" }}, 0);',

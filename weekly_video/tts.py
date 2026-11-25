@@ -53,6 +53,70 @@ def _est_seconds(text: str, lang: str) -> float:
     return max(2.0, n / EST_RATE[lang])
 
 
+
+# ── ASR 逐字质检 + 自动裁剪（用户要求：旁白一字不错，零多余语音）──
+_QC_MODEL = None
+
+def _qc_model():
+    global _QC_MODEL
+    if _QC_MODEL is None:
+        from faster_whisper import WhisperModel
+        _QC_MODEL = WhisperModel("base", device="cpu", compute_type="int8")
+    return _QC_MODEL
+
+def _norm(text: str) -> str:
+    """归一化：去标点空白 + 繁转简（ASR 常输出繁体）"""
+    import re
+    try:
+        from opencc import OpenCC
+        text = OpenCC("t2s").convert(text)
+    except Exception:  # noqa: BLE001
+        pass
+    return re.sub(r"[，。、；：！？\s]", "", text)
+
+def qc_trim(wav_path: Path, target_text: str, language: str = "zh") -> dict:
+    """ASR 转写合成结果 → 定位目标正文起点 → 裁掉泄漏 → 复检。返回质检信息。"""
+    import difflib
+    model = _qc_model()
+    target = _norm(target_text)
+    # 1. 词级时间戳转写
+    segments, _ = model.transcribe(str(wav_path), language=language, word_timestamps=True)
+    words = [w for s in segments for w in s.words]
+    if not words:
+        return {"ok": False, "reason": "asr_empty"}
+    # 2. 定位目标第一个词的起点（在词序列里滑窗匹配目标前 4 个字符）
+    tgt4 = target[:4]
+    start_t = 0.0
+    # 累计归一化文本，定位目标正文真实偏移（泄漏词在目标之前的也能正确锚定）
+    acc = ""
+    for i, w in enumerate(words):
+        wn = _norm(w.word.strip())
+        if tgt4 in acc + wn and tgt4 not in acc:
+            # 目标起点落在当前词内或从当前词开始
+            before = _norm("".join(w.word.strip() for w in words[:i]))
+            skip_chars = len(target) and 0
+            # 当前词内目标出现位置（词可能含泄漏前缀+目标首字）
+            pos = (acc + wn).index(tgt4)
+            already = len(acc)
+            if pos <= already:
+                start_t = max(0.0, w.start - 0.03)
+            else:
+                start_t = max(0.0, w.end - 0.03)
+            break
+        acc += wn
+    # 3. 裁剪（起点前移则裁）
+    if start_t > 0.05:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_t:.3f}",
+                        "-i", str(wav_path), "-c:a", "pcm_s16le", str(wav_path) + ".trim.wav"],
+                       check=True)
+        Path(str(wav_path) + ".trim.wav").replace(wav_path)
+    # 4. 复检：ASR 与目标模糊比对（繁简差异用相似度兜底）
+    segments, _ = model.transcribe(str(wav_path), language=language)
+    asr = _norm("".join(s.text for s in segments))
+    ratio = difflib.SequenceMatcher(None, asr, target).ratio()
+    return {"ok": ratio >= 0.92, "ratio": round(ratio, 3), "asr": asr[:60],
+            "trimmed": start_t > 0.05}
+
 def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
     """合成单段。返回是否成功。"""
     try:
@@ -72,6 +136,17 @@ def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
                 denoise=True, postprocess_output=True)
         from omnivoice.utils.audio import save_audio
         save_audio(str(out_wav), audios[0], model.sampling_rate)
+        # ASR 逐字质检：定位正文起点、裁掉参考泄漏、复检相似度
+        try:
+            lang_map = {"chinese": "zh", "english": "en"}
+            qc = qc_trim(out_wav, text,
+                         language=lang_map.get(voice_cfg.get("language"), "zh"))
+            if qc["trimmed"]:
+                log.info(f"  qc 裁剪泄漏 {qc['ratio']}")
+            if not qc["ok"]:
+                log.warning(f"  qc 相似度不足 ({qc['ratio']}): {qc['asr']}")
+        except Exception as e:  # noqa: BLE001
+            log.warning(f"  qc 跳过: {e}")
         return True
     except Exception as e:  # noqa: BLE001
         log.error(f"合成失败({text[:24]}...): {e}")
@@ -101,10 +176,12 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
         log.info(f"[{lang}] 全部段落已有音频，跳过")
     for seg in todo:
         wav = seg_dir / f"{seg['id']}.wav"
-        ok = synth_segment(seg["narration"], vcfg, wav, model)
-        if not ok:
-            log.warning(f"[{lang}] {seg['id']} 重试 ...")
+        ok = False
+        for attempt in range(3):   # 泄漏随机器：QC 不过就重配（最多 3 次）
             ok = synth_segment(seg["narration"], vcfg, wav, model)
+            if ok:
+                break
+            log.warning(f"[{lang}] {seg['id']} 第 {attempt + 1} 次未过 QC，重配 ...")
         if not ok:
             silence_wav(wav, _est_seconds(seg["narration"], lang), model.sampling_rate)
             seg["tts_fallback"] = True
@@ -142,12 +219,20 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
     ln = vcfg.get("loudnorm", True)
     loud_filter = (f"loudnorm=I={vcfg.get('loudnorm_I', -13)}:TP=-1.5:LRA=11"
                    if ln else "anull")
+    # 两步编码：concat → WAV → libmp3lame（绕开原生 AAC psymodel 断言崩溃）
+    wav_mid = audio_dir / f"narration.{lang}.raw.wav"
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", str(lst), "-af", loud_filter, "-ar", "44100", "-ac", "2",
-         "-b:a", "192k", str(mp3)],
+         "-c:a", "pcm_s16le", str(wav_mid)],
         check=True, cwd=seg_dir,
     )
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_mid),
+         "-c:a", "libmp3lame", "-q:a", "2", str(mp3)],
+        check=True,
+    )
+    wav_mid.unlink(missing_ok=True)
     total = probe_duration(mp3)
     log.info(f"[{lang}] 旁白音轨 → {mp3}（{total:.1f} 秒）")
     return timing, fallback

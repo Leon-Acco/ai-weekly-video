@@ -55,25 +55,34 @@ def main():
     rdir = Path(r["built"][LANG]["dir"])
     print(f"HTML 重建：{rdir}（{r['built'][LANG]['seconds']}s）")
 
-    # 4. 音轨：段 WAV + 0.3s 静音拼接（顺序与场景一致）
+    # 4. 音轨：原始 PCM 物理拼接（concat demuxer 有时长 bug，弃用）
     seg_dir = EP / "assets" / "audio" / LANG
     segs = [s["id"] for s in script["segments"]]
     audio_dir = EP / "assets" / "audio"
-    lst = seg_dir / "concat_sync.txt"
-    lines = []
-    for i, sid in enumerate(segs):
-        lines.append(f"file '{sid}.wav'")
-        if i < len(segs) - 1:
-            lines.append(f"file 'gap_{GAP}.wav'")
-    lst.write_text("\n".join(lines), encoding="utf-8")
-    gap_wav = seg_dir / f"gap_{GAP}.wav"
+    raw_dir = seg_dir / "raw_sync"
+    raw_dir.mkdir(exist_ok=True)
+    raw_files = []
+    for sid in segs:
+        rf = raw_dir / f"{sid}.raw"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(seg_dir / f"{sid}.wav"),
+                        "-f", "s16le", "-ar", "24000", "-ac", "1", str(rf)], check=True)
+        raw_files.append(rf)
+    gap_raw = raw_dir / "gap.raw"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
-                    "-i", f"anullsrc=r=24000:cl=mono", "-t", f"{GAP}",
-                    "-c:a", "pcm_s16le", str(gap_wav)], check=True)
+                    "-i", "anullsrc=r=24000:cl=mono", "-t", f"{GAP}",
+                    "-f", "s16le", str(gap_raw)], check=True)
+    allf = raw_dir / "all.raw"
+    with open(allf, "wb") as out:
+        for i, rf in enumerate(raw_files):
+            out.write(rf.read_bytes())
+            if i < len(raw_files) - 1:
+                out.write(gap_raw.read_bytes())
     mp3 = audio_dir / f"narration.{LANG}.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", str(lst), "-ar", "44100", "-b:a", "128k", str(mp3)], check=True,
-                   cwd=seg_dir)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000",
+                    "-ac", "1", "-i", str(allf),
+                    "-af", f"loudnorm=I=-13:TP=-1.5:LRA=11",
+                    "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-q:a", "2",
+                    str(mp3)], check=True)
     shutil.copy(mp3, rdir / "assets" / "narration.mp3")
     d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                         "-of", "csv=p=0", str(mp3)], capture_output=True, text=True).stdout.strip()

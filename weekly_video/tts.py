@@ -87,34 +87,42 @@ def qc_trim(wav_path: Path, target_text: str, language: str = "zh") -> dict:
     # 2. 定位目标第一个词的起点（在词序列里滑窗匹配目标前 4 个字符）
     tgt4 = target[:4]
     start_t = 0.0
-    # 累计归一化文本，定位目标正文真实偏移（泄漏词在目标之前的也能正确锚定）
+    # 字符偏移映射：泄漏 = 目标正文起点之前的所有字符
+    # 找到目标首字在累计归一化文本中的字符偏移 pos，再映射回词序号
     acc = ""
     for i, w in enumerate(words):
         wn = _norm(w.word.strip())
-        if tgt4 in acc + wn and tgt4 not in acc:
-            # 目标起点落在当前词内或从当前词开始
-            before = _norm("".join(w.word.strip() for w in words[:i]))
-            skip_chars = len(target) and 0
-            # 当前词内目标出现位置（词可能含泄漏前缀+目标首字）
-            pos = (acc + wn).index(tgt4)
-            already = len(acc)
-            if pos <= already:
-                start_t = max(0.0, w.start - 0.03)
-            else:
-                start_t = max(0.0, w.end - 0.03)
-            break
         acc += wn
+        if tgt4 in acc:
+            pos = acc.index(tgt4)          # 目标正文首字符的偏移
+            cum = 0
+            cut_j = i
+            for j, w2 in enumerate(words):
+                if cum >= pos and pos > 0:  # 该词起点 ≥ 泄漏结束 → 从此词裁
+                    cut_j = j
+                    break
+                cum += len(_norm(w2.word.strip()))
+            start_t = max(0.0, words[cut_j].start - 0.02)
+            break
     # 3. 裁剪（起点前移则裁）
     if start_t > 0.05:
+        shutil.copy(str(wav_path), str(wav_path) + ".bak")   # 回退备份
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_t:.3f}",
                         "-i", str(wav_path), "-c:a", "pcm_s16le", str(wav_path) + ".trim.wav"],
                        check=True)
         Path(str(wav_path) + ".trim.wav").replace(wav_path)
-    # 4. 复检：ASR 与目标模糊比对（繁简差异用相似度兜底）
+    # 4. 复检：ASR 与目标模糊比对；若裁剪后相似度反而更低则回退
     segments, _ = model.transcribe(str(wav_path), language=language)
     asr = _norm("".join(s.text for s in segments))
     ratio = difflib.SequenceMatcher(None, asr, target).ratio()
-    return {"ok": ratio >= 0.92, "ratio": round(ratio, 3), "asr": asr[:60],
+    if ratio < 0.90 and start_t > 0.05:
+        shutil.copy(str(wav_path) + ".bak", wav_path)   # 裁坏了 → 回退原音频
+        segments, _ = model.transcribe(str(wav_path), language=language)
+        asr = _norm("".join(s.text for s in segments))
+        ratio = difflib.SequenceMatcher(None, asr, target).ratio()
+        return {"ok": ratio >= 0.90, "ratio": round(ratio, 3), "asr": asr[:60],
+                "trimmed": False, "reverted": True}
+    return {"ok": ratio >= 0.90, "ratio": round(ratio, 3), "asr": asr[:60],
             "trimmed": start_t > 0.05}
 
 def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:

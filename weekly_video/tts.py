@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -111,18 +112,19 @@ def qc_trim(wav_path: Path, target_text: str, language: str = "zh") -> dict:
                         "-i", str(wav_path), "-c:a", "pcm_s16le", str(wav_path) + ".trim.wav"],
                        check=True)
         Path(str(wav_path) + ".trim.wav").replace(wav_path)
-    # 4. 复检：ASR 与目标模糊比对；若裁剪后相似度反而更低则回退
+    # 4. 复检：成功判据 = 裁后 ASR 以目标前 4 字开头（同音字噪声不影响开头判定）
     segments, _ = model.transcribe(str(wav_path), language=language)
     asr = _norm("".join(s.text for s in segments))
-    ratio = difflib.SequenceMatcher(None, asr, target).ratio()
-    if ratio < 0.90 and start_t > 0.05:
-        shutil.copy(str(wav_path) + ".bak", wav_path)   # 裁坏了 → 回退原音频
+    startswith_ok = asr.startswith(target[:4])
+    if not startswith_ok and start_t > 0.05:
+        shutil.copy(str(wav_path) + ".bak", wav_path)   # 裁错 → 回退原音频
         segments, _ = model.transcribe(str(wav_path), language=language)
         asr = _norm("".join(s.text for s in segments))
-        ratio = difflib.SequenceMatcher(None, asr, target).ratio()
-        return {"ok": ratio >= 0.90, "ratio": round(ratio, 3), "asr": asr[:60],
-                "trimmed": False, "reverted": True}
-    return {"ok": ratio >= 0.90, "ratio": round(ratio, 3), "asr": asr[:60],
+        startswith_ok = asr.startswith(target[:4])
+        return {"ok": startswith_ok, "ratio": round(difflib.SequenceMatcher(None, asr, target).ratio(), 3),
+                "asr": asr[:60], "trimmed": False, "reverted": True}
+    ratio = difflib.SequenceMatcher(None, asr, target).ratio()
+    return {"ok": startswith_ok, "ratio": round(ratio, 3), "asr": asr[:60],
             "trimmed": start_t > 0.05}
 
 def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:

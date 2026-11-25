@@ -12,3 +12,6 @@ assets/cache/
 weekly_video/topapi.env
 # 克隆声源（他人声音样本，不入库）
 episodes/*/assets/voice/
+
+# 品牌克隆声源（他人声音样本，不入库）
+voice/

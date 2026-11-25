@@ -545,7 +545,7 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
                 continue
             (rdir / "compositions" / f"{comp_id}.html").write_text(html, encoding="utf-8")
             hosts.append((comp_id, round(cursor, 2), dur))
-            cursor += dur + 0.1
+            cursor += dur + 0.3
         total = round(cursor, 2)
 
         mounts = "\n".join(

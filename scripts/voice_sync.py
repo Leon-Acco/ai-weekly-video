@@ -44,10 +44,8 @@ def main():
             continue
         est_total = sum(s["seconds"] for s in scs) or 1.0
         for sc in scs:
-            factor = actual / est_total
-            sc["seconds"] = round(sc["seconds"] * factor, 2)
-            for cue in sc.get("cues") or []:
-                cue["t"] = round(cue["t"] * factor, 2)
+            sc["seconds"] = round(sc["seconds"] / est_total * actual, 2)
+            # cue 时间已是 whisper 实测句级时间（precise_sync），不再缩放
     schemas.write_artifact(EP, "scene_plan", plan, "scene_plan.json")
     total = sum(s["seconds"] for s in plan["scenes"])
     print(f"时间轴校准完成：总长 {total:.1f}s")
@@ -70,6 +68,7 @@ def main():
     for sid in segs:
         rf = raw_dir / f"{sid}.raw"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(seg_dir / f"{sid}.wav"),
+                        "-af", "adeclick,afade=t=in:st=0:d=0.03",
                         "-f", "s16le", "-ar", "24000", "-ac", "1", str(rf)], check=True)
         raw_files.append(rf)
     gap_raw = raw_dir / "gap.raw"

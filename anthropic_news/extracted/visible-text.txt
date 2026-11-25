@@ -1,0 +1,164 @@
+[a] Skip to main content
+[button] Research
+[button] Commitments
+[button] Try Claude
+[h1] News
+[div] Latest news
+[span] November 25, 2026
+[a] Announcements
+[time] Nov 9, 2026
+[h2] Introducing Claude Fable 5.2 and Claude Mythos 5.2
+[p] Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
+[a] Announcements
+[time] Oct 18, 2026
+[h3] Investing in the public benefit
+[p] We’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a structure that increases the stake as the company grows.
+[a] Announcements
+[time] Oct 26, 2026
+[h3] Anthropic files S-1 with the SEC for proposed initial public offering
+[p] Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
+[a] Science
+[time] Oct 27, 2026
+[h3] Early progress on accelerating drug development with Claude
+[p] We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.
+[a] Announcements
+[time] Oct 7, 2026
+[h3] Introducing Claude Haiku 5.5
+[p] Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.
+[a] Announcements
+[time] Sep 22, 2026
+[h3] Introducing Claude Opus 5.5
+[p] Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+[div] Features
+[a] Features
+[time] Sep 21, 2026
+[h2] The Situation Report
+[p] A rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations are using Claude to respond as fast as possible.
+[a] Read more
+[h2] All news
+[button] All
+[button] Product
+[button] Company
+[p] 286
+[p] ARTICLES
+[span] Filter
+[span] Most recent
+[div] Title
+[div] Description
+[div] Category
+[div] Date
+[h3] Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
+[p] Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of $83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
+[a] Announcements
+[time] Nov 20, 2026
+[h3] Anthropic prices initial public offering
+[p] Today Anthropic, PBC priced its initial public offering of its Class A common stock.
+[a] Announcements
+[time] Nov 18, 2026
+[h3] Anthropic launches roadshow for proposed initial public offering
+[p] Today Anthropic, PBC launched the roadshow for its proposed initial public offering of its Class A common stock.
+[a] Announcements
+[time] Nov 10, 2026
+[h3] Introducing Claude Fable 5.2 and Claude Mythos 5.2
+[p] Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
+[a] Announcements
+[time] Nov 9, 2026
+[h3] AI for Science expands to foundations and research institutions
+[p] We’re highlighting 20 scientific foundations, institutions, and research groups around the world that we’ve partnered with in an expansion of our AI for Science program.
+[a] Announcements
+[time] Oct 28, 2026
+[h3] Expanding our partnership with GSA to bring Claude to all levels of government
+[p] We are expanding our partnership with the General Services Administration (GSA) through a new agreement that gives government partners a 40% discount on Claude Enterprise, Claude for Government, and the Claude API.
+[a] Partnerships
+[time] Oct 27, 2026
+[h3] Anthropic files S-1 with the SEC for proposed initial public offering
+[p] Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
+[a] Announcements
+[time] Oct 26, 2026
+[h3] Donating Agent Skills to the Agentic AI Foundation
+[p] We’re donating Agent Skills, the open standard that gives AI agents specialized knowledge and workflows, to the Agentic AI Foundation. More than 70 agent platforms, including ChatGPT, Cursor, GitHub Copilot, and VS Code, have integrated Agent Skills since we published the standard in December 2025.
+[a] Product
+[time] Oct 22, 2026
+[h3] Open call for guest investigators in the life sciences
+[p] Today, we’re inviting members of the life sciences community to apply to work with us on special projects.
+[a] Announcements
+[time] Oct 22, 2026
+[h3] Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust
+[p] Dr. Christopher Stubbs, an experimental physicist and former Dean of Science at Harvard University, has joined Anthropic’s Long-Term Benefit Trust. He brings to the Trust decades of scientific expertise across observational cosmology and precision measurement.
+[a] Announcements
+[time] Oct 21, 2026
+[h3] Investing in the public benefit
+[p] We’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a structure that increases the stake as the company grows.
+[a] Announcements
+[time] Oct 18, 2026
+[h3] An update on independent evaluators
+[p] To evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a nonprofit that evaluates frontier AI models, and we're in early discussions with several other organizations, including Hugging Face.
+[a] Policy
+[time] Oct 15, 2026
+[h3] Preparing for the 2026 US midterms
+[p] Earlier this year, we shared an update on our election safeguards. Here, we outline how we’ve continued to strengthen these safeguards ahead of this year’s US midterms.
+[a] Safeguards
+[time] Oct 14, 2026
+[h3] Anthropic opens Singapore office and signs MOU with the Government of Singapore
+[p] Anthropic has opened an office in Singapore and signed an MOU with the country’s government to advance safe, responsible AI adoption.
+[a] Announcements
+[time] Oct 14, 2026
+[h3] Strengthening our defenses against distillation attacks
+[p] Illicit distillation allows model developers to copy frontier AI capabilities without creating proportionally robust safeguards. Here, we describe how we’ve reduced the rate of distillation by more than 90%.
+[a] Safeguards
+[time] Oct 12, 2026
+[h3] Introducing the Anthropic Cyber Mission
+[p] We’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone depends on.
+[a] Security
+[time] Oct 8, 2026
+[h3] 2026 Usage Policy update
+[p] We’re publishing a new version of our Usage Policy. In this post, we summarize the changes we’ve made.
+[a] Policy
+[time] Oct 8, 2026
+[h3] Building on our commitment to American scientific discovery
+[p] Anthropic is committing $150 million over three years to the Genesis Mission, a federal initiative to accelerate scientific and technological discovery through AI.
+[a] Partnerships
+[time] Oct 8, 2026
+[h3] Introducing Claude Haiku 5.5
+[p] Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.
+[a] Announcements
+[time] Oct 7, 2026
+[h3] Expanding the Cyber Verification Program
+[p] We’re launching a new, expanded version of our Cyber Verification Program, which makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security professionals.
+[a] Announcements
+[time] Oct 6, 2026
+[h3] Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gap
+[p] Anthropic is investing $100 million in Claude Frontier Academy to train 10,000 Frontier Deployed Engineers by the end of 2027, with cohorts from Accenture, Bain, CBA, Deloitte, McKinsey, Morgan Stanley and Novo Nordisk already underway.
+[a] Announcements
+[time] Oct 2, 2026
+[h3] Barclays scales Claude to upgrade operations and improve client experience
+[p] Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations.
+[a] Announcements
+[time] Oct 1, 2026
+[h3] Introducing Claude Sonnet 5.5
+[p] Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.
+[a] Announcements
+[time] Sep 28, 2026
+[h3] Introducing Claude Opus 5.5
+[p] Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+[a] Announcements
+[time] Sep 22, 2026
+[button] See more
+[span] Contact us or download our press kit
+[span] Press
+[a] press@anthropic.com
+[span] Support
+[a] How to get support
+[span] Media assets
+[a] Download press kit
+[span] Research
+[span] Commitments
+[span] Products
+[span] Solutions
+[span] Help and security
+[span] Terms and policies
+[h3] Our mission
+[p] Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.
+[a] Claude.ai
+[a] Claude console
+[div] © 2026 Anthropic PBC

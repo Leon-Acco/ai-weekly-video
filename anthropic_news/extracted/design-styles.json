@@ -1,0 +1,208 @@
+{
+  "typography": [
+    {
+      "role": "heading",
+      "fontFamily": "anthropicSans",
+      "fontSize": "36px",
+      "fontWeight": "700",
+      "lineHeight": "41.04px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
+    },
+    {
+      "role": "heading-2",
+      "fontFamily": "anthropicSans",
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "lineHeight": "27.5px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "The Situation Report"
+    },
+    {
+      "role": "display",
+      "fontFamily": "anthropicSans",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "lineHeight": "26.01px",
+      "letterSpacing": "normal",
+      "color": "#141413",
+      "sampleText": "News"
+    },
+    {
+      "role": "body",
+      "fontFamily": "anthropicSans",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "letterSpacing": "normal",
+      "color": "#30302E",
+      "sampleText": "We’re committing a portion of Anthropic’s shares to the Anth"
+    },
+    {
+      "role": "body-small",
+      "fontFamily": "anthropicSans",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "lineHeight": "20.02px",
+      "letterSpacing": "0.13px",
+      "color": "#141413",
+      "sampleText": "Latest news"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      4,
+      6,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      80
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "8px",
+    "9999px",
+    "999999px"
+  ],
+  "shadows": [],
+  "buttons": [
+    {
+      "label": "News",
+      "background": "#E8E6DC",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#30302E",
+      "padding": "8px 16px",
+      "borderRadius": "999999px",
+      "border": "1px solid rgb(222, 220, 209)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "Research",
+      "background": "#F5F4ED",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#3D3D3A",
+      "padding": "8px 12px 8px 16px",
+      "borderRadius": "999999px",
+      "border": "1px solid rgb(232, 230, 220)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "button",
+      "background": "#F5F4ED",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#3D3D3A",
+      "padding": "8px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(232, 230, 220)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "28px"
+    },
+    {
+      "label": "button",
+      "background": "#E8E6DC",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#30302E",
+      "padding": "0px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgb(222, 220, 209)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "18px"
+    },
+    {
+      "label": "button",
+      "background": "#F5F4ED",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#3D3D3A",
+      "padding": "0px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(232, 230, 220)",
+      "boxShadow": "none",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "height": "84px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#141413",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px solid rgb(20, 20, 19)",
+      "boxShadow": "none",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "height": "3754.25px"
+    },
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#141413",
+      "padding": "16px 0px 0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "17px",
+      "fontWeight": "400",
+      "height": "721.422px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "#FAF9F5",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#141413",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "0px solid rgb(20, 20, 19)",
+    "boxShadow": "none",
+    "fontSize": "17px",
+    "fontWeight": "400",
+    "height": "84px"
+  },
+  "chips": [
+    {
+      "label": "Skip to main content",
+      "background": "#141413",
+      "color": "#FAF9F5",
+      "padding": "0px",
+      "borderRadius": "999999px",
+      "border": "0px none rgb(250, 249, 245)",
+      "boxShadow": "rgb(250, 249, 245) 0px 0px 0px 2px",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "1px"
+    }
+  ],
+  "statCells": [],
+  "tabs": [],
+  "backgrounds": [],
+  "glass": []
+}

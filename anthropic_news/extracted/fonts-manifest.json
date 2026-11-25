@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "file": "Lato-Bold.2vm10rcxoroto.ttf",
+      "family": "Lato",
+      "rawFamily": "Lato",
+      "subfamily": "Bold",
+      "postscript": "Lato-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "Lato-Regular.3-jmm_z_te0oj.ttf",
+      "family": "Lato",
+      "rawFamily": "Lato",
+      "subfamily": "Regular",
+      "postscript": "Lato-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": "Lato",
+      "weights": [
+        400,
+        700
+      ],
+      "variable": false,
+      "fileCount": 2,
+      "files": [
+        "Lato-Bold.2vm10rcxoroto.ttf",
+        "Lato-Regular.3-jmm_z_te0oj.ttf"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-11-25T07:43:42.023Z",
+    "tool": "fontkit"
+  }
+}

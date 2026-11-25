@@ -33,16 +33,21 @@ def main():
     plan = schemas.read_artifact(EP, "scene_plan.json")
 
     # 1+2. 重排场景时间轴（估算→实测 等比缩放）
+    # 段内多场景：按比例分摊该段实测时长（单场景段行为不变）
+    from collections import defaultdict
+    seg_scenes = defaultdict(list)
     for sc in plan["scenes"]:
-        seg = sc["seg"]
-        est = sc["seconds"]
+        seg_scenes[sc["seg"]].append(sc)
+    for seg, scs in seg_scenes.items():
         actual = timing.get(seg)
         if not actual:
             continue
-        factor = (actual + GAP) / est if est else 1.0
-        sc["seconds"] = round(actual + GAP, 2)
-        for cue in sc.get("cues") or []:
-            cue["t"] = round(cue["t"] * factor, 2)
+        est_total = sum(s["seconds"] for s in scs) or 1.0
+        for sc in scs:
+            factor = actual / est_total
+            sc["seconds"] = round(sc["seconds"] * factor, 2)
+            for cue in sc.get("cues") or []:
+                cue["t"] = round(cue["t"] * factor, 2)
     schemas.write_artifact(EP, "scene_plan", plan, "scene_plan.json")
     total = sum(s["seconds"] for s in plan["scenes"])
     print(f"时间轴校准完成：总长 {total:.1f}s")

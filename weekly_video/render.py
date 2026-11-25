@@ -31,7 +31,7 @@ EGO_BROWSER = "/Applications/ego lite.app/Contents/MacOS/ego lite"
 W, H = 1080, 1920
 # 窗口几何：内容带 168~1330；窗口 240~1160；字幕带 1210~1330；品牌块 1560
 WIN = {"left": 60, "right": 60, "top": 240, "bar": 56, "bottom": 1160}
-CAP_TOP = 1210
+CAP_TOP = 1398
 BRAND_TOP = 1560
 
 FONT_FACE = """
@@ -85,13 +85,21 @@ BASE_CSS = f"""
     .bview {{ position: absolute; left: 0; right: 0; top: {WIN['bar']}px;
       bottom: 0; overflow: hidden; background: #fff; }}
     .bview img {{ position: absolute; left: 0; top: 0; width: 100%; }}
-    /* 逐句字幕条 */
+    /* 逐句字幕（电影式：轻盈底、适中字号、底部字幕带） */
     .cap {{ position: absolute; left: 40px; right: 40px; top: {CAP_TOP}px;
-      min-height: 96px; display: flex; align-items: center; justify-content: center;
-      background: rgba(6,9,14,0.72); border-radius: 18px; padding: 18px 30px;
+      min-height: 74px; display: flex; align-items: center; justify-content: center;
+      background: rgba(6,9,14,0.42); border-radius: 12px; padding: 12px 26px;
       box-sizing: border-box; }}
-    .cap span {{ font-size: 42px; font-weight: 700; color: #f2f5f9;
-      line-height: 1.35; text-align: center; letter-spacing: 1px; }}
+    .cap span {{ font-size: 33px; font-weight: 600; color: #eef2f7;
+      line-height: 1.3; text-align: center; letter-spacing: 1.5px;
+      text-shadow: 0 2px 10px rgba(6,9,14,0.9); }}
+    /* 数据浮层（用户视角标注卡） */
+    .dchip {{ position: absolute; padding: 18px 30px; border-radius: 16px;
+      background: rgba(6,9,14,0.78); border-left: 5px solid #22d3ee;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5); }}
+    .dchip-label {{ font-size: 26px; color: #94a3b8; font-weight: 700; letter-spacing: 1px; }}
+    .dchip-value {{ margin-top: 8px; font-size: 38px; font-weight: 800; color: #22d3ee;
+      font-family: 'Inter', 'PingFangLocal', sans-serif; }}
     /* 固定品牌块（全程驻留） */
     .bbrand {{ position: absolute; left: 40px; right: 40px; top: {BRAND_TOP}px;
       display: flex; align-items: center; justify-content: center; gap: 22px; }}
@@ -126,13 +134,20 @@ def _brand(vol: int, seg_label: str) -> str:
 
 def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
                       seg_label: str, plate_path: Path, lang: str) -> str:
-    """滚动剧场：浏览器窗口 + 长图按句节拍滚动 + 逐句字幕 + 品牌块"""
+    """滚动剧场：浏览器窗口 + 长图按句节拍滚动 + 逐句字幕 + 品牌块。
+
+    用户视角（2026-11-25 用户定版）：内容放大 1.7×——文字手机阅读级，
+    滚动即"代替用户刷屏"；路点处叠加数据浮层（label+value 绿色高亮卡）。
+    """
+    ZOOM = 1.7   # 用户视角放大倍数
     plate_img = Image.open(plate_path)
     pw, phh = plate_img.size
     view_w = W - WIN["left"] - WIN["right"]            # 960
     view_h = WIN["bottom"] - WIN["top"] - WIN["bar"]   # 864
-    disp_h = view_w * phh / pw                          # 长图显示高度
+    disp_w = view_w * ZOOM                              # 放大后显示宽度
+    disp_h = disp_w * phh / pw                          # 放大后长图高度
     scroll_range = max(disp_h - view_h, 0)
+    x_off = -(disp_w - view_w) / 2                      # 水平居中（内容栏）
     img_src = f"assets/{comp_id}{plate_path.suffix}"
 
     claim = (sc.get(f"text_overlay_{lang}") or sc.get("text_overlay")
@@ -149,7 +164,8 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         <div class="bdot" style="background:#28c840;"></div>
         <div class="burl">{domain}</div>
       </div>
-      <div class="bview"><img id="{comp_id}-shot" src="{img_src}" alt=""></div>
+      <div class="bview"><img id="{comp_id}-shot" src="{img_src}" alt=""
+           style="width: {disp_w:.0f}px; height: auto; left: {x_off:.0f}px;"></div>
     </div>
     <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
     {_brand(vol, seg_label)}
@@ -203,6 +219,23 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         tweens.append(
             f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
             f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
+    # 数据浮层：路点处的关键数据 chip（用户化标注，绿色高亮风格）
+    chips = sc.get("chips") or []
+    for i, (t, label, value) in enumerate(chips):
+        top = 300 + i * 165
+        side = "left: 90px;" if i % 2 == 0 else "right: 90px;"
+        body += (f'<div class="dchip" id="{comp_id}-chip{i}" data-start="{float(t) + 0.9:.2f}" '
+                 f'data-duration="2.6">'
+                 f'<div class="dchip-label">{label}</div>'
+                 f'<div class="dchip-value">{value}</div></div>')
+        css += (f'#{comp_id}-chip{i} {{ top: {top}px; {side} }}')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-chip{i}", {{ opacity: 0, scale: 0.8, filter: "blur(4px)" }}, '
+            f'{{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "back.out(1.5)" }}, '
+            f'{float(t) + 0.9:.2f});')
+        tweens.append(
+            f'tl.to("#{comp_id}-chip{i}", {{ opacity: 0, duration: 0.3 }}, {float(t) + 0.9 + 2.3:.2f});')
+
     # 无路点场景（hook / 短图）：停在指定位置 + 慢推
     if not waypoints and sc.get("plate_frac") is not None:
         tweens.append(
@@ -375,6 +408,52 @@ def comp_ai_visual(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     return _page(comp_id, css, body, tweens)
 
 
+
+def comp_window_image(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
+                      seg_label: str, lang: str, img_path: Path) -> str:
+    """窗口图片场景：真实文章配图在浏览器窗口内慢推 + 断言 + 逐句字幕"""
+    img_src = f"assets/{comp_id}{img_path.suffix}"
+    claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
+    cues = sc.get("cues") or []
+    body = f"""
+    <div class="bwin" id="{comp_id}-win">
+      <div class="bbar">
+        <div class="bdot" style="background:#ff5f57;"></div>
+        <div class="bdot" style="background:#febc2e;"></div>
+        <div class="bdot" style="background:#28c840;"></div>
+      </div>
+      <div class="bview"><img id="{comp_id}-img" src="{img_src}" alt=""></div>
+    </div>
+    <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
+    {_brand(vol, seg_label)}
+    """
+    css = f"""
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 172px; right: 60px;
+      font-size: 44px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
+      display: flex; justify-content: space-between; align-items: flex-end; }}
+    #{comp_id}-claim::after {{ content: '{(sc.get("source_note") or "")}'; font-size: 24px;
+      color: #8b98a9; font-weight: 400; }}
+    #{comp_id}-img {{ object-fit: cover; }}
+    """
+    tweens = [
+        f'tl.fromTo("#{comp_id}-win", {{ opacity: 0, y: 50, scale: 0.96 }}, '
+        f'{{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }}, 0.1);',
+        f'tl.fromTo("#{comp_id}-img", {{ scale: 1.05 }}, {{ scale: 1.15, duration: {dur}, ease: "none" }}, 0);',
+        f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, y: 24 }}, '
+        f'{{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, 0.25);',
+    ]
+    for i, cue in enumerate(cues or []):
+        start = cue["t"] if i > 0 else 0.15
+        cend = (cues[i + 1]["t"] if i + 1 < len(cues) else dur)
+        cdur = max(round(cend - start, 2), 0.8)
+        body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
+                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
+            f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
+    return _page(comp_id, css, body, tweens)
+
+
 SEG_LABELS = {"hook": "一周 AI 大事", "s1": "第一件", "s2": "第二件", "s3": "第三件",
               "insight": "本周观点", "outro": "下期见"}
 
@@ -408,19 +487,44 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             st = sc["type"]
             seg_label = SEG_LABELS.get(sc["seg"], "")
             if st == "scroll_story":
-                plate = ep_dir / sc["plate"]
+                plate = ep_dir / sc.get("plate")
                 if not plate.exists():
                     raise FileNotFoundError(f"长截图缺失: {plate}")
                 shutil.copy(plate, rdir / "assets" / f"{comp_id}{plate.suffix}")
                 html = comp_scroll_story(pb, sc, comp_id, dur, project["vol"],
                                          seg_label, plate, lang)
+            elif st in ("article_visual", "product_shot"):
+                img = ep_dir / sc.get("plate") if sc.get("plate") else None
+                if img and not img.exists():
+                    img = ep_dir / "assets" / Path(sc["plate"]).name
+                if img is not None and not img.exists() and (ep_dir / "assets/images" / f"{sc['id']}.png").exists():
+                    img = ep_dir / "assets/images" / f"{sc['id']}.png"
+                if img is None or not img.exists():
+                    for cand in (ep_dir / "assets/images").glob(f"{sc['id']}.*"):
+                        img = cand
+                        break
+                    img = None
+                if img and img.exists():
+                    shutil.copy(img, rdir / "assets" / f"{comp_id}{img.suffix}")
+                    html = comp_window_image(pb, sc, comp_id, dur, project["vol"],
+                                             seg_label, lang, img)
+                else:
+                    # 无图素材 → 数据卡兜底（宁要文字卡，不要空场景）
+                    html = comp_data_card(pb, sc, comp_id, dur, project["vol"],
+                                          seg_label, lang)
             elif st == "ai_visual":
-                img = ep_dir / sc["plate"]
-                if not img.exists():
-                    raise FileNotFoundError(f"AI 图缺失: {img}")
-                shutil.copy(img, rdir / "assets" / f"{comp_id}{img.suffix}")
-                html = comp_ai_visual(pb, sc, comp_id, dur, project["vol"],
-                                      seg_label, lang, img)
+                img = None
+                if sc.get("plate"):
+                    img = ep_dir / sc["plate"]
+                    if not img.exists():
+                        img = ep_dir / "assets" / Path(sc["plate"]).name
+                if img and img.exists():
+                    shutil.copy(img, rdir / "assets" / f"{comp_id}{img.suffix}")
+                    html = comp_ai_visual(pb, sc, comp_id, dur, project["vol"],
+                                          seg_label, lang, img)
+                else:
+                    html = comp_data_card(pb, sc, comp_id, dur, project["vol"],
+                                          seg_label, lang)
             elif st == "data_card":
                 bg = None
                 if sc.get("bg_image"):

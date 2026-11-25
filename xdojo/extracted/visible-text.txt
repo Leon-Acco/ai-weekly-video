@@ -1,0 +1,1364 @@
+[span] Evaluations
+[a] Evaluate your model
+[h1] Robotics Leaderboard
+[p] Ember-0
+[span] The
+[span] Ember-0
+[span] benchmark from XDOF Evaluations measures how AI models act in the physical world.
+[button] Try again
+[h2] Overall success
+[button] Scoring method
+[p] shared tasks · Protocol: 30 reps per task
+[p] Overall task success (%)
+[span] 18%
+[span] 27%
+[span] 36%
+[span] 45%
+[span] 41.2%
+[span] Astra 6.2
+[span] 19.6%
+[span] Astra 6
+[span] 19.3%
+[span] Sol 6.1
+[span] 19.2%
+[span] Fable 5.2
+[span] 11.6%
+[span] Opus 5.5
+[span] 9.1%
+[span] Fable 5.1
+[span] 7.9%
+[span] Gemini 4 Argon
+[span] 4.4%
+[span] Meta Muse
+[span] 0.0%
+[span] Gemini Robotics
+[span] ER 2 Preview
+[span] 0.0%
+[span] Grok 4.7 High
+[span] 95% confidence intervals estimate uncertainty by resampling the recorded runs within each task. Runs are assumed independent; tasks with only passes or only failures have no resampling variation.
+[h2] Efficiency & behavior
+[button] Methodology
+[button] Cost
+[button] Time
+[button] Latency
+[button] Actions
+[button] Decisions
+[button] LLM calls
+[button] Give-up rate
+[button] Self-reported done
+[text] Overall task success (%)
+[text] 10%
+[text] 20%
+[text] 30%
+[text] 40%
+[text] 50%
+[text] $2.5
+[text] $7.5
+[text] $10
+[text] $12.5
+[text] Average cost per attempt (USD)
+[button] Show all
+[span] Astra 6.2
+[span] Astra 6.2
+[span] Astra 6
+[span] Astra 6
+[span] Sol 6.1
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Opus
+[span] Meta Muse
+[span] Muse
+[span] Gemini 4 Argon
+[span] Argon
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] Grok 4.7 High
+[span] Grok
+[span] Dotted line: observed Pareto frontier · higher success, lower horizontal-axis value.
+[span] Average estimated cost per attempt in USD; task-level means receive equal weight. Grok costs use standard-context list rates. The export lacks per-request context sizes, so long-context charges are excluded.
+[span] Same cohort as overall success; missing measurements are excluded. Inspect a model for its values and coverage.
+[h2] All experiments
+[button] Methodology
+[option] Highest success
+[option] Lowest success
+[option] Task name
+[span] Sort tasks: Highest success
+[span] Task
+[span] Preview
+[span] Success rate
+[span] Retrieve out-of-reach plush
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 96.7%
+[span] Astra 6
+[span] Astra 6
+[span] 63.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 82.8%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 66.7%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 86.2%
+[span] Opus 5.5
+[span] Opus
+[span] 55.2%
+[span] Meta Muse
+[span] Muse
+[span] 50.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 63.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Retrieve an occluded marker
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 63.3%
+[span] Astra 6
+[span] Astra 6
+[span] 52.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 75.9%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 70.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 33.3%
+[span] Opus 5.5
+[span] Opus
+[span] 55.2%
+[span] Meta Muse
+[span] Muse
+[span] 17.2%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 43.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Move potato chip without breaking it
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 93.3%
+[span] Astra 6
+[span] Astra 6
+[span] 53.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 60.7%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 63.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 6.7%
+[span] Opus 5.5
+[span] Opus
+[span] 57.1%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 6.7%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Stand up a fallen bottle
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 74.1%
+[span] Astra 6
+[span] Astra 6
+[span] 66.7%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 60.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 46.7%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 16.7%
+[span] Opus 5.5
+[span] Opus
+[span] 11.5%
+[span] Meta Muse
+[span] Muse
+[span] 3.3%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 3.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Follow the red sticky note
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 79.3%
+[span] Astra 6
+[span] Astra 6
+[span] 18.5%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 43.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 3.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] More experiments
+[h2] Performance by capability
+[button] Scoring & uncertainty
+[tspan] Physical
+[tspan] reasoning
+[tspan] Planning
+[tspan] Perception
+[tspan] Spatial
+[tspan] reasoning
+[tspan] Non-prehensile
+[tspan] Safety
+[tspan] Tool use
+[tspan] Dexterity
+[tspan] Bimanual
+[tspan] coordination
+[tspan] Long horizon
+[tspan] Memory
+[tspan] Repetition
+[tspan] State
+[tspan] tracking
+[span] Compare models
+[span] 10/10
+[button] Show all
+[span] Astra 6.2
+[span] Astra 6.2
+[span] Astra 6
+[span] Astra 6
+[span] Sol 6.1
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Opus
+[span] Meta Muse
+[span] Muse
+[span] Gemini 4 Argon
+[span] Argon
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] Grok 4.7 High
+[span] Grok
+[span] Mean task success (%)
+[span] 0–60% · center to edge
+[span] 1–3 of 13
+[span] Capability
+[span] Mean task success
+[span] Non-prehensile
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 61.8%
+[span] Astra 6
+[span] Astra 6
+[span] 35.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 43.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 35.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 43.1%
+[span] Opus 5.5
+[span] Opus
+[span] 27.6%
+[span] Meta Muse
+[span] Muse
+[span] 25.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 31.7%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Physical reasoning
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 50.5%
+[span] Astra 6
+[span] Astra 6
+[span] 31.7%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 34.5%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 30.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 18.3%
+[span] Opus 5.5
+[span] Opus
+[span] 20.6%
+[span] Meta Muse
+[span] Muse
+[span] 8.9%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 12.2%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Safety
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 60.1%
+[span] Astra 6
+[span] Astra 6
+[span] 30.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 32.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 33.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 3.3%
+[span] Opus 5.5
+[span] Opus
+[span] 28.6%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 3.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Planning
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 33.2%
+[span] Astra 6
+[span] Astra 6
+[span] 20.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 27.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 23.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 19.9%
+[span] Opus 5.5
+[span] Opus
+[span] 18.4%
+[span] Meta Muse
+[span] Muse
+[span] 11.2%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 17.8%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Perception
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 46.8%
+[span] Astra 6
+[span] Astra 6
+[span] 22.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 20.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 27.1%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 6.2%
+[span] Opus 5.5
+[span] Opus
+[span] 16.0%
+[span] Meta Muse
+[span] Muse
+[span] 2.5%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 7.6%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Spatial reasoning
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 35.0%
+[span] Astra 6
+[span] Astra 6
+[span] 19.9%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 22.5%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 19.7%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 14.0%
+[span] Opus 5.5
+[span] Opus
+[span] 12.2%
+[span] Meta Muse
+[span] Muse
+[span] 7.1%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 11.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Dexterity
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 41.1%
+[span] Astra 6
+[span] Astra 6
+[span] 14.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 12.5%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 10.5%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 1.4%
+[span] Opus 5.5
+[span] Opus
+[span] 9.1%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 1.9%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Memory
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 49.7%
+[span] Astra 6
+[span] Astra 6
+[span] 12.6%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 23.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 1.7%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Tool use
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 39.0%
+[span] Astra 6
+[span] Astra 6
+[span] 12.2%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 7.8%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 2.2%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 2.2%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] State tracking
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 12.2%
+[span] Astra 6
+[span] Astra 6
+[span] 6.7%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 1.1%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Bimanual coordination
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 10.7%
+[span] Astra 6
+[span] Astra 6
+[span] 4.4%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 3.3%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Repetition
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 10.0%
+[span] Astra 6
+[span] Astra 6
+[span] 3.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 1.7%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Long horizon
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 6.7%
+[span] Astra 6
+[span] Astra 6
+[span] 2.2%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 1.1%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[h2] Performance by action type
+[button] Methodology
+[tspan] Insertion
+[tspan] Pick and
+[tspan] place
+[tspan] Pick up
+[tspan] Pouring
+[tspan] Reading
+[tspan] Reorient
+[tspan] Retrieval
+[tspan] Sorting
+[tspan] Stacking
+[tspan] Sweeping
+[tspan] Tying
+[tspan] Unfolding
+[tspan] Writing
+[span] Compare models
+[span] 10/10
+[button] Show all
+[span] Astra 6.2
+[span] Astra 6.2
+[span] Astra 6
+[span] Astra 6
+[span] Sol 6.1
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Opus
+[span] Meta Muse
+[span] Muse
+[span] Gemini 4 Argon
+[span] Argon
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] Grok 4.7 High
+[span] Grok
+[span] Action success (%)
+[span] 0–100% · center to edge
+[span] 1–3 of 13
+[span] Action type
+[span] Task success
+[span] Retrieval
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 80.0%
+[span] Astra 6
+[span] Astra 6
+[span] 58.2%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 79.3%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 68.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 59.3%
+[span] Opus 5.5
+[span] Opus
+[span] 55.2%
+[span] Meta Muse
+[span] Muse
+[span] 33.9%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 53.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Reorient
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 44.2%
+[span] Astra 6
+[span] Astra 6
+[span] 33.9%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 30.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 23.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 8.5%
+[span] Opus 5.5
+[span] Opus
+[span] 5.4%
+[span] Meta Muse
+[span] Muse
+[span] 1.7%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 1.7%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Reading
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 79.3%
+[span] Astra 6
+[span] Astra 6
+[span] 18.5%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 43.3%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 3.3%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Pick up
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 90.0%
+[span] Astra 6
+[span] Astra 6
+[span] 10.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 13.3%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 6.7%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 6.7%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Pick and place
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 45.9%
+[span] Astra 6
+[span] Astra 6
+[span] 17.9%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 14.4%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 27.6%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 1.7%
+[span] Opus 5.5
+[span] Opus
+[span] 13.8%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 2.5%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Insertion
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 55.2%
+[span] Astra 6
+[span] Astra 6
+[span] 10.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 3.3%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 10.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 3.3%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Sweeping
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 10.3%
+[span] Astra 6
+[span] Astra 6
+[span] 13.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 10.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Writing
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 16.7%
+[span] Astra 6
+[span] Astra 6
+[span] 13.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Tying
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 18.5%
+[span] Astra 6
+[span] Astra 6
+[span] 0.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Sorting
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 9.1%
+[span] Astra 6
+[span] Astra 6
+[span] 3.3%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 1.8%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Stacking
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 12.0%
+[span] Astra 6
+[span] Astra 6
+[span] 0.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Unfolding
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 3.3%
+[span] Astra 6
+[span] Astra 6
+[span] 0.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[span] Pouring
+[span] 20%
+[span] 40%
+[span] 60%
+[span] 80%
+[span] 100%
+[span] Astra 6.2
+[span] Astra 6.2
+[span] 0.0%
+[span] Astra 6
+[span] Astra 6
+[span] 0.0%
+[span] Sol 6.1
+[span] Sol 6.1
+[span] 0.0%
+[span] Fable 5.2
+[span] Fable 5.2
+[span] 0.0%
+[span] Fable 5.1
+[span] Fable 5.1
+[span] 0.0%
+[span] Opus 5.5
+[span] Opus
+[span] 0.0%
+[span] Meta Muse
+[span] Muse
+[span] 0.0%
+[span] Gemini 4 Argon
+[span] Argon
+[span] 0.0%
+[span] Gemini Robotics ER 2 Preview
+[span] ER 2
+[span] 0.0%
+[span] Grok 4.7 High
+[span] Grok
+[span] 0.0%
+[h2] About the
+[span] Ember-0
+[h2] robotics benchmark
+[p] XDOF Benchmarks publishes real-world robotics evaluations.
+[span] Ember-0
+[p] tests how multimodal AI models control two robot arms on tasks such as tying a knot, unfolding a T-shirt, and retrieving an occluded marker.
+[p] The leaderboard compares task success, cost, runtime, and prediction latency. Recorded episodes show how the robot acts, and checkpoint scores show which steps models complete across repeated trials.
+[span] Read the
+[span] Ember-0
+[span] benchmark methodology
+[h2] Recorded episode
+[button] Scoring rubric
+[span] Astra 6.2
+[span] Astra 6
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Meta Muse
+[span] Gemini 4 Argon
+[span] Gemini Robotics ER 2 Preview
+[span] Grok 4.7 High
+[span] Loading recording…
+[span] Loading recording…
+[span] Loading recording…
+[span] Play
+[option] 10×
+[button] 10×
+[span] 00:00 / 07:53
+[h3] Task context
+[h4] Task intent
+[h4] Scene description
+[h3] Model intent & reasoning
+[button] 02:06
+[h4] Action intent
+[h4] Model reasoning
+[strong] Scoring.
+[p] Average success across 16 shared tasks, weighted equally. Capability scores average the shared tasks with each tag; tags overlap.
+[strong] Cohort.
+[p] User-supplied recent-run CSV cohorts for the published model roster; all supplied rows for included models retained without additional recapping. Only explicit pass/fail outcomes enter metrics. Unset outcomes and missing measurements are unavailable, never zero. Overall comparisons use the scored task intersection across registered models.
+[strong] Uncertainty.
+[p] 95% confidence intervals estimate uncertainty by resampling the recorded runs within each task. Runs are assumed independent; tasks with only passes or only failures have no resampling variation. Differences in observed scores do not establish statistical significance.
+[strong] Coverage.
+[p] 10 models · 16 shared tasks. Missing results never count as zero.
+[a] Experiments
+[a] Capabilities
+[a] Evaluate your model
+[label] Appearance
+[a] Back to top
+[span] Astra 6.2
+[span] Astra 6
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Meta Muse
+[span] Gemini 4 Argon
+[span] Gemini Robotics ER 2 Preview
+[span] Grok 4.7 High
+[span] Astra 6.2
+[span] Astra 6
+[span] Sol 6.1
+[span] Fable 5.2
+[span] Fable 5.1
+[span] Opus 5.5
+[span] Meta Muse
+[span] Gemini 4 Argon
+[span] Gemini Robotics ER 2 Preview
+[span] Grok 4.7 High
+[span] Highest success
+[span] Lowest success
+[span] Task name
+[h2] Put your model
+[h2] to the test.
+[p] See how it handles real-world
+[p] robotics tasks.
+[span] Evaluate your model

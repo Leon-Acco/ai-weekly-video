@@ -1,0 +1,249 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "XDOF Digits",
+      "fontSize": "42px",
+      "fontWeight": "500",
+      "lineHeight": "48.3px",
+      "letterSpacing": "-1.47px",
+      "color": "#202124",
+      "sampleText": "Robotics Leaderboard"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "XDOF Digits",
+      "fontSize": "24px",
+      "fontWeight": "500",
+      "lineHeight": "30px",
+      "letterSpacing": "-0.6px",
+      "color": "#202124",
+      "sampleText": "Overall success"
+    },
+    {
+      "role": "body",
+      "fontFamily": "XDOF Digits",
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "lineHeight": "19.6px",
+      "letterSpacing": "0.56px",
+      "color": "#8264E8",
+      "sampleText": "Ember-0"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      40
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "15px",
+    "18px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(18, 18, 24, 0.16) 0px 12px 32px 0px, rgba(18, 18, 24, 0.08) 0px 2px 6px 0px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Evaluate your model",
+      "background": "#6C6DB0",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "10px 16px",
+      "borderRadius": "8px",
+      "border": "0px none rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "height": "40px"
+    },
+    {
+      "label": "Scoring method",
+      "background": "#F1F0F9",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#51458C",
+      "padding": "0px 14px",
+      "borderRadius": "18px",
+      "border": "0px none rgb(81, 69, 140)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "450",
+      "height": "36px"
+    },
+    {
+      "label": "41.2%\n    Astra 6.2Astra 6.2",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#202124",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(32, 33, 36)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "height": "416px"
+    },
+    {
+      "label": "Cost",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#51458C",
+      "padding": "0px 14px",
+      "borderRadius": "15px",
+      "border": "0px none rgb(81, 69, 140)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "height": "36px"
+    },
+    {
+      "label": "Time",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#6D6E73",
+      "padding": "0px 14px",
+      "borderRadius": "15px",
+      "border": "0px none rgb(109, 110, 115)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "450",
+      "height": "36px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#6D6E73",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(109, 110, 115)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "height": "80.7812px"
+    },
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#202124",
+      "padding": "12px 0px",
+      "borderRadius": "0px",
+      "border": "",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "height": "203.406px"
+    },
+    {
+      "label": "card",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#202124",
+      "padding": "0px 0px 12px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(32, 33, 36)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "height": "705.234px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "#F4F4F9",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#202124",
+    "padding": "0px 305px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "height": "116px"
+  },
+  "chips": [
+    {
+      "label": "Compare models 10/10",
+      "background": "transparent",
+      "color": "#202124",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(32, 33, 36)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "height": "40px"
+    },
+    {
+      "label": "Compare models 10/10",
+      "background": "#F1F0F9",
+      "color": "#202124",
+      "padding": "7px 14px",
+      "borderRadius": "999px",
+      "border": "1px solid rgb(216, 212, 234)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "height": "40px"
+    },
+    {
+      "label": "10/10",
+      "background": "transparent",
+      "color": "#6D6E73",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(109, 110, 115)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "500",
+      "height": "auto"
+    }
+  ],
+  "statCells": [],
+  "tabs": [
+    {
+      "label": "SystemLightDark",
+      "background": "transparent",
+      "color": "#6D6E73",
+      "padding": "3px",
+      "borderRadius": "999px",
+      "border": "1px solid rgb(216, 212, 234)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "height": "44px"
+    }
+  ],
+  "backgrounds": [],
+  "glass": []
+}

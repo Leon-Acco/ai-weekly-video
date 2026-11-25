@@ -233,6 +233,29 @@
               "null"
             ],
             "description": "AI 生成背景图（暗化铺底）"
+          },
+          "chips": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "滚动路点处的数据浮层（绿色高亮风格：label+value）",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
           }
         }
       }

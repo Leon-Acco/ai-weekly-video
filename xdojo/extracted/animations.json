@@ -1,0 +1,58 @@
+{
+  "summary": {
+    "webAnimations": 1,
+    "cssDeclarations": 975,
+    "scrollTargets": 92,
+    "cdpAnimations": 541,
+    "canvases": 1
+  },
+  "namedAnimations": [
+    "chart-scale-in",
+    "point-reveal",
+    "radar-in"
+  ],
+  "scrollTriggeredElements": 92,
+  "representativeAnimations": [
+    {
+      "type": "CSSAnimation",
+      "playState": "finished",
+      "animationName": "chart-scale-in",
+      "targetSelector": "svg",
+      "targetRect": {
+        "x": 320,
+        "y": 3786.796875,
+        "width": 480,
+        "height": 495.640625,
+        "top": 3786.796875,
+        "right": 800,
+        "bottom": 4282.4375,
+        "left": 320
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "composite": "auto",
+          "transform": "scale(0.98)",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 480,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    }
+  ]
+}

@@ -476,7 +476,7 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             continue
         rdir = ep_dir / "renders" / f"hf-{lang}"
         if rdir.exists():
-            shutil.rmtree(rdir)
+            shutil.rmtree(rdir, ignore_errors=True)   # 预览服务器可能占用 .hyperframes
         (rdir / "compositions").mkdir(parents=True)
         (rdir / "assets").mkdir()
 

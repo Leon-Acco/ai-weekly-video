@@ -130,7 +130,13 @@ def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
     try:
         # 克隆模式优先（ref_audio + ref_text → 音色完全一致），否则走 instruct+seed
         ref_audio = voice_cfg.get("ref_audio")
+        if ref_audio:
+            rp = Path(ref_audio)
+            if not rp.is_absolute():
+                rp = PROJ_ROOT / rp          # 相对路径一律按项目根解析（防 cwd 陷阱）
+            ref_audio = str(rp)
         if ref_audio and Path(ref_audio).exists():
+            log.info(f"  clone 模式生效 ← {ref_audio}")
             audios = model.generate(
                 text=text, language=voice_cfg.get("language"),
                 ref_audio=ref_audio, ref_text=voice_cfg.get("ref_text"),

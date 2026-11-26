@@ -139,12 +139,14 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     用户视角（2026-11-25 用户定版）：内容放大 1.7×——文字手机阅读级，
     滚动即"代替用户刷屏"；路点处叠加数据浮层（label+value 绿色高亮卡）。
     """
-    ZOOM = 1.7   # 用户视角放大倍数
     plate_img = Image.open(plate_path)
     pw, phh = plate_img.size
     view_w = W - WIN["left"] - WIN["right"]            # 960
     view_h = WIN["bottom"] - WIN["top"] - WIN["bar"]   # 864
-    disp_w = view_w * ZOOM                              # 放大后显示宽度
+    # 自适应缩放：已裁正文栏（≤1500px 宽）→ 1.0× 全宽可读；
+    # 未裁全宽页（>1500px）→ 1.6× 用户视角放大
+    ZOOM = 1.6 if pw > 1500 else 1.0
+    disp_w = view_w * ZOOM                              # 显示宽度
     disp_h = disp_w * phh / pw                          # 放大后长图高度
     scroll_range = max(disp_h - view_h, 0)
     x_off = -(disp_w - view_w) / 2                      # 水平居中（内容栏）

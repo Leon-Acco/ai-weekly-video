@@ -547,7 +547,7 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             (rdir / "compositions" / f"{comp_id}.html").write_text(html, encoding="utf-8")
             hosts.append((comp_id, round(cursor, 2), dur))
             nxt = plan["scenes"][min(plan["scenes"].index(sc) + 1, len(plan["scenes"]) - 1)]
-            step_gap = 0.3 if nxt["seg"] != sc["seg"] else 0.0   # 段内连续（音频无停顿）
+            step_gap = 0.2 if nxt["seg"] != sc["seg"] else 0.0   # 段内连续（音频无停顿）
             cursor += dur + step_gap
         total = round(cursor, 2)
 

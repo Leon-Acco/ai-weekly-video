@@ -61,9 +61,8 @@ def week_window(week_arg: str | None) -> tuple[date, date]:
 
 
 def iso_week_tag(end) -> str:
-    """episode 目录名：ISO 周标签，如 2026-W48"""
-    iso = end.isocalendar()
-    return f"{iso[0]}-W{iso[1]:02d}"
+    """episode 目录名：日期制（同周多期不冲突）"""
+    return f"{end.isoformat()}"
 
 
 def resolve_episode(args) -> Path:

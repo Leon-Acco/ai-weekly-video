@@ -12,7 +12,7 @@ from faster_whisper import WhisperModel
 from opencc import OpenCC
 
 PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
-EP = PROJ / "episodes" / "2026-W48"
+EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 t2s = OpenCC("t2s")
 
@@ -32,7 +32,8 @@ def main():
         wav = EP / "assets" / "audio" / LANG / f"{sid}.wav"
         segments, _ = model.transcribe(str(wav), language="zh", word_timestamps=True)
         words = [w for s in segments for w in s.words]
-        timing[sid] = round(words[-1].end, 2) if words else round(float(
+        # timing 必须用 WAV 文件实测时长（词尾时间不含段尾静音 → 累积漂移）
+        timing[sid] = round(float(
             subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                             "-of", "csv=p=0", str(wav)], capture_output=True,
                            text=True).stdout.strip()), 2)

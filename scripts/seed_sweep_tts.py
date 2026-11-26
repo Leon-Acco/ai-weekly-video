@@ -22,7 +22,7 @@ from omnivoice.utils.audio import save_audio
 from omnivoice.utils.dtype import tts_dtype_name
 
 PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
-EP = PROJ / "episodes" / "2026-W48"
+EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 CANDIDATE_SEEDS = [20261124]   # 已验证：全句完整、起句干净
 

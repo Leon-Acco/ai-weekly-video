@@ -86,13 +86,12 @@ BASE_CSS = f"""
       bottom: 0; overflow: hidden; background: #fff; }}
     .bview img {{ position: absolute; left: 0; top: 0; width: 100%; }}
     /* 逐句字幕（电影式：轻盈底、适中字号、底部字幕带） */
-    .cap {{ position: absolute; left: 40px; right: 40px; top: {CAP_TOP}px;
-      min-height: 74px; display: flex; align-items: center; justify-content: center;
-      background: rgba(6,9,14,0.42); border-radius: 12px; padding: 12px 26px;
-      box-sizing: border-box; }}
-    .cap span {{ font-size: 33px; font-weight: 600; color: #eef2f7;
+    .cap {{ position: absolute; left: 30px; right: 30px; top: {CAP_TOP}px;
+      min-height: 64px; display: flex; align-items: center; justify-content: center;
+      padding: 10px 20px; box-sizing: border-box; }}
+    .cap span {{ font-size: 34px; font-weight: 600; color: #ffffff;
       line-height: 1.3; text-align: center; letter-spacing: 1.5px;
-      text-shadow: 0 2px 10px rgba(6,9,14,0.9); }}
+      text-shadow: 0 2px 12px rgba(6,9,14,1), 0 0 4px rgba(6,9,14,0.9); }}
     /* 数据浮层（用户视角标注卡） */
     .dchip {{ position: absolute; padding: 18px 30px; border-radius: 16px;
       background: rgba(6,9,14,0.78); border-left: 5px solid #22d3ee;

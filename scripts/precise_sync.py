@@ -5,13 +5,13 @@
 timing = WAV 文件实测时长（含首尾呼吸，与音轨拼接一致）。
 """
 import json, re, subprocess, sys
-sys.path.insert(0, "/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+sys.path.insert(0, "str(Path(__file__).resolve().parent.parent)")
 from pathlib import Path
 from collections import defaultdict
 from faster_whisper import WhisperModel
 from opencc import OpenCC
 
-PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+PROJ = Path("str(Path(__file__).resolve().parent.parent)")
 EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 t2s = OpenCC("t2s")

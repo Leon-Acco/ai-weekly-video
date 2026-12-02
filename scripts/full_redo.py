@@ -2,7 +2,7 @@
 """full_redo v2：确定性全量重做（精简正确版）。"""
 import json, os, re, subprocess, sys, difflib
 os.environ.setdefault("OMP_NUM_THREADS", "4")
-sys.path.insert(0, "/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+sys.path.insert(0, "str(Path(__file__).resolve().parent.parent)")
 from pathlib import Path
 import torch, yaml
 from faster_whisper import WhisperModel
@@ -11,7 +11,7 @@ from omnivoice import OmniVoice
 from omnivoice.utils.audio import save_audio
 from omnivoice.utils.dtype import tts_dtype_name
 
-PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+PROJ = Path("str(Path(__file__).resolve().parent.parent)")
 EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 GAP = 0.3

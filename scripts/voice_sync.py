@@ -15,7 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+PROJ = Path("str(Path(__file__).resolve().parent.parent)")
 EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 GAP = 0.3   # 段间呼吸（音频与场景共用同一值）

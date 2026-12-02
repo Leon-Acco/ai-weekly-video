@@ -1,0 +1,32 @@
+# 复制为 config.yaml 后按本机情况填写；真实 config.yaml 不入库（含个人路径）
+voice:
+  seed: 20261124
+  zh:
+    instruct: 女，青年，中音调
+    language: chinese
+    speed: 1.05
+    clone: true
+    ref_audio: voice/ref_narrator.wav      # 克隆声源（他人声音样本，不入库）
+    ref_text: 克隆声源对应的参考文本
+  en:
+    instruct: female, young adult, american accent, moderate pitch
+    language: english
+    speed: 1.0
+  loudnorm: true
+  loudnorm_I: -13
+  gap_seconds: 0.4
+video:
+  fps: 30
+  width: 1080
+  height: 1920
+  target_seconds: 60
+paths:
+  vault_daily: ~/Library/Mobile Documents/iCloud~md~obsidian/Documents/<你的知识库>/10-Daily
+  voicestudio_repo: ~/workspace/agent/open-source/VoiceStudio   # omnivoice 本地 path 依赖
+sources:
+- id: openai-news
+  tier: official
+  type: rss
+  url: https://openai.com/news/rss.xml
+assets:
+  proxy: http://127.0.0.1:7890

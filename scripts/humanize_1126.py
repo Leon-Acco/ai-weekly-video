@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """humanize_1126：真人自媒体口吻文案（在 write_script_1126 之后执行覆盖）。"""
 import json, sys
-sys.path.insert(0, "/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+sys.path.insert(0, "str(Path(__file__).resolve().parent.parent)")
 from pathlib import Path
 from weekly_video import schemas  # noqa: E402
-EP = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video/episodes/2026-11-26")
+EP = Path("str(Path(__file__).resolve().parent.parent)/episodes/2026-11-26")
 HUMAN = {
  "jensen": {"narration": "然后是年度大戏的续集。黄仁勋回来了——白宫出面背书，全员大会上道歉、致谢。不过标普那边同步放话：考虑下调英伟达的评级。欢迎回来，但所有人都盯着。", "subtitles": [{"text": "黄仁勋回来了", "highlight": ["回来了"], "stat": "回归"}, {"text": "白宫背书 · 全员道歉致谢", "highlight": ["道歉"], "stat": None}, {"text": "标普考虑下调评级", "highlight": ["下调"], "stat": "AA-"}]},
  "hook": {

@@ -5,12 +5,12 @@
 每句的实测发声时刻 = 字幕出现时刻 = 场景滚动路点时刻。声画字幕同一实测源。
 """
 import json, re, subprocess, sys
-sys.path.insert(0, "/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+sys.path.insert(0, "str(Path(__file__).resolve().parent.parent)")
 from pathlib import Path
 from faster_whisper import WhisperModel
 from opencc import OpenCC
 
-PROJ = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+PROJ = Path("str(Path(__file__).resolve().parent.parent)")
 EP = PROJ / "episodes" / "2026-11-26"
 LANG = "zh"
 t2s = OpenCC("t2s")

@@ -22,7 +22,7 @@ async function captureKnowledgeWindow(request) {
     captureWindow.webContents.setBackgroundThrottling(false);
     const contents = captureWindow.webContents;
     const run = code => contents.executeJavaScript(code, true);
-    const css = '.metadata-container,.status-bar{display:none!important}.markdown-preview-view{font-size:25px!important;line-height:1.65!important;--file-line-width:1100px!important}.markdown-preview-sizer{max-width:1100px!important}.markdown-preview-view li:has(a[data-href*="Protocol-32960"]){display:none!important}';
+    const css = '.metadata-container,.status-bar{display:none!important}.markdown-preview-view{font-size:25px!important;line-height:1.65!important;--file-line-width:1100px!important}.markdown-preview-sizer{max-width:1100px!important}.markdown-preview-view li:has(a[data-href*="<内部项目名>"]){display:none!important}';
     await run(`(()=>{document.body.classList.remove('theme-dark');document.body.classList.add('theme-light');const style=document.createElement('style');style.textContent=${JSON.stringify(css)};document.head.appendChild(style);return true})()`);
     fs.mkdirSync(request.output_dir, {recursive:true});
 

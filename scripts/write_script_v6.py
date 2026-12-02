@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 
 import sys
-sys.path.insert(0, "/Users/zhangchao/workspace/agent/projects/ai-weekly-video")
+sys.path.insert(0, "str(Path(__file__).resolve().parent.parent)")
 from weekly_video import schemas  # noqa: E402
 
-EP = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video/episodes/2026-W48")
+EP = Path("str(Path(__file__).resolve().parent.parent)/episodes/2026-W48")
 
 # (id, kind, narration, subtitles[(text, highlight, stat|None)], on_screen)
 ZH = [

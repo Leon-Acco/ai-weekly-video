@@ -6,7 +6,7 @@
 import json
 from pathlib import Path
 
-EP = Path("/Users/zhangchao/workspace/agent/projects/ai-weekly-video/episodes/2026-W48")
+EP = Path("str(Path(__file__).resolve().parent.parent)/episodes/2026-W48")
 
 
 def sc(i, seg, stype, secs, overlay=None, en=None, rows=None, src=None,

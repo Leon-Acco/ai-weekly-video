@@ -28,3 +28,6 @@ knowledge/*/artifacts/*.log
 
 # 知识日更旧版渲染目录
 knowledge/*/render/
+
+# 本地配置含个人路径，不入库（模板见 config.example.yaml）
+config.yaml

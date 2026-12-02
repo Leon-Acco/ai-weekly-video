@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 13
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 106.6,
+    "samples": [
+      3.553,
+      10.66,
+      17.767,
+      24.873,
+      31.98,
+      39.087,
+      46.193,
+      53.3,
+      60.407,
+      67.513,
+      74.62,
+      81.727,
+      88.833,
+      95.94,
+      103.047
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.17799999999999727,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "a325708e-f12f-4804-ab57-bb1e9f8f761a",
+    "revision": "e11ff5d1-9fe4-44c2-968f-4641e1200879",
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/checks/a325708e-f12f-4804-ab57-bb1e9f8f761a.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.7",
+    "updateAvailable": true
+  }
+}

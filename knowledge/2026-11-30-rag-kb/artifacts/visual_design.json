@@ -1,0 +1,79 @@
+{
+  "revision":"creator-v2",
+  "font_path":"/System/Library/Fonts/Hiragino Sans GB.ttc",
+  "gsap_path":"~/.npm/_npx/702923228c2ce1e6/node_modules/hyperframes/dist/vendor/npm/gsap@3.15.0/dist/gsap.min.js",
+  "scenes":[
+    {
+      "id":"sc01","eyebrow":"一个常见误解","title":"文件传上去了，\n就真的学会了？",
+      "html":"<div class=\"document\" id=\"@@file\"><p class=\"label\">已上传的资料</p><h3>差旅报销制度</h3><div class=\"doc-line\"></div><div class=\"doc-line short\"></div><p class=\"note\">教学示例</p></div><div class=\"panel space\" id=\"@@training\"><p class=\"label\">并不等于</p><p class=\"medium\">重新训练模型</p></div><div class=\"evidence\" id=\"@@lookup\"><p class=\"label\">常见的知识库问答</p><p class=\"medium blue\">回答之前，先查资料</p></div>",
+      "actions":[{"kind":"reveal","target":"training","cue":1},{"kind":"hide","target":"training","cue":3},{"kind":"reveal","target":"lookup","cue":3}]
+    },
+    {
+      "id":"sc02","eyebrow":"先看一次完整结果","title":"这条回答，\n依据在哪里？",
+      "html":"<div class=\"question\" id=\"@@question\">出差报销需要哪些材料？</div><div class=\"answer\" id=\"@@answer\"><p>需提交交通凭证、住宿发票<br>及出差审批记录。</p><div class=\"source\" id=\"@@source\">来源：示例制度 · 报销材料 ↗</div></div><div class=\"evidence\" id=\"@@proof\"><p class=\"label\">原文 · 报销材料</p><p>出差报销需提交<br><strong>交通凭证、住宿发票<br>及出差审批记录</strong>。</p></div>",
+      "actions":[{"kind":"reveal","target":"question","cue":1},{"kind":"reveal","target":"answer","cue":2},{"kind":"move","target":"cursor","cue":3,"from":{"x":760,"y":680,"opacity":0},"to":{"x":480,"y":330,"opacity":1}},{"kind":"click","target":"source","cue":3,"offset":0.7},{"kind":"reveal","target":"proof","cue":4},{"kind":"move","target":"cursor","cue":4,"from":{"x":480,"y":330,"opacity":1},"to":{"x":650,"y":620,"opacity":1}}]
+    },
+    {
+      "id":"sc03","eyebrow":"先建好资料室","title":"知识库，\n不只是一个文件夹",
+      "html":"<div class=\"panel\"><p class=\"label\">资料库 / 制度文档</p><div class=\"item row\"><span>差旅报销制度</span><span class=\"status\" id=\"@@valid\">有效版本</span></div><div class=\"item row\" id=\"@@old\"><span>历史制度</span><span class=\"status subtle\">已归档</span></div><div class=\"item\" id=\"@@origin\"><p class=\"label\">来源与位置</p><p>制度文档 / 差旅 / 报销材料</p></div></div><div class=\"evidence\" id=\"@@summary\"><p class=\"medium\">有组织，也能检索</p><p class=\"note\">有效版本 · 内容结构 · 原文出处</p></div>",
+      "actions":[{"kind":"reveal","target":"valid","cue":1},{"kind":"reveal","target":"old","cue":3},{"kind":"move","target":"cursor","cue":4,"from":{"x":760,"y":600,"opacity":0},"to":{"x":670,"y":150,"opacity":1}},{"kind":"click","target":"valid","cue":4,"offset":0.7},{"kind":"reveal","target":"origin","cue":5},{"kind":"reveal","target":"summary","cue":4,"offset":0.3}]
+    },
+    {
+      "id":"sc04","holds":["document"],"eyebrow":"索引 / 让资料更好找","title":"切成小段，\n也要保留完整意思",
+      "html":"<div class=\"document\" id=\"@@document\"><p class=\"label\" id=\"@@noise\">重复页眉 / 无关导航 / 乱码</p><h3>差旅报销制度</h3><p>报销材料</p><p class=\"small\">出差报销需提交交通凭证、住宿发票及出差审批记录。</p><div class=\"doc-line\"></div><p>审批流程</p><div class=\"doc-line short\"></div></div><div class=\"stack\" id=\"@@chunks\" style=\"position:absolute;inset:0\"><div class=\"panel\"><p class=\"label\">片段 / 报销材料</p><p>交通凭证、住宿发票、<br>出差审批记录。</p></div><div class=\"panel\"><p class=\"label\">片段 / 审批流程</p><p>保留标题，单独组织。</p></div><div class=\"evidence\" id=\"@@balance\"><p class=\"medium\">太大会混杂，太小会割裂</p><p class=\"note\">用真实问题测试分块效果</p></div></div>",
+      "actions":[{"kind":"hide","target":"noise","cue":2},{"kind":"hide","target":"document","cue":3},{"kind":"reveal","target":"chunks","cue":3},{"kind":"move","target":"cursor","cue":4,"from":{"x":780,"y":680,"opacity":0},"to":{"x":420,"y":180,"opacity":1}},{"kind":"reveal","target":"balance","cue":4,"offset":0.5},{"kind":"move","target":"cursor","cue":5,"from":{"x":420,"y":180,"opacity":1},"to":{"x":420,"y":450,"opacity":1}}]
+    },
+    {
+      "id":"sc05","eyebrow":"索引 / 建立语义表示","title":"不只按字找，\n也能按意思找",
+      "html":"<div class=\"panel\"><p class=\"label\">一个可检索片段</p><p class=\"medium\">出差需提交哪些凭证？</p><div class=\"source\" id=\"@@origin\">示例制度 / 报销材料</div></div><div class=\"panel\" id=\"@@embedding\"><p class=\"label\">Embedding / 向量化</p><p>文字 → 表示语义的数字</p><p class=\"note\">用于比较含义，不是答案保证</p></div><div class=\"evidence\" id=\"@@meaning\"><p class=\"medium blue\">“要交什么”<br>“需要哪些凭证”</p><p class=\"note\">不同说法，可能指向同一件事</p></div>",
+      "actions":[{"kind":"reveal","target":"origin","cue":0},{"kind":"reveal","target":"embedding","cue":1},{"kind":"move","target":"cursor","cue":2,"from":{"x":760,"y":800,"opacity":0},"to":{"x":420,"y":430,"opacity":1}},{"kind":"reveal","target":"meaning","cue":4},{"kind":"move","target":"cursor","cue":5,"from":{"x":420,"y":430,"opacity":1},"to":{"x":500,"y":740,"opacity":1}}]
+    },
+    {
+      "id":"sc06","holds":["match"],"eyebrow":"检索 / 为当前问题找资料","title":"换一种问法，\n也有机会找到",
+      "typed":{"query":"出差报销需要哪些材料？"},
+      "html":"<div class=\"field\" id=\"@@search\"><span id=\"@@query\">{{query}}</span></div><div class=\"panel space\" id=\"@@match\"><p class=\"label\">相关片段 / 报销材料</p><p>出差报销需<strong>提交交通凭证</strong>、<br>住宿发票及出差审批记录。</p><div class=\"source\">来自：示例制度 / 报销材料</div></div><div class=\"evidence\" id=\"@@few\"><p class=\"medium\">取相关片段，<br>不是搬回整个资料室</p></div>",
+      "actions":[{"kind":"move","target":"cursor","cue":0,"from":{"x":780,"y":800,"opacity":0},"to":{"x":360,"y":60,"opacity":1}},{"kind":"click","target":"search","cue":0,"offset":0.65},{"kind":"type","target":"query","cue":0,"offset":0.85},{"kind":"reveal","target":"match","cue":2},{"kind":"move","target":"cursor","cue":3,"from":{"x":360,"y":60,"opacity":1},"to":{"x":400,"y":300,"opacity":1}},{"kind":"reveal","target":"few","cue":6}]
+    },
+    {
+      "id":"sc07","eyebrow":"检索 / 按需要优化","title":"先圈候选，\n再仔细核对",
+      "html":"<div class=\"row\"><span class=\"status\">语义检索</span><span class=\"status subtle\" id=\"@@keyword\">＋ 关键词检索</span></div><div class=\"stack space\" style=\"position:relative\"><div class=\"panel\" id=\"@@wrong\"><p class=\"label\">候选片段</p><p>差旅审批流程</p></div><div class=\"panel\" id=\"@@right\"><p class=\"label\">直接回答当前问题</p><p>报销材料与凭证</p></div></div><div class=\"space\"><button class=\"button\" id=\"@@sort\" type=\"button\">按相关程度重新排序</button></div><div class=\"evidence\" id=\"@@test\"><p>是否更好，拿真实问题来测。</p><p class=\"note\">不是步骤越多，答案就越准</p></div>",
+      "actions":[{"kind":"reveal","target":"keyword","cue":1},{"kind":"move","target":"cursor","cue":2,"from":{"x":760,"y":800,"opacity":0},"to":{"x":390,"y":565,"opacity":1}},{"kind":"click","target":"sort","cue":2,"offset":0.7},{"kind":"move","target":"right","cue":3,"from":{"y":0},"to":{"y":-222}},{"kind":"move","target":"wrong","cue":3,"from":{"y":0},"to":{"y":222}},{"kind":"reveal","target":"test","cue":5}]
+    },
+    {
+      "id":"sc08","eyebrow":"生成 / 带着依据组织回答","title":"有了资料，\n才开始写答案",
+      "html":"<div class=\"question\">出差报销需要哪些材料？</div><div class=\"panel\" id=\"@@context\"><p class=\"label\">找到的参考资料</p><p>交通凭证、住宿发票、<br>出差审批记录。</p></div><div class=\"panel\" id=\"@@rules\"><p class=\"label\">回答要求</p><p>依据资料 · 标注出处<br>资料不足就说明</p></div><div class=\"evidence\" id=\"@@rag\"><div class=\"row\"><span class=\"large blue\">RAG</span><span>检索增强生成</span></div><p class=\"note\">一种方法，不是某个模型名字</p></div>",
+      "actions":[{"kind":"reveal","target":"context","cue":1},{"kind":"reveal","target":"rules","cue":2},{"kind":"move","target":"cursor","cue":3,"from":{"x":780,"y":860,"opacity":0},"to":{"x":570,"y":460,"opacity":1}},{"kind":"reveal","target":"rag","cue":5},{"kind":"move","target":"cursor","cue":6,"from":{"x":570,"y":460,"opacity":1},"to":{"x":650,"y":750,"opacity":1}}]
+    },
+    {
+      "id":"sc09","eyebrow":"回到开头 / 核对支持关系","title":"引用能打开，\n还要支持结论",
+      "html":"<div class=\"answer\"><p class=\"label\">回答</p><p>需提交<strong>交通凭证、住宿发票</strong><br>及<strong>出差审批记录</strong>。</p><div class=\"source\" id=\"@@source\">展开来源：示例制度 ↗</div></div><div class=\"evidence\" id=\"@@evidence\"><p class=\"label\">原文 / 报销材料</p><p>出差报销需提交<br><strong>交通凭证、住宿发票<br>及出差审批记录</strong>。</p></div><div class=\"panel space\" id=\"@@support\"><p class=\"medium\">检查的是依据，<br>不只是一个链接</p></div>",
+      "actions":[{"kind":"move","target":"cursor","cue":2,"from":{"x":780,"y":820,"opacity":0},"to":{"x":440,"y":250,"opacity":1}},{"kind":"click","target":"source","cue":2,"offset":0.7},{"kind":"reveal","target":"evidence","cue":2,"offset":0.9},{"kind":"reveal","target":"support","cue":4},{"kind":"move","target":"cursor","cue":5,"from":{"x":440,"y":250,"opacity":1},"to":{"x":500,"y":500,"opacity":1}}]
+    },
+    {
+      "id":"sc10","holds":["unknown"],"eyebrow":"再追问 / 资料不足怎么办","title":"没找到依据，\n就别硬答",
+      "typed":{"query":"住宿一天最多能报多少？"},
+      "html":"<div class=\"field\" id=\"@@search\"><span id=\"@@query\">{{query}}</span></div><div class=\"panel space\" id=\"@@scope\"><p class=\"label\">当前资料范围</p><p>本示例只提供报销材料，<br>未提供每日住宿费用上限。</p></div><div class=\"evidence\" id=\"@@unknown\"><p class=\"label\">合理的回答</p><p class=\"medium\">当前资料没有<br>提供这个上限。</p></div><div class=\"panel space\" id=\"@@check\"><p>降低风险，不等于零幻觉。</p><p class=\"note\">仍然需要用测试验证</p></div>",
+      "actions":[{"kind":"type","target":"query","cue":0},{"kind":"reveal","target":"scope","cue":1},{"kind":"reveal","target":"unknown","cue":2},{"kind":"move","target":"cursor","cue":3,"from":{"x":780,"y":820,"opacity":0},"to":{"x":560,"y":520,"opacity":1}},{"kind":"reveal","target":"check","cue":4}]
+    },
+    {
+      "id":"sc11","eyebrow":"持续维护 / 别引用旧版本","title":"内容找对了，\n版本也得对",
+      "html":"<div class=\"panel\"><p class=\"label\">差旅报销制度 / 版本管理</p><div class=\"item row\" id=\"@@old\"><span>历史版本</span><span class=\"status caution\">不再适用</span></div><div class=\"item row\" id=\"@@current\"><span>当前有效版本</span><span class=\"status\">优先使用</span></div></div><div class=\"evidence\" id=\"@@maintain\"><p class=\"medium\">谁维护？何时更新？</p><p class=\"note\">旧版归档，索引同步更新</p></div><div class=\"panel space\" id=\"@@phases\"><p class=\"label\">刚才发生的三个阶段</p><p>索引 → 检索 → 生成</p></div>",
+      "actions":[{"kind":"reveal","target":"old","cue":0},{"kind":"reveal","target":"current","cue":2},{"kind":"move","target":"cursor","cue":3,"from":{"x":780,"y":820,"opacity":0},"to":{"x":650,"y":285,"opacity":1}},{"kind":"click","target":"current","cue":3,"offset":0.7},{"kind":"reveal","target":"maintain","cue":4},{"kind":"reveal","target":"phases","cue":5}]
+    },
+    {
+      "id":"sc12","holds":["restricted"],"eyebrow":"访问边界 / 连接知识不等于天然安全","title":"可检索，\n不代表人人可见",
+      "html":"<div class=\"panel\"><p class=\"label\">当前身份可访问的资料</p><div class=\"item row\"><span>公开差旅制度</span><span class=\"status\">可检索</span></div><div class=\"item row\" id=\"@@restricted\"><span>受限内部资料</span><span class=\"status subtle\">不在授权范围</span></div></div><div class=\"panel\" id=\"@@outbound\"><p class=\"label\">调用外部模型前</p><p>检查发送片段<br>确认脱敏与授权范围</p></div><div class=\"evidence\" id=\"@@boundary\"><p class=\"medium\">本地存储，<br>不等于片段不会外发</p></div>",
+      "actions":[{"kind":"reveal","target":"restricted","cue":1},{"kind":"move","target":"cursor","cue":2,"from":{"x":780,"y":820,"opacity":0},"to":{"x":660,"y":285,"opacity":1}},{"kind":"reveal","target":"outbound","cue":3},{"kind":"reveal","target":"boundary","cue":5},{"kind":"move","target":"cursor","cue":6,"from":{"x":660,"y":285,"opacity":1},"to":{"x":560,"y":750,"opacity":1}}]
+    },
+    {
+      "id":"sc13","holds":["memory"],"eyebrow":"下次使用时 / 试这三个动作","title":"别只看回答流畅，\n要看它有没有依据",
+      "html":"<div class=\"check-item\" id=\"@@source\"><strong>点开出处</strong>原文真的支持结论吗？</div><div class=\"check-item\" id=\"@@version\"><strong>核对版本</strong>依据仍然有效吗？</div><div class=\"check-item\" id=\"@@empty\"><strong>追问未知</strong>没依据时，会明确说明吗？</div><div class=\"evidence\" id=\"@@memory\"><p class=\"medium blue\">知识库整理资料<br>RAG 找出依据再回答</p><p class=\"note\">开卷考试，也不保证每次都答对</p></div>",
+      "actions":[{"kind":"reveal","target":"source","cue":2},{"kind":"reveal","target":"version","cue":2,"offset":0.8},{"kind":"reveal","target":"empty","cue":3},{"kind":"move","target":"cursor","cue":3,"from":{"x":780,"y":820,"opacity":0},"to":{"x":650,"y":420,"opacity":1}},{"kind":"reveal","target":"memory","cue":4},{"kind":"move","target":"cursor","cue":7,"from":{"x":650,"y":420,"opacity":1},"to":{"x":680,"y":720,"opacity":1}}]
+    },
+    {
+      "id":"sc14","eyebrow":"今天的问题，轮到你","title":"想让 AI 查什么？",
+      "html":"<div class=\"panel\" id=\"@@work\"><p class=\"label\">工作中</p><p class=\"large\">工作文档</p></div><div class=\"panel\" id=\"@@notes\"><p class=\"label\">生活里</p><p class=\"large blue\">自己的笔记</p></div><div class=\"evidence\" id=\"@@end\"><p class=\"medium\">每天一个问题，<br>把 AI 讲明白。</p></div>",
+      "actions":[{"kind":"reveal","target":"notes","cue":0,"offset":0.9},{"kind":"reveal","target":"end","cue":2,"offset":-0.5}]
+    }
+  ]
+}

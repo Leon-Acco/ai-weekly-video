@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "output": "/var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/resources-timing.mp4",
+  "dry_run": true,
+  "commands": [
+    "/opt/homebrew/bin/ffmpeg -hide_banner -loglevel error -nostdin -y -protocol_whitelist file -ss 41.000000 -i '~/Desktop/录屏2026-12-01 15.10.24.mov' -ss 1.000000 -t 2.200000 -map 0:V:0 -vf setpts=PTS-1.000000/TB,fps=55.294:start_time=0,settb=AVTB,setpts=PTS+1.000000/TB -sn -dn -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -fps_mode cfr -r 55.294 -c:a aac -b:a 192k /var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/resources-timing.mp4"
+  ],
+  "verified": false,
+  "lossless": false,
+  "verification": [],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "expected_duration": 2.2,
+  "duration_error_ms": null,
+  "precision": "frame",
+  "reencoded": true,
+  "dropped_non_av_streams": false,
+  "dropped_audio_streams": 0,
+  "requested_start": 42.0,
+  "requested_end": 44.2,
+  "requested_segments": null,
+  "snapped_segments": null,
+  "word_segments": null,
+  "requested_duration": 2.2,
+  "output_duration": null,
+  "duration_delta_seconds": null,
+  "mode": "accurate",
+  "possible_reencode_reason": [],
+  "keyframe_snapped": false,
+  "start_snapped": false,
+  "reencode_reason": [
+    "requested"
+  ],
+  "least_exact_precision": "frame",
+  "segment_precision": null,
+  "edit_list": false,
+  "stored_preroll_seconds": null,
+  "av_start_skew_seconds": null,
+  "join_check": null,
+  "segment_end_snap_seconds": null,
+  "declick_ms": null,
+  "notes": [],
+  "nearest_keyframes": null,
+  "lossless_alternative": null,
+  "snap": null,
+  "audition": null
+}

@@ -1,0 +1,58 @@
+{
+  "revision": "creator-v2",
+  "stage": "script",
+  "status": "awaiting_human",
+  "script": "script.zh.json",
+  "scope": "中文口播稿、逐字字幕与画面动作提示；本阶段没有生成新音视频，也没有编写最终秒级分镜。",
+  "validation": {
+    "schema": "schemas/artifacts/script.schema.json",
+    "schema_result": "通过",
+    "segment_count": 14,
+    "subtitle_cue_count": 87,
+    "spoken_character_count": 1213,
+    "character_count_method": "统计中文汉字、英文字母及数字，不含标点与空白；不是已测音节数或 TTS 时长。",
+    "subtitle_verbatim_match": true,
+    "subtitle_max_lines": 2,
+    "subtitle_max_characters_per_line": 16,
+    "highlight_max_terms_per_cue": 2,
+    "all_highlights_exist_in_cue": true,
+    "segment_ids_unique": true,
+    "estimated_seconds_at_6_5_to_6_9_chars_per_second": [176, 187],
+    "estimate_note": "不含停顿的机械估算，英文读法也会影响时长。延续约三分钟的预算；最终使用新音轨逐段实测，不继承旧 timing。"
+  },
+  "fact_spot_checks": [
+    {
+      "claim": "Embedding 将文本转成可用于语义相似度比较的数值表示。",
+      "digest_candidate": "c001",
+      "source_lines": [68, 78],
+      "result": "已回原笔记核对。口播称常见做法、可能相关，未保证匹配成功，也未声称所有 RAG 必须使用向量库。"
+    },
+    {
+      "claim": "生成时依据参考资料、标出出处、信息不足时说明。",
+      "digest_candidate": "c001",
+      "source_lines": [170, 185],
+      "result": "已回原笔记核对。写为需要提出并检验的约束，而非模型必定遵守或零幻觉保证。"
+    }
+  ],
+  "editorial_review": {
+    "opening": "直接提问上传是否等于学会，先用白话说明；名称可在画面中先出现，随后再口头解释。",
+    "example": "同一个教学报销制度和材料查询贯穿全稿；开头先预览引用，回到文档组织与检索，最终回到同一答案。",
+    "payoff": "观众得到出处、版本、信息不足三个可执行的检查动作。",
+    "removed": ["RAG 一次性解决所有问题", "固定分块大小是最佳参数", "成熟系统全部必须混合检索", "固定重排延迟与精度收益", "企业清一色采用 RAG", "八成工作量等无依据比例", "未确认的下一期发布承诺"],
+    "fiction_label": "teaching_fixture 内制度和问答属于教学样本，画面持续标注教学示例，不是用户真实公司政策。",
+    "remaining_review": "配音后需人工核听 RAG、Embedding 等术语与语气，核对开场引用是否在二十秒左右展开；字幕最终时间戳待音频实测。"
+  },
+  "preservation": {
+    "old_zh_script": "history/script-before-creator-W499KT/script.zh.json",
+    "existing_video_unchanged": true,
+    "existing_html_unchanged": true,
+    "existing_audio_not_reused_as_new": true,
+    "existing_en_script_excluded_from_revision": true
+  },
+  "next_stage_constraints": [
+    "脚本须由用户确认后才能进入 storyboard、assets、voice 和 compose。",
+    "配音工具需显式选择本版中文；当前 run_tts 固定遍历 zh/en 的行为必须在配音阶段妥善处理，不直接混用旧英文稿。",
+    "同 id 的旧 WAV 不能作为本版缓存命中，必须内容关联或强制重生成。",
+    "所有旧 render 和 cover 文件当前只作历史草稿，不能声称已体现 creator-v2。"
+  ]
+}

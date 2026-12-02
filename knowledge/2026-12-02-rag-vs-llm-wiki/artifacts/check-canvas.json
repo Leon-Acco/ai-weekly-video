@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 13
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 106.6,
+    "samples": [
+      3.553,
+      10.66,
+      17.767,
+      24.873,
+      31.98,
+      39.087,
+      46.193,
+      53.3,
+      60.407,
+      67.513,
+      74.62,
+      81.727,
+      88.833,
+      95.94,
+      103.047
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.17799999999999727,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/e3969e05-bf96-40cd-b049-f3b6d67b8554/frame-00-at-3.6s.png",
+      ".hyperframes/artifacts/snapshots/e3969e05-bf96-40cd-b049-f3b6d67b8554/frame-01-at-24.9s.png",
+      ".hyperframes/artifacts/snapshots/e3969e05-bf96-40cd-b049-f3b6d67b8554/frame-02-at-53.3s.png",
+      ".hyperframes/artifacts/snapshots/e3969e05-bf96-40cd-b049-f3b6d67b8554/frame-03-at-74.6s.png",
+      ".hyperframes/artifacts/snapshots/e3969e05-bf96-40cd-b049-f3b6d67b8554/frame-04-at-103.0s.png"
+    ],
+    "times": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "2a01f20f-d804-4e84-ab3e-f3ce835b5b43",
+    "revision": "395dce31-8338-4372-9390-52c184e5f699",
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/checks/2a01f20f-d804-4e84-ab3e-f3ce835b5b43.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.7",
+    "updateAvailable": true
+  }
+}

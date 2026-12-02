@@ -1,0 +1,14 @@
+{
+  "series":"ai-knowledge","pipeline":"knowledge-daily","style":"technical-board-light",
+  "revision":"v1","title":"RAG 已死？看懂 RAG 与 LLM Wiki","cover_title":"RAG 已死？","date":"2026-12-02","language":"zh",
+  "format":{"width":1920,"height":1080,"fps":30,"basis":"统一横屏技术板书"},
+  "target_duration_sec":124,"duration_range_sec":[110,140],
+  "one_thing":"RAG 像开卷考试，LLM Wiki 像学完再考；过时的不是 RAG，而是'什么都只靠临时翻书'。",
+  "storyline":"疑问标题 → 两场考试 → 关键提醒 → 两个例子 → 标题真相 → 怎么选 → 记忆版",
+  "structure":["hook 疑问","intro 开卷考试=RAG","s1 学完再考=LLM Wiki","s2 笔记≠权重","s3 两个例子","s4 RAG已死真相","s5 怎么选与组合","insight 功夫下在不同时间","outro 记忆版"],
+  "worked_example":{"query":"这款商品怎么退货？","long_term":"三个月研究 AI Agent 记忆机制","label":"笔记自带示例，非实测"},
+  "visual":"浅色技术板书：考生/资料/笔记/模型图示，两场考试对照与组合循环；无录屏素材",
+  "facts_source":"全部内容以用户笔记为源，逐条可回查；review_state 未核实，不作外部保证性表述",
+  "personal_mark":"手绘MIND标识右下角，不加AI生成","cover":"主题背景+居中标题+东八区日期+实测时长",
+  "approval":"用户连续执行授权，最终停在compose验片；不对外发布"
+}

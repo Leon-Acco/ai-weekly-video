@@ -1,0 +1,15 @@
+{
+  "version":1,"mode":"mute-leading-artifact-preserve-timeline",
+  "evidence":"文件输入ASR词时间戳与5毫秒RMS区间复核：s2/s4/s5/insight/outro有孤立前导短音后接静音再入正文；hook/intro/s1正文连续起音；s3的0.65–0.74秒极弱杂点位于语句间隙，为自然停顿，不做处理。",
+  "segments":[
+    {"id":"hook","mute_before_seconds":0,"fade_ms":8,"reason":"正文连续起音，仅短淡入"},
+    {"id":"intro","mute_before_seconds":0,"fade_ms":8,"reason":"正文从0连续起音，仅短淡入"},
+    {"id":"s1","mute_before_seconds":0,"fade_ms":8,"reason":"正文连续起音，仅短淡入"},
+    {"id":"s2","mute_before_seconds":0.15,"fade_ms":8,"reason":"清除0.015–0.065秒极弱杂点；语音0.175秒起音"},
+    {"id":"s3","mute_before_seconds":0,"fade_ms":8,"reason":"正文从0连续起音；段中极弱杂点属语句间隙，保留"},
+    {"id":"s4","mute_before_seconds":0.27,"fade_ms":8,"reason":"清除0.14–0.205秒弱杂点；语音0.3秒起音，留余量"},
+    {"id":"s5","mute_before_seconds":0.28,"fade_ms":8,"reason":"清除0.115–0.24秒前导呼吸声；语音0.315秒起音"},
+    {"id":"insight","mute_before_seconds":0.28,"fade_ms":8,"reason":"清除0.115–0.25秒前导短音；语音0.31秒起音"},
+    {"id":"outro","mute_before_seconds":0.35,"fade_ms":8,"reason":"清除0.115–0.24秒前导短音；语音0.415秒起音"}
+  ]
+}

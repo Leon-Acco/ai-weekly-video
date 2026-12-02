@@ -1,0 +1,302 @@
+{
+  "week": "2026-12-02_2026-12-02",
+  "lang": "zh",
+  "series": "ai-knowledge",
+  "episode": "2026-12-02-rag-vs-llm-wiki",
+  "revision": "v1",
+  "approval_status": "continuous_execution_authorized",
+  "title": "RAG 已死？看懂 RAG 与 LLM Wiki",
+  "theme_headline": "OPEN BOOK OR STUDY FIRST",
+  "style": "比喻驱动：两场考试贯穿；概念性内容以用户笔记为源，不作外部核验保证；诚实处理标题党问题。",
+  "segments": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "story_ref": null,
+      "narration": "最近你可能刷到过这个标题——RAG 已死。真的吗？先别急着下结论。用两场考试，就能把这件事看明白。",
+      "subtitles": [
+        {
+          "text": "最近你可能刷到过这个标题——\nRAG 已死。",
+          "highlight": [
+            "RAG 已死"
+          ]
+        },
+        {
+          "text": "真的吗？先别急着下结论。",
+          "highlight": []
+        },
+        {
+          "text": "用两场考试，\n就能把这件事看明白。",
+          "highlight": [
+            "两场考试"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "story_ref": null,
+      "narration": "第一场，开卷考试。这就是 RAG：平时只把资料整理好、建好目录；题目一来，再去资料堆里翻出最相关的几页，看完作答。它的强项，是临时需要时，帮你从大量资料里找到证据。",
+      "subtitles": [
+        {
+          "text": "第一场，开卷考试。\n这就是 RAG：",
+          "highlight": [
+            "开卷考试"
+          ]
+        },
+        {
+          "text": "平时只把资料整理好、建好目录；",
+          "highlight": []
+        },
+        {
+          "text": "题目一来，再去资料堆里\n翻出最相关的几页，看完作答。",
+          "highlight": []
+        },
+        {
+          "text": "它的强项，是临时需要时，\n帮你从大量资料里找到证据。",
+          "highlight": [
+            "找到证据"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "kind": "story",
+      "story_ref": null,
+      "narration": "第二场，学完再考。这就是 LLM Wiki：平时就让 AI 读懂资料，做摘要、整理概念，把资料之间的关系，写进笔记。新资料来了，不是塞进柜子，而是更新旧笔记：补充新结论，修改过时说法，连接相关概念，标出矛盾的地方。",
+      "subtitles": [
+        {
+          "text": "第二场，学完再考。\n这就是 LLM Wiki：",
+          "highlight": [
+            "学完再考"
+          ]
+        },
+        {
+          "text": "平时就让 AI 读懂资料，\n做摘要、整理概念，",
+          "highlight": [
+            "写进笔记"
+          ]
+        },
+        {
+          "text": "把资料之间的关系，\n写进笔记。",
+          "highlight": []
+        },
+        {
+          "text": "新资料来了，不是塞进柜子，\n而是更新旧笔记：",
+          "highlight": [
+            "更新旧笔记"
+          ]
+        },
+        {
+          "text": "补充新结论，修改过时说法，",
+          "highlight": []
+        },
+        {
+          "text": "连接相关概念，标出矛盾的地方。",
+          "highlight": [
+            "标出矛盾"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "story",
+      "story_ref": null,
+      "narration": "这里有一个关键提醒：这些学习成果，保存在外部笔记里，不是训练进模型的大脑。答题的时候，模型还是要翻笔记、查原文。",
+      "subtitles": [
+        {
+          "text": "这里有一个关键提醒：",
+          "highlight": [
+            "关键提醒"
+          ]
+        },
+        {
+          "text": "这些学习成果，保存在外部笔记里，\n不是训练进模型的大脑。",
+          "highlight": [
+            "外部笔记"
+          ]
+        },
+        {
+          "text": "答题的时候，\n模型还是要翻笔记、查原文。",
+          "highlight": []
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "story",
+      "story_ref": null,
+      "narration": "举个例子。你问：这款商品怎么退货？RAG 马上搜政策原文，翻到那一页再回答；LLM Wiki 先看以前整理好的售后笔记，综合着答。再比如，你花三个月研究一个课题：只用 RAG，每次都重新翻几十篇论文；用 Wiki，每周把新结论更新进笔记，越学越系统。",
+      "subtitles": [
+        {
+          "text": "举个例子。\n你问：这款商品怎么退货？",
+          "highlight": []
+        },
+        {
+          "text": "RAG 马上搜政策原文，\n翻到那一页再回答；",
+          "highlight": [
+            "搜政策原文"
+          ]
+        },
+        {
+          "text": "LLM Wiki 先看以前\n整理好的售后笔记，综合着答。",
+          "highlight": [
+            "售后笔记"
+          ]
+        },
+        {
+          "text": "再比如，你花三个月研究一个课题：",
+          "highlight": []
+        },
+        {
+          "text": "只用 RAG，每次都重新\n翻几十篇论文；",
+          "highlight": []
+        },
+        {
+          "text": "用 Wiki，每周把新结论\n更新进笔记，越学越系统。",
+          "highlight": [
+            "越学越系统"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "story",
+      "story_ref": null,
+      "narration": "那为什么有人说 RAG 已死？它批评的其实是：不能什么问题都只靠临时翻书。朴素 RAG 每次都重新开始，知识容易碎片化，找到相似内容，也不等于找到正确答案。但 Karpathy 在原文里明确说，RAG 是有效的。已死，更多是传播里的夸张标题。",
+      "subtitles": [
+        {
+          "text": "那为什么有人说 RAG 已死？",
+          "highlight": []
+        },
+        {
+          "text": "它批评的其实是：\n不能什么问题都只靠临时翻书。",
+          "highlight": [
+            "临时翻书"
+          ]
+        },
+        {
+          "text": "朴素 RAG 每次都重新开始，\n知识容易碎片化，",
+          "highlight": []
+        },
+        {
+          "text": "找到相似内容，\n也不等于找到正确答案。",
+          "highlight": []
+        },
+        {
+          "text": "但 Karpathy 在原文里\n明确说，RAG 是有效的。",
+          "highlight": [
+            "RAG 是有效的"
+          ]
+        },
+        {
+          "text": "已死，更多是传播里的夸张标题。",
+          "highlight": [
+            "夸张标题"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "story",
+      "story_ref": null,
+      "narration": "怎么选？想快速问答，用 RAG；想长期学习积累，加上 LLM Wiki。最好的方式，是两个一起用：平时用 Wiki 整理重点，答题时用 RAG 查原文补细节；高价值的答案，再整理回 Wiki，下次就不用重做。",
+      "subtitles": [
+        {
+          "text": "怎么选？想快速问答，用 RAG；",
+          "highlight": [
+            "RAG"
+          ]
+        },
+        {
+          "text": "想长期学习积累，\n加上 LLM Wiki。",
+          "highlight": [
+            "LLM Wiki"
+          ]
+        },
+        {
+          "text": "最好的方式，是两个一起用：",
+          "highlight": [
+            "两个一起用"
+          ]
+        },
+        {
+          "text": "平时用 Wiki 整理重点，\n答题时用 RAG 查原文补细节；",
+          "highlight": []
+        },
+        {
+          "text": "高价值的答案，再整理回\nWiki，下次就不用重做。",
+          "highlight": [
+            "整理回 Wiki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "insight",
+      "kind": "insight",
+      "story_ref": null,
+      "narration": "RAG 和 LLM Wiki，区别不是谁先进谁落后，而是功夫下在不同时间：一个把功夫放在答题时，一个放在平时。",
+      "subtitles": [
+        {
+          "text": "RAG 和 LLM Wiki，\n区别不是谁先进谁落后，",
+          "highlight": []
+        },
+        {
+          "text": "而是功夫下在不同时间：",
+          "highlight": [
+            "不同时间"
+          ]
+        },
+        {
+          "text": "一个把功夫放在答题时，\n一个放在平时。",
+          "highlight": []
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "story_ref": null,
+      "narration": "记住这句话：RAG 是查书能力，LLM Wiki 是长期笔记能力。真正好用的知识系统，两种都需要。",
+      "subtitles": [
+        {
+          "text": "记住这句话：\nRAG 是查书能力，",
+          "highlight": [
+            "查书能力"
+          ]
+        },
+        {
+          "text": "LLM Wiki 是\n长期笔记能力。",
+          "highlight": [
+            "长期笔记能力"
+          ]
+        },
+        {
+          "text": "真正好用的知识系统，两种都需要。",
+          "highlight": [
+            "两种都需要"
+          ]
+        }
+      ]
+    }
+  ],
+  "insight_statement": "RAG 与 LLM Wiki 不是新旧替代关系，而是功夫下在不同时间：临时查证据与长期沉淀知识，好的知识系统两者都要。",
+  "source_note": "内容以用户笔记为源（Karpathy Gist 与 Lewis 论文的整理），比喻层结论逐条可回查；Karpathy 原文态度按笔记转述，发布简介注明未做外部核验。",
+  "timing": {
+    "hook": 6.74,
+    "intro": 11.98,
+    "s1": 14.6,
+    "s2": 8.46,
+    "s3": 16.76,
+    "s4": 16.24,
+    "s5": 12.84,
+    "insight": 7.4,
+    "outro": 6.36
+  }
+}

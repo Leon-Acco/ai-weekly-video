@@ -1,0 +1,91 @@
+{
+  "duration": 219.56666666666666,
+  "intro_seconds": 2.0,
+  "audio_start": 2.0,
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "start": 2.0,
+      "duration": 7.5200000000000005
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "start": 9.52,
+      "duration": 14.07
+    },
+    {
+      "id": "kb03",
+      "seg": "s1",
+      "start": 23.59,
+      "duration": 15.05
+    },
+    {
+      "id": "kb04",
+      "seg": "s2",
+      "start": 38.64,
+      "duration": 15.33
+    },
+    {
+      "id": "kb05",
+      "seg": "s3",
+      "start": 53.97,
+      "duration": 15.19
+    },
+    {
+      "id": "kb06",
+      "seg": "s4",
+      "start": 69.16,
+      "duration": 18.08
+    },
+    {
+      "id": "kb07",
+      "seg": "s5",
+      "start": 87.24,
+      "duration": 18.279999999999998
+    },
+    {
+      "id": "kb08",
+      "seg": "s6",
+      "start": 105.52,
+      "duration": 18.16
+    },
+    {
+      "id": "kb09",
+      "seg": "s7",
+      "start": 123.68,
+      "duration": 17.52
+    },
+    {
+      "id": "kb10",
+      "seg": "s8",
+      "start": 141.2,
+      "duration": 18.68
+    },
+    {
+      "id": "kb11",
+      "seg": "s9",
+      "start": 159.88,
+      "duration": 18.66
+    },
+    {
+      "id": "kb12",
+      "seg": "s10",
+      "start": 178.54,
+      "duration": 18.189999999999998
+    },
+    {
+      "id": "kb13",
+      "seg": "insight",
+      "start": 196.73,
+      "duration": 17.29
+    },
+    {
+      "id": "kb14",
+      "seg": "outro",
+      "start": 214.02,
+      "duration": 5.54666666666667
+    }
+  ]
+}

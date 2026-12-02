@@ -5,7 +5,7 @@
 
 ## Rule Zero：一切生产必须走管线
 
-- 每期周报 = 一个 episode 项目（`episodes/<YYYY>-Www/`），必须按 `pipeline_defs/weekly-news.yaml` 的 stage 顺序推进。
+- 每期周报 = 一个 episode 项目（`episodes/<YYYY>-Www/`），按 `pipeline_defs/weekly-news.yaml` 推进；**AI 知识日更**独立放在 `knowledge/<日期>-<主题>/`，在 `project.json` 显式声明 `pipeline: knowledge-daily`，按 `pipeline_defs/knowledge-daily.yaml` 与 `styles/ai-knowledge.yaml` 推进。未声明管线的旧项目保持周报行为。
 - **禁止** ad-hoc 脚本绕过管线直接产出成品；**禁止** 在 Python 里添加阶段编排或判断逻辑——Python 只提供工具与持久化，判断（选题/写稿/分镜/审查）由你（agent）完成。
 - 每个阶段开工前：`uv run weekly-video checkpoint status --dir <episode>` 确认当前阶段；收工时写 checkpoint。
 - 产物只准写进当前 episode 目录；写到别处视为无效。
@@ -19,7 +19,7 @@ status 确认阶段 → 读该阶段 director skill → 调用 CLI 工具 → �
 
 ## 人工审批门（binding，不可跳过）
 
-三个门：**select（新闻审核）→ script（脚本审核）→ compose（成片审核）**。
+新闻周报的三个门：**select（新闻审核）→ script（脚本审核）→ compose（成片审核）**，原有规则不变。知识日更使用独立 manifest 的审批配置；用户已明确要求按参考统一、连续执行且不再逐段询问时，记录该授权，阶段内由 agent 自审，最终停在 compose 成片审核，不把技术通过当作用户认可。
 
 - 到达人工门时：向用户展示该阶段产物的完整内容（评分依据、脚本全文、成片路径），然后**结束回合等待批准**。不要自行继续。
 - 批准方式：用户明确同意后，`uv run weekly-video checkpoint approve --stage <stage> --dir <episode>`。
@@ -35,7 +35,7 @@ status 确认阶段 → 读该阶段 director skill → 调用 CLI 工具 → �
 
 | 层 | 位置 | 回答的问题 |
 |---|---|---|
-| 1 | `pipeline_defs/weekly-news.yaml` | 有哪些阶段、产物契约是什么 |
+| 1 | `pipeline_defs/weekly-news.yaml` / `pipeline_defs/knowledge-daily.yaml` | 当前项目有哪些阶段、产物契约是什么 |
 | 2 | `skills/` | 每个阶段怎么做好（导演指令 + 质量标准） |
 | 3 | `weekly_video/` 源码 | 工具的参数与行为（仅调试/审计时读） |
 
@@ -51,6 +51,14 @@ uv run weekly-video assets --dir <ep>           # 按 asset_need 采集素材 �
 uv run weekly-video render --dir <ep>           # scene_plan → HyperFrames → zh/en 成片（含 lint/check 门禁）
 uv run weekly-video publish --dir <ep>          # 封面/标题/描述/来源清单 → publish/
 uv run weekly-video checkpoint status|approve --dir <ep>
+# 知识日更专用工具（stage 编排由 agent 按 knowledge-daily manifest 执行）
+uv run weekly-video knowledge init --dir <ep> --source <文档> --title <主题>
+uv run weekly-video knowledge assets --dir <ep>
+uv run weekly-video knowledge audio-inspect --dir <ep>
+uv run weekly-video knowledge audio-clean --dir <ep>
+uv run weekly-video knowledge align --dir <ep>
+uv run weekly-video knowledge build --dir <ep>
+uv run weekly-video knowledge cover --dir <ep>
 ```
 
 ## 已知坑（历史验证，不要踩）

@@ -22,14 +22,22 @@ MANIFEST_PATH = PROJ_ROOT / "pipeline_defs" / "weekly-news.yaml"
 CKPT_SCHEMA = PROJ_ROOT / "schemas" / "checkpoints" / "checkpoint.schema.json"
 
 # 与 manifest 对齐的阶段顺序与门（启动时加载，单一事实源在 weekly-news.yaml）
-def load_manifest() -> dict:
-    """读管线 manifest（阶段顺序、产物契约、人工门）"""
-    with open(MANIFEST_PATH, encoding="utf-8") as f:
+def load_manifest(ep_dir: Path | None = None) -> dict:
+    """按项目显式声明读取管线；未声明时保持原周报行为。"""
+    manifest_path = MANIFEST_PATH
+    if ep_dir is not None and (ep_dir / "project.json").exists():
+        project = json.loads((ep_dir / "project.json").read_text(encoding="utf-8"))
+        pipeline = project.get("pipeline", "weekly-news")
+        if pipeline not in ("weekly-news", "knowledge-daily"):
+            raise ValueError(f"不支持的管线: {pipeline}")
+        manifest_path = PROJ_ROOT / "pipeline_defs" / f"{pipeline}.yaml"
+    with open(manifest_path, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
-def _stages() -> list[dict]:
-    return load_manifest()["stages"]
+def _stages(ep_dir: Path | None = None) -> list[dict]:
+    """读取当前项目的阶段列表。"""
+    return load_manifest(ep_dir)["stages"]
 
 
 def _now() -> str:
@@ -47,9 +55,9 @@ def _validate_ckpt(data: dict) -> None:
     jsonschema.validate(data, schema)
 
 
-def is_gate(stage: str) -> bool:
-    """该阶段是否人工审批门"""
-    for s in _stages():
+def is_gate(stage: str, ep_dir: Path | None = None) -> bool:
+    """判断该阶段是否为当前项目管线的人工门。"""
+    for s in _stages(ep_dir):
         if s["id"] == stage:
             return bool(s.get("human_approval_default"))
     raise KeyError(f"manifest 中不存在阶段: {stage}")
@@ -63,7 +71,7 @@ def write_checkpoint(ep_dir: Path, stage: str, status: str, *,
                      error: str | None = None) -> Path:
     """写 checkpoint（原子写 + 校验 + 门强制）"""
     # 门强制：门阶段置 completed 必须带人工批准，否则 GATE VIOLATION
-    if status == "completed" and is_gate(stage) and not human_approved:
+    if status == "completed" and is_gate(stage, ep_dir) and not human_approved:
         raise PermissionError(
             f"GATE VIOLATION: 阶段 [{stage}] 是人工审批门，"
             f"必须经 `weekly-video checkpoint approve` 批准后才能置 completed"
@@ -115,7 +123,7 @@ def get_next_stage(ep_dir: Path) -> tuple[str, dict | None]:
     规则：第一个没有 completed checkpoint 的阶段即断点位置；
     门阶段若停留在 awaiting_human，则返回该阶段并提示等待批准。
     """
-    for s in _stages():
+    for s in _stages(ep_dir):
         ckpt = read_checkpoint(ep_dir, s["id"])
         if ckpt is None:
             return s["id"], None
@@ -128,7 +136,7 @@ def get_next_stage(ep_dir: Path) -> tuple[str, dict | None]:
 
 def approve(ep_dir: Path, stage: str, approved_by: str = "user") -> Path:
     """人工批准门阶段 → completed + human_approved=True"""
-    if not is_gate(stage):
+    if not is_gate(stage, ep_dir):
         raise ValueError(f"阶段 [{stage}] 不是人工门，无需批准")
     ckpt = read_checkpoint(ep_dir, stage)
     if ckpt is None:
@@ -144,7 +152,7 @@ def approve(ep_dir: Path, stage: str, approved_by: str = "user") -> Path:
 def status_report(ep_dir: Path) -> str:
     """人可读的状态报告（供 agent 与用户查看）"""
     lines = [f"episode: {ep_dir.name}"]
-    for s in _stages():
+    for s in _stages(ep_dir):
         ckpt = read_checkpoint(ep_dir, s["id"])
         gate = " [人工门]" if s.get("human_approval_default") else ""
         if ckpt is None:

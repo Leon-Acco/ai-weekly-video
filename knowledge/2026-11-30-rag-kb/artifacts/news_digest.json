@@ -1,0 +1,29 @@
+{
+  "week": "2026-11-30_2026-11-30",
+  "generated_at": "2026-11-30T18:10:00+08:00",
+  "content_type": "knowledge-explainer",
+  "scope_note": "复用现有阶段顺序与来源产物结构。本期为用户指定的常青知识专题，不是新闻，不拉取 RSS，不设置新闻候选数量或时效性目标。first_seen 为本次整理日期，不代表原笔记创建时间。",
+  "sources_used": [
+    {"id": "obsidian-rag-kb", "tier": "digest", "ok": true, "count": 1}
+  ],
+  "candidates": [
+    {
+      "id": "c001",
+      "title": "RAG 与知识库",
+      "summary": "用户指定的 Obsidian 笔记。讲解 RAG 的索引、检索、生成，以及知识库清洗、分块、元数据、更新、权限和质量评估。视频主线：知识库是有组织、可检索的资料资产；RAG 是先检索相关资料再辅助模型回答的方法。笔记仅作内容骨架，不照搬其中工具排行榜、旧代码或未经验证的性能承诺。",
+      "source_name": "用户个人 Obsidian 知识库 · AI-学习",
+      "source_tier": "digest",
+      "source_path": "<本地Obsidian知识库>/60-Zettel/AI-学习/02 · RAG 与知识库.md",
+      "published": null,
+      "first_seen": "2026-11-30",
+      "merged_from": [],
+      "visual_potential": "浅色 HTML 教学工作台；同一查询依次经历搜索输入、文档分块、相关片段召回、重排序和带引用的回答。所有自制界面标为教学示意，不冒充真实产品。右下角复用现有个人形象。",
+      "verified_sections": [
+        {"claim": "RAG 包含索引、检索、生成三个阶段。", "source_lines": [27, 39, 100, 109, 160, 168]},
+        {"claim": "知识库不等于文件堆积，包含数据、组织方式和检索能力。", "source_lines": [486, 492]},
+        {"claim": "混合检索结合语义检索与关键词检索，重排序用于再次排序候选片段。", "source_lines": [111, 148]},
+        {"claim": "知识库需维护版本、更新机制和访问权限。", "source_lines": [656, 708]}
+      ]
+    }
+  ]
+}

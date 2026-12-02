@@ -1,0 +1,47 @@
+{
+  "revision": "v2-canvas",
+  "pipeline": "knowledge-daily",
+  "video": "renders/RAG-已死.zh.mp4",
+  "cover": "renders/AI-Knowledge.cover.png",
+  "html": "renders/hf-knowledge-board/index.html",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "106.600000",
+      "size": "7028023"
+    }
+  },
+  "sha256": "af98554632e03e949fa2e5b7b1379e25dc46c8e64b561c72b23560b33eb1c9e4",
+  "checks": {
+    "unit_tests_passed": 17,
+    "hyperframes_zero_errors_warnings_after_3_iterations": true,
+    "full_decode_ok": true,
+    "decoded_frames_reviewed": true
+  },
+  "audio": "9段克隆声线104.58秒逐词对齐；s2/s4/s5/insight/outro前导残音按证据清理；s3段中极弱杂点为语句间隙保留；响度-14.9 LUFS；未真人听审",
+  "fixes": "封面标题重叠、kb05压字幕带、连线标签遮题、3处断言、4处保持窗口、脚注口径",
+  "source_note": "内容以用户笔记为源（含Karpathy Gist与RAG论文），笔记review_state未核实，视频不作外部核验表述",
+  "external_publication": false,
+  "visual_engine": "canvas-board：纸面网格纹理+手绘双笔道方框+墨线箭头+标题手绘下划线+标记笔高亮（seeded确定性绘制，GSAP onUpdate驱动）+HTML精排版文字复合",
+  "fixes_v2": [
+    "kb05两框重叠重排",
+    "说明文字避让",
+    "长文本缩字号上移",
+    "脚注口径",
+    "连线标签层级"
+  ],
+  "packet_flow_fixed": true
+}

@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "style": "technical-board-light",
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "title": "我的个人知识库",
+      "nodes": [],
+      "edges": [],
+      "actions": [],
+      "footage": {
+        "path": "assets/footage/06-galaxy-long.mp4",
+        "privacy_reviewed": true,
+        "fit_duration": true,
+        "media_start": 0,
+        "media_end": 7.5,
+        "source_tag": "Obsidian 实录 · 图谱视图（498 笔记）"
+      }
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "title": "它是怎么建起来的",
+      "nodes": [],
+      "edges": [],
+      "actions": [],
+      "footage": {
+        "path": "assets/footage/01-how-built-rules.mp4",
+        "privacy_reviewed": true,
+        "fit_duration": true,
+        "source_tag": "Obsidian 实录 · 库的方法页"
+      }
+    },
+    {
+      "id": "kb03",
+      "seg": "s1",
+      "title": "资料怎么流转",
+      "nodes": [
+        {
+          "id": "sources",
+          "kind": "document",
+          "x": 110,
+          "y": 330,
+          "w": 220,
+          "h": 200,
+          "label": "各种来源",
+          "show": 0
+        },
+        {
+          "id": "inbox",
+          "kind": "database",
+          "x": 540,
+          "y": 320,
+          "w": 250,
+          "h": 230,
+          "label": "00-Inbox 收件箱",
+          "show": 1,
+          "role": "source"
+        },
+        {
+          "id": "sort",
+          "kind": "fragments",
+          "x": 980,
+          "y": 320,
+          "w": 240,
+          "h": 230,
+          "label": "分门别类",
+          "show": 2
+        },
+        {
+          "id": "home",
+          "kind": "label",
+          "x": 1370,
+          "y": 240,
+          "w": 420,
+          "h": 400,
+          "body": "20-Projects 项目\n30-Areas 领域\n35-Wiki 概念\n40-Resources 资源\n50-Archive 归档",
+          "font_size": 30,
+          "show": 3,
+          "hold": true,
+          "label": "各有各的家"
+        },
+        {
+          "id": "aux",
+          "kind": "label",
+          "x": 540,
+          "y": 680,
+          "w": 680,
+          "h": 100,
+          "body": "10-Daily 日记 · 70-Templates 模板",
+          "font_size": 36,
+          "show": 4,
+          "role": "muted",
+          "label": "10-Dai"
+        }
+      ],
+      "edges": [
+        {
+          "id": "collect",
+          "from": "sources",
+          "to": "inbox",
+          "label": "先收集",
+          "show": 1
+        },
+        {
+          "id": "classify",
+          "from": "inbox",
+          "to": "sort",
+          "label": "再分类",
+          "show": 2
+        },
+        {
+          "id": "place",
+          "from": "sort",
+          "to": "home",
+          "to_side": "left",
+          "label": "归位",
+          "show": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "collect",
+          "cue": 0,
+          "delay": 0.8,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "edge": "classify",
+          "cue": 1,
+          "delay": 0.4,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "edge": "place",
+          "cue": 2,
+          "delay": 0.5,
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "kb04",
+      "seg": "s2",
+      "title": "问题一：找不回",
+      "nodes": [
+        {
+          "id": "point",
+          "kind": "label",
+          "x": 860,
+          "y": 320,
+          "w": 900,
+          "h": 260,
+          "body": "散落的资料，统一进库\n按目录和搜索，几分钟定位",
+          "font_size": 48,
+          "show": 3,
+          "hold": true,
+          "label": "统一进库"
+        }
+      ],
+      "edges": [],
+      "actions": [],
+      "footage": {
+        "path": "assets/footage/03-public-ai-resources.mp4",
+        "privacy_reviewed": true,
+        "fit_duration": true,
+        "viewport": [
+          200,
+          140,
+          480,
+          800
+        ],
+        "source_tag": "Obsidian 实录 · 公开资源目录局部"
+      }
+    },
+    {
+      "id": "kb05",
+      "seg": "s3",
+      "title": "问题二、三：忘了记，理不清",
+      "nodes": [
+        {
+          "id": "note-a",
+          "kind": "document",
+          "x": 120,
+          "y": 300,
+          "w": 220,
+          "h": 200,
+          "label": "概念笔记 A",
+          "show": 0
+        },
+        {
+          "id": "note-b",
+          "kind": "document",
+          "x": 620,
+          "y": 300,
+          "w": 220,
+          "h": 200,
+          "label": "概念笔记 B",
+          "show": 1
+        },
+        {
+          "id": "daily",
+          "kind": "book",
+          "x": 120,
+          "y": 640,
+          "w": 220,
+          "h": 200,
+          "label": "每日复盘",
+          "show": 2,
+          "role": "source"
+        },
+        {
+          "id": "graph",
+          "kind": "embedding",
+          "x": 1150,
+          "y": 290,
+          "w": 240,
+          "h": 220,
+          "label": "图谱视图",
+          "show": 3
+        },
+        {
+          "id": "read",
+          "kind": "label",
+          "x": 1480,
+          "y": 300,
+          "w": 320,
+          "h": 200,
+          "body": "关系\n一眼看清",
+          "font_size": 48,
+          "show": 3,
+          "delay": 1.0,
+          "hold": true,
+          "label": "关系一眼看清"
+        }
+      ],
+      "edges": [
+        {
+          "id": "link",
+          "from": "note-a",
+          "to": "note-b",
+          "label": "互相链接",
+          "show": 1,
+          "delay": 0.4
+        },
+        {
+          "id": "review",
+          "from": "daily",
+          "from_side": "top",
+          "to": "note-a",
+          "to_side": "bottom",
+          "label": "回看巩固",
+          "show": 2,
+          "delay": 0.3
+        },
+        {
+          "id": "visible",
+          "from": "note-b",
+          "to": "graph",
+          "label": "关系可见",
+          "show": 3,
+          "delay": 0.4
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "link",
+          "cue": 0,
+          "delay": 0.6,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "edge": "review",
+          "cue": 1,
+          "delay": 0.4,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "edge": "visible",
+          "cue": 2,
+          "delay": 0.6,
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "kb06",
+      "seg": "s4",
+      "title": "为什么一定要有",
+      "nodes": [
+        {
+          "id": "bits",
+          "kind": "fragments",
+          "x": 120,
+          "y": 300,
+          "w": 260,
+          "h": 240,
+          "label": "碎片信息",
+          "show": 0
+        },
+        {
+          "id": "vault",
+          "kind": "database",
+          "x": 800,
+          "y": 310,
+          "w": 250,
+          "h": 230,
+          "label": "个人知识库",
+          "show": 2,
+          "role": "source"
+        },
+        {
+          "id": "asset",
+          "kind": "label",
+          "x": 1350,
+          "y": 290,
+          "w": 420,
+          "h": 250,
+          "body": "时间越长\n越值钱",
+          "font_size": 48,
+          "show": 3,
+          "delay": 0.8,
+          "hold": true,
+          "label": "时间越长越值钱"
+        },
+        {
+          "id": "warn",
+          "kind": "label",
+          "x": 120,
+          "y": 660,
+          "w": 620,
+          "h": 100,
+          "body": "碎片化地刷，看过就散",
+          "font_size": 36,
+          "show": 1,
+          "role": "muted",
+          "label": "看过就散"
+        }
+      ],
+      "edges": [
+        {
+          "id": "settle",
+          "from": "bits",
+          "to": "vault",
+          "label": "每次学习都沉淀",
+          "show": 2,
+          "delay": 0.3
+        },
+        {
+          "id": "grow",
+          "from": "vault",
+          "to": "asset",
+          "label": "复利",
+          "show": 3,
+          "delay": 0.3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "settle",
+          "cue": 2,
+          "delay": 0.2,
+          "duration": 0.8
+        },
+        {
+          "kind": "travel",
+          "edge": "grow",
+          "cue": 3,
+          "delay": 0.3,
+          "duration": 0.7
+        }
+      ]
+    },
+    {
+      "id": "kb07",
+      "seg": "insight",
+      "title": "你的第二大脑",
+      "nodes": [],
+      "edges": [],
+      "actions": [],
+      "footage": {
+        "path": "assets/footage/06-galaxy-long.mp4",
+        "privacy_reviewed": true,
+        "fit_duration": true,
+        "media_start": 2.5,
+        "media_end": 7.5,
+        "source_tag": "Obsidian 实录 · 图谱视图"
+      }
+    },
+    {
+      "id": "kb08",
+      "seg": "outro",
+      "title": "从今天起",
+      "nodes": [
+        {
+          "id": "q",
+          "kind": "label",
+          "x": 460,
+          "y": 330,
+          "w": 1000,
+          "h": 200,
+          "body": "你也建一个自己的库？",
+          "font_size": 60,
+          "show": 0,
+          "hold": true,
+          "label": "你也建一个库？"
+        },
+        {
+          "id": "end",
+          "kind": "label",
+          "x": 510,
+          "y": 640,
+          "w": 900,
+          "h": 160,
+          "label": "从今天起",
+          "body": "从今天起，给知识一个家",
+          "font_size": 42,
+          "show": 1,
+          "role": "source"
+        }
+      ],
+      "edges": [],
+      "actions": []
+    }
+  ],
+  "cut_notes": "录屏安全边界（逐帧OCR+增强对比目检）：0–2.2秒方法页、3.7–15.2秒图谱中剔除4.0–4.6/7.767–7.933/9.633–9.7悬停标题与8.18–9.3淡标签「Wiki 总览」、39.8–44.6秒公开资源目录。15.2–33秒公司项目树、36–39秒Wiki内部条目、45–53秒公司方案正文一律不用。"
+}

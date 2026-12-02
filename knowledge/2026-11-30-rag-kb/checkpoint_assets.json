@@ -1,0 +1,13 @@
+{
+  "stage": "assets",
+  "status": "completed",
+  "updated_at": "2026-12-01T03:14:23+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "asset_manifest.json",
+    "user-mark-parse.json"
+  ],
+  "partial_progress": null,
+  "notes": "已换用户提供的MIND黑白手绘标识，裁边去白，不重绘、不加AI生成；封面新增文档、知识库和连接网络主题背景，实际路径与专用schema均验证。",
+  "error": null
+}

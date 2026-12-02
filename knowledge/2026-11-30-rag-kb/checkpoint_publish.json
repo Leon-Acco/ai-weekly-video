@@ -1,0 +1,16 @@
+{
+  "stage": "publish",
+  "status": "completed",
+  "updated_at": "2026-12-01T03:37:42+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "publish/title.txt",
+    "publish/description.txt",
+    "publish/hashtags.txt",
+    "publish/sources.md",
+    "publish/cover.png"
+  ],
+  "partial_progress": null,
+  "notes": "已完成本地发布文案：23字标题、内容匹配的作品描述、5个相关话题及来源说明；封面沿用已验证版本。不含私有路径、不夸大效果，未上传或对外发布。",
+  "error": null
+}

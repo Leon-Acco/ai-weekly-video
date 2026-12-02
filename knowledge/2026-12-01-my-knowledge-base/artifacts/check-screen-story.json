@@ -1,0 +1,115 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 10
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 33.56666666666666,
+    "samples": [
+      1.119,
+      3.357,
+      5.594,
+      7.832,
+      10.07,
+      12.308,
+      14.546,
+      16.783,
+      19.021,
+      21.259,
+      23.497,
+      25.734,
+      27.972,
+      30.21,
+      32.448
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-01-my-knowledge-base/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.119,
+      7.832,
+      16.783,
+      23.497,
+      32.448
+    ],
+    "checked": 23,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 269
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "2bed593d-c167-4d41-aeab-d96a57de9da1",
+    "revision": "62a34780-b077-462b-bea1-c970b452c176",
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-01-my-knowledge-base/renders/hf-knowledge-board/.hyperframes/artifacts/checks/2bed593d-c167-4d41-aeab-d96a57de9da1.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

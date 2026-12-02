@@ -1,0 +1,20 @@
+{
+  "project_id": "2026-11-30-rag-kb",
+  "series": "ai-knowledge",
+  "pipeline": "knowledge-daily",
+  "style": "ai-knowledge",
+  "date": "2026-12-01",
+  "title": "RAG 与知识库",
+  "cover_title": "RAG 和知识库",
+  "source_doc": "<本地Obsidian知识库>/60-Zettel/AI-学习/02 · RAG 与知识库.md",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "visual_language": "technical-board-light",
+  "approval_mode": "final-review",
+  "authorization_note": "用户提供参考视频并明确要求：不要再问，根据该视频形成一套专门流水线，全部统一。按此连续制作，最终呈交本地成片；不授权外部发布。",
+  "reference_note": "用户提供的16:9 RAG动态图解视频，原片与音轨不存入仓库",
+  "timezone": "Asia/Shanghai"
+}

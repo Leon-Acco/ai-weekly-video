@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"knowledge_assets",
+  "type":"object",
+  "required":["revision","entries"],
+  "properties":{
+    "revision":{"type":"string"},
+    "entries":{"type":"array","minItems":1,"items":{
+      "type":"object","required":["kind","path","provenance"],
+      "properties":{
+        "kind":{"enum":["vector_icon","vector_scene","media_scene","video","background_image","ai_mark","brand_mark","font","audio","runtime"]},
+        "path":{"type":"string"},"provenance":{"type":"string"},
+        "ai_generated":{"type":"boolean"},"license_note":{"type":"string"}
+      }
+    }}
+  }
+}

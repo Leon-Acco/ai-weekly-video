@@ -1,0 +1,12 @@
+{
+  "stage": "plan",
+  "status": "completed",
+  "updated_at": "2026-12-01T08:11:12+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "episode_plan.json"
+  ],
+  "partial_progress": null,
+  "notes": "用户要求实质选段、不全用53秒。按有效素材做30–45秒短片：图谱/公开目录为主，用户自有RAG作品作短例；不虚构规模年限，另保留原速无声精剪素材。",
+  "error": null
+}

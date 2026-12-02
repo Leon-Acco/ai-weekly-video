@@ -1,0 +1,14 @@
+{
+  "stage": "voice",
+  "status": "completed",
+  "updated_at": "2026-12-02T03:48:59+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "narration_alignment.json",
+    "audio-cleanup-report.json",
+    "audio-head-inspection.json"
+  ],
+  "partial_progress": null,
+  "notes": "9段克隆声线104.58秒无占位；s2/s4/s5/insight/outro前导残音按波形证据清理，s3段中语句间隙杂点保留并记录；逐词对齐完成，成片106.6秒。",
+  "error": null
+}

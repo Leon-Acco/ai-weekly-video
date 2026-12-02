@@ -1,0 +1,75 @@
+{
+  "status": "completed",
+  "output": "/var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/galaxy-timing.mp4",
+  "dry_run": true,
+  "commands": [
+    "/opt/homebrew/bin/ffmpeg -hide_banner -loglevel error -nostdin -y -protocol_whitelist file -ss 2.000000 -t 2.700000 -reinit_filter 0 -i '~/Desktop/录屏2026-12-01 15.10.24.mov' -protocol_whitelist file -ss 4.000000 -t 4.500000 -reinit_filter 0 -i '~/Desktop/录屏2026-12-01 15.10.24.mov' -protocol_whitelist file -ss 7.180000 -t 3.120000 -reinit_filter 0 -i '~/Desktop/录屏2026-12-01 15.10.24.mov' -protocol_whitelist file -ss 9.000000 -t 4.800000 -reinit_filter 0 -i '~/Desktop/录屏2026-12-01 15.10.24.mov' -filter_complex '[0:V:0]trim=start=0.991667:end=1.691667,setpts=PTS-1.000000/TB[v0];[1:V:0]trim=start=0.991667:end=3.491667,setpts=PTS-1.000000/TB[v1];[2:V:0]trim=start=0.995000:end=2.111667,setpts=PTS-1.003333/TB[v2];[3:V:0]trim=start=0.991667:end=3.791667,setpts=PTS-1.000000/TB[v3];[v0][v1][v2][v3]concat=n=4:v=1:a=0[v];[v]fps=55.294[vcfr]' -map '[vcfr]' -sn -dn -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -fps_mode cfr -r 55.294 -c:a aac -b:a 192k /var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/galaxy-timing.mp4"
+  ],
+  "verified": false,
+  "lossless": false,
+  "verification": [],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "expected_duration": 7.12,
+  "duration_error_ms": null,
+  "precision": "frame",
+  "reencoded": true,
+  "dropped_non_av_streams": false,
+  "dropped_audio_streams": 0,
+  "requested_start": null,
+  "requested_end": null,
+  "requested_segments": [
+    [
+      3.0,
+      3.7
+    ],
+    [
+      5.0,
+      7.5
+    ],
+    [
+      8.18,
+      9.3
+    ],
+    [
+      10.0,
+      12.8
+    ]
+  ],
+  "snapped_segments": null,
+  "word_segments": null,
+  "requested_duration": 7.12,
+  "output_duration": null,
+  "duration_delta_seconds": null,
+  "mode": "accurate",
+  "possible_reencode_reason": [],
+  "keyframe_snapped": false,
+  "start_snapped": false,
+  "reencode_reason": [
+    "requested"
+  ],
+  "least_exact_precision": "frame",
+  "segment_precision": [
+    "frame",
+    "frame",
+    "frame",
+    "frame"
+  ],
+  "edit_list": false,
+  "stored_preroll_seconds": null,
+  "av_start_skew_seconds": null,
+  "join_check": null,
+  "segment_end_snap_seconds": null,
+  "declick_ms": null,
+  "notes": [],
+  "nearest_keyframes": null,
+  "lossless_alternative": null,
+  "snap": null,
+  "audition": null
+}

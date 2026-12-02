@@ -1,0 +1,337 @@
+{
+  "revision": "personal-library-story-v2",
+  "method": "Whisper词时间戳+字符匹配；缺字区间插值",
+  "gap_seconds": 0.4,
+  "audio_seconds": 96.69,
+  "duration": 96.7,
+  "segments": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 16.88,
+      "cues": [
+        {
+          "text": "这就是我的个人知识库。",
+          "highlight": [
+            "个人知识库"
+          ],
+          "local_start": 0,
+          "start": 0.0,
+          "duration": 1.7
+        },
+        {
+          "text": "左边这片看起来像星空的画面，\n是几百篇笔记之间的关系图谱；",
+          "highlight": [
+            "关系图谱"
+          ],
+          "local_start": 1.7,
+          "start": 1.7,
+          "duration": 4.44
+        },
+        {
+          "text": "每一颗亮起的点，\n都是我学过的东西、",
+          "highlight": [],
+          "local_start": 6.14,
+          "start": 6.14,
+          "duration": 2.9
+        },
+        {
+          "text": "想通的问题、记下的想法。",
+          "highlight": [],
+          "local_start": 9.04,
+          "start": 9.04,
+          "duration": 1.94
+        },
+        {
+          "text": "今天带你看看，它是怎么建起来的，\n能干什么，以及为什么我觉得，",
+          "highlight": [],
+          "local_start": 10.98,
+          "start": 10.98,
+          "duration": 4.26
+        },
+        {
+          "text": "每个人都值得有一个。",
+          "highlight": [],
+          "local_start": 15.24,
+          "start": 15.24,
+          "duration": 1.64
+        }
+      ],
+      "asr": "这就是我的个人知识库。左边这片看起来像星空的画面是几百篇笔迹之间的关系图谱。每一颗亮起的点都是我学过的东西,想通的问题记下的想法。今天带你看看它是怎么建起来的,能干什么,以及为什么我觉得每个人都值得有一个。",
+      "match_ratio": 0.9896
+    },
+    {
+      "id": "intro",
+      "start": 17.28,
+      "duration": 8.12,
+      "cues": [
+        {
+          "text": "它怎么建的？核心就两样：",
+          "highlight": [
+            "两样"
+          ],
+          "local_start": 0,
+          "start": 17.28,
+          "duration": 2.04
+        },
+        {
+          "text": "一个 Obsidian 本地库，\n加一套我自己定的工作约定，",
+          "highlight": [
+            "Obsidian"
+          ],
+          "local_start": 2.04,
+          "start": 19.32,
+          "duration": 3.54
+        },
+        {
+          "text": "连 AI 协作要守什么规矩，\n都写在里面。",
+          "highlight": [],
+          "local_start": 5.58,
+          "start": 22.86,
+          "duration": 2.54
+        }
+      ],
+      "asr": "它怎么建的核心就两样,一个Obsidian本地库,加一套我自己定的工作约定,连AI协作要守什么规矩都写在里面。",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "s1",
+      "start": 25.8,
+      "duration": 12.86,
+      "cues": [
+        {
+          "text": "具体到目录：\n资料不管来自哪，先丢进收件箱；",
+          "highlight": [
+            "收件箱"
+          ],
+          "local_start": 0,
+          "start": 25.8,
+          "duration": 3.16
+        },
+        {
+          "text": "再分门别类归位——\n项目、领域、Wiki 概念、",
+          "highlight": [],
+          "local_start": 3.16,
+          "start": 28.96,
+          "duration": 2.7
+        },
+        {
+          "text": "学习资源、归档，各有各的家；",
+          "highlight": [],
+          "local_start": 5.86,
+          "start": 31.66,
+          "duration": 2.06
+        },
+        {
+          "text": "日记记过程，模板省重复。",
+          "highlight": [],
+          "local_start": 7.92,
+          "start": 33.72,
+          "duration": 1.84
+        },
+        {
+          "text": "每一步怎么流转，\n规则文件里都写得清清楚楚。",
+          "highlight": [
+            "规则文件"
+          ],
+          "local_start": 9.76,
+          "start": 35.56,
+          "duration": 3.1
+        }
+      ],
+      "asr": "具体到目录资料,不管来自哪，,先丢进收件箱,再分门别类归位。项目领域，Viki概念，学习资源归档，各有各的家。日记记过程模板省重复,每一步怎么流转,规则文件里都写得清清楚楚。",
+      "match_ratio": 0.9867
+    },
+    {
+      "id": "s2",
+      "start": 39.06,
+      "duration": 11.21,
+      "cues": [
+        {
+          "text": "先说它解决什么。\n第一个问题是找不回：",
+          "highlight": [
+            "找不回"
+          ],
+          "local_start": 0,
+          "start": 39.06,
+          "duration": 2.86
+        },
+        {
+          "text": "以前资料散落在聊天记录、\n下载文件夹里，",
+          "highlight": [],
+          "local_start": 2.86,
+          "start": 41.92,
+          "duration": 2.8
+        },
+        {
+          "text": "要用的时候全靠记忆翻。",
+          "highlight": [],
+          "local_start": 5.66,
+          "start": 44.72,
+          "duration": 1.92
+        },
+        {
+          "text": "现在统一进库，按目录和搜索，\n几分钟就能定位。",
+          "highlight": [
+            "几分钟"
+          ],
+          "local_start": 7.58,
+          "start": 46.64,
+          "duration": 3.63
+        }
+      ],
+      "asr": "先说它解决什么 第一个问题是找不回以前资料散落在聊天记录下在文件家里要用的时候全靠记忆翻现在统一进库按目录和搜索几分钟就能定位",
+      "match_ratio": 0.9677
+    },
+    {
+      "id": "s3",
+      "start": 50.67,
+      "duration": 11.28,
+      "cues": [
+        {
+          "text": "第二个是学了就忘：\n笔记之间互相链接，",
+          "highlight": [
+            "互相链接"
+          ],
+          "local_start": 0,
+          "start": 50.67,
+          "duration": 2.88
+        },
+        {
+          "text": "配上每日复盘，\n知识是长在一起、越连越牢的。",
+          "highlight": [],
+          "local_start": 2.88,
+          "start": 53.55,
+          "duration": 3.06
+        },
+        {
+          "text": "第三个是关系不清——图谱一开，",
+          "highlight": [
+            "图谱"
+          ],
+          "local_start": 5.94,
+          "start": 56.61,
+          "duration": 2.38
+        },
+        {
+          "text": "哪个话题连着哪条线，\n一眼就能看出来。",
+          "highlight": [],
+          "local_start": 8.32,
+          "start": 58.99,
+          "duration": 2.96
+        }
+      ],
+      "asr": "第二个是 学了就忘笔记之间互相链接配上每日复盘知识是长在一起 越连越牢的第三个是关系不清 图谱一开哪个话题连着哪条线一眼就能看出来",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "s4",
+      "start": 62.35,
+      "duration": 12.18,
+      "cues": [
+        {
+          "text": "最后说必要性。\n信息只会越攒越多，",
+          "highlight": [
+            "必要性"
+          ],
+          "local_start": 0,
+          "start": 62.35,
+          "duration": 2.5
+        },
+        {
+          "text": "碎片化地刷，看过就散，等于没学。",
+          "highlight": [],
+          "local_start": 2.5,
+          "start": 64.85,
+          "duration": 2.38
+        },
+        {
+          "text": "而知识是复利的：每一次学习，\n都往同一个地方沉淀，",
+          "highlight": [
+            "复利"
+          ],
+          "local_start": 4.88,
+          "start": 67.23,
+          "duration": 3.42
+        },
+        {
+          "text": "时间越长，这份资产越值钱。\n这件事，越早开始越受益。",
+          "highlight": [],
+          "local_start": 8.3,
+          "start": 70.65,
+          "duration": 3.88
+        }
+      ],
+      "asr": "最后说必要性,信息只会越攒越多,碎片画地刷看过就散,等于没学。而知识是负利的,每一次学习都往同一个地方沉淀。时间越长,这份资产越值钱,这件事越早开始越受益。",
+      "match_ratio": 0.971
+    },
+    {
+      "id": "insight",
+      "start": 74.93,
+      "duration": 12.94,
+      "cues": [
+        {
+          "text": "更关键的是，\n库完完全全在自己手里——",
+          "highlight": [
+            "自己手里"
+          ],
+          "local_start": 0,
+          "start": 74.93,
+          "duration": 2.62
+        },
+        {
+          "text": "本地纯文本，不依赖任何平台，\n也不怕哪家服务关停。",
+          "highlight": [],
+          "local_start": 2.62,
+          "start": 77.55,
+          "duration": 3.82
+        },
+        {
+          "text": "AI 时代，这份整理好的知识，\n就是你真正的第二大脑；",
+          "highlight": [
+            "第二大脑"
+          ],
+          "local_start": 6.44,
+          "start": 81.37,
+          "duration": 3.78
+        },
+        {
+          "text": "你喂给它的积累，\n决定了 AI 能帮你走多远。",
+          "highlight": [],
+          "local_start": 10.22,
+          "start": 85.15,
+          "duration": 2.72
+        }
+      ],
+      "asr": "更关键的是库完完全全在自己手里,本地纯文本不依赖任何平台,也不怕哪家服务官停AI时代,这份整理好的知识就是你真正的第二大脑,你喂给他的积累,决定了AI能帮你走多远。",
+      "match_ratio": 0.9737
+    },
+    {
+      "id": "outro",
+      "start": 88.27,
+      "duration": 8.42,
+      "cues": [
+        {
+          "text": "以后我会挑适合公开的内容，\n把里面的方法慢慢讲给你听。",
+          "highlight": [
+            "适合公开"
+          ],
+          "local_start": 0,
+          "start": 88.27,
+          "duration": 4.1
+        },
+        {
+          "text": "如果你也受够了散落的资料，\n不妨从今天起，建一个自己的库。",
+          "highlight": [
+            "建一个自己的库"
+          ],
+          "local_start": 4.1,
+          "start": 92.37,
+          "duration": 4.32
+        }
+      ],
+      "asr": "以后我会挑适合公开的内容把里面的方法慢慢讲给你听如果你也受够了散落的资料不妨从今天起建一个自己的库",
+      "match_ratio": 1.0
+    }
+  ]
+}

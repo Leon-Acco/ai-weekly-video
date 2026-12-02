@@ -1,0 +1,21 @@
+{
+  "stage": "compose",
+  "status": "awaiting_human",
+  "updated_at": "2026-12-01T10:15:47+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "compose-review.json",
+    "script.zh.json",
+    "board_plan.json",
+    "renders/My-Knowledge-Base.zh.mp4",
+    "renders/AI-Knowledge.cover.png",
+    "renders/hf-knowledge-board/index.html"
+  ],
+  "partial_progress": {
+    "revision": "personal-library-story-v2",
+    "video_seconds": 98.7,
+    "structure": "4-part-user-directed"
+  },
+  "notes": "v2完成：四段式98.7秒，17项测试、完整检查零错误、完整解码并目检7帧；音频逐词对齐并清理前导残音；发布文案同步更新。停成片审核门。",
+  "error": null
+}

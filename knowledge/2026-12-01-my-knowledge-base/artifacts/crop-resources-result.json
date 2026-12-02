@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/03-public-ai-resources.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 2.2,
+    "width": 280,
+    "height": 400,
+    "fps": 60.0,
+    "vcodec": "h264"
+  },
+  "commands": 1,
+  "wrote": "2.200 s, 280x400, 60.0 fps, picture only",
+  "output_identity": {
+    "size": 23578,
+    "mtime_ns": 1796113848395299117
+  },
+  "lossless": false,
+  "unverified": [
+    "subject_framing"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

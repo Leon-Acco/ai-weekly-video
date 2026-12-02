@@ -1,0 +1,19 @@
+{
+  "stage": "script",
+  "status": "completed",
+  "updated_at": "2026-11-30T10:31:04+00:00",
+  "human_approved": true,
+  "artifacts": [
+    "script.zh.json",
+    "script_review.json"
+  ],
+  "partial_progress": {
+    "revision": "creator-v2",
+    "language_scope": [
+      "zh"
+    ],
+    "new_audio_generated": false
+  },
+  "notes": "creator-v2 中文完整稿已写入：14段、1213字/字母、87条逐字字幕；schema、逐字一致性、每条≤2行且每行≤16字、高亮规则已通过。已回原笔记抽查 Embedding 与生成约束两项事实；示例制度显式标记，旧稿已归档。等待用户确认口播，尚未生成本版音频、HTML或视频。 | approved_by: user",
+  "error": null
+}

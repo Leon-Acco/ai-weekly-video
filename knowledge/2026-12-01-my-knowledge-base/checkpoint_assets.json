@@ -1,0 +1,13 @@
+{
+  "stage": "assets",
+  "status": "completed",
+  "updated_at": "2026-12-01T08:36:45+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "asset_manifest.json",
+    "footage_manifest.json"
+  ],
+  "partial_progress": null,
+  "notes": "4个裁切素材均由ffmpeg-skill验证并实际审看联系表：7.133秒无文字悬停图谱、3.517秒通用目录、2.2秒公开AI目录、8秒本人RAG片段。桌面、项目正文、聊天及规则页不入片；源VFR转CFR，原片保持只读。",
+  "error": null
+}

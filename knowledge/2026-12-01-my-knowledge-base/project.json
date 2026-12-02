@@ -1,0 +1,20 @@
+{
+  "project_id": "2026-12-01-my-knowledge-base",
+  "series": "ai-knowledge",
+  "pipeline": "knowledge-daily",
+  "style": "ai-knowledge",
+  "date": "2026-12-01",
+  "title": "我的个人知识库",
+  "source_doc": "<本地Obsidian知识库>/60-Zettel/AI-学习/AI 应用开发工程师 · 学习栏目.md",
+  "visual_language": "technical-board-light",
+  "approval_mode": "final-review",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "render_mode": "screen-story",
+  "teaching_note": "",
+  "cover_title": "我的个人知识库",
+  "series_label": "个人知识库 · 公开分享"
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "compose",
+  "status": "awaiting_human",
+  "updated_at": "2026-12-02T06:11:13+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "compose-review.json",
+    "renders/RAG-已死.zh.mp4",
+    "renders/AI-Knowledge.cover.png",
+    "renders/hf-knowledge-board/index.html"
+  ],
+  "partial_progress": {
+    "revision": "v2-canvas",
+    "video_seconds": 106.6,
+    "packet_flow_fixed": true
+  },
+  "notes": "v2-canvas：canvas手绘板书+HTML复合视觉+数据包流动；门禁零错误零警告、完整解码无错误。停成片审核门。",
+  "error": null
+}

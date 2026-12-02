@@ -1,0 +1,119 @@
+{
+  "duration": 98.7,
+  "intro_seconds": 2.0,
+  "audio_start": 2.0,
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "start": 2.0,
+      "duration": 17.279999999999998,
+      "media": {
+        "source": "assets/footage/06-galaxy-long.mp4",
+        "media_seconds": 7.5,
+        "media_start": 0.0,
+        "media_end": 7.5,
+        "scene_seconds": 17.279999999999998,
+        "playback_rate": 0.43402777777777785,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "start": 19.28,
+      "duration": 8.52,
+      "media": {
+        "source": "assets/footage/01-how-built-rules.mp4",
+        "media_seconds": 2.206388,
+        "media_start": 0.0,
+        "media_end": 2.206388,
+        "scene_seconds": 8.52,
+        "playback_rate": 0.2589657276995305,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb03",
+      "seg": "s1",
+      "start": 27.8,
+      "duration": 13.26,
+      "media": null
+    },
+    {
+      "id": "kb04",
+      "seg": "s2",
+      "start": 41.06,
+      "duration": 11.610000000000001,
+      "media": {
+        "source": "assets/footage/03-public-ai-resources.mp4",
+        "media_seconds": 4.816667,
+        "media_start": 0.0,
+        "media_end": 4.816667,
+        "scene_seconds": 11.610000000000001,
+        "playback_rate": 0.4148722652885443,
+        "viewport": [
+          200,
+          140,
+          480,
+          800
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb05",
+      "seg": "s3",
+      "start": 52.67,
+      "duration": 11.68,
+      "media": null
+    },
+    {
+      "id": "kb06",
+      "seg": "s4",
+      "start": 64.35,
+      "duration": 12.58,
+      "media": null
+    },
+    {
+      "id": "kb07",
+      "seg": "insight",
+      "start": 76.93,
+      "duration": 13.34,
+      "media": {
+        "source": "assets/footage/06-galaxy-long.mp4",
+        "media_seconds": 7.5,
+        "media_start": 2.5,
+        "media_end": 7.5,
+        "scene_seconds": 13.34,
+        "playback_rate": 0.37481259370314846,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb08",
+      "seg": "outro",
+      "start": 90.27,
+      "duration": 8.430000000000005,
+      "media": null
+    }
+  ]
+}

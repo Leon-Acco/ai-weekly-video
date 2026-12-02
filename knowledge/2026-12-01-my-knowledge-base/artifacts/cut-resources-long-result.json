@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "output": "/var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/resources-long-timing.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 4.811,
+    "width": 1920,
+    "height": 1080,
+    "fps": 55.294,
+    "vcodec": "h264"
+  },
+  "commands": 1,
+  "wrote": "4.811 s, 1920x1080, 55.294 fps, picture only",
+  "output_identity": {
+    "size": 941362,
+    "mtime_ns": 1796118654456914961
+  },
+  "lossless": false,
+  "unverified": [
+    "picture_content"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "expected_duration": 4.8,
+  "duration_error_ms": 10.649,
+  "precision": "frame",
+  "reencoded": true,
+  "dropped_non_av_streams": false,
+  "dropped_audio_streams": 0,
+  "requested_start": 39.8,
+  "requested_end": 44.6,
+  "requested_segments": null,
+  "snapped_segments": null,
+  "word_segments": null,
+  "requested_duration": 4.8,
+  "output_duration": 4.810649,
+  "duration_delta_seconds": 0.010649,
+  "mode": "accurate",
+  "possible_reencode_reason": [],
+  "keyframe_snapped": false,
+  "start_snapped": false,
+  "reencode_reason": [
+    "requested"
+  ],
+  "least_exact_precision": "frame",
+  "segment_precision": null,
+  "edit_list": false,
+  "stored_preroll_seconds": null,
+  "av_start_skew_seconds": null,
+  "join_check": null,
+  "segment_end_snap_seconds": null,
+  "declick_ms": null,
+  "notes": [],
+  "nearest_keyframes": null,
+  "lossless_alternative": null,
+  "snap": null,
+  "audition": null,
+  "source_carry": {
+    "kept": [],
+    "dropped": [
+      "creation_time"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/02-public-structure.mp4",
+  "dry_run": true,
+  "commands": [
+    "/opt/homebrew/bin/ffmpeg -hide_banner -loglevel error -nostdin -y -protocol_whitelist file -i /var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/structure-timing.mp4 -map 0:V:0 -vf crop=280:230:288:112:exact=1,setsar=1,fps=60 -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -fps_mode cfr -r 60 -an -map '0:s?' -c:s copy -map '0:d?' -c:d copy knowledge/2026-12-01-my-knowledge-base/assets/footage/02-public-structure.mp4"
+  ],
+  "verified": false,
+  "lossless": false,
+  "verification": [],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

@@ -1,0 +1,154 @@
+{
+  "week": "2026-11-30_2026-11-30",
+  "revision": "creator-v2",
+  "target_seconds": 217.56666666666666,
+  "timing_status": "已按 WAV 实测及段间 0.4 秒回填；末帧对齐 30fps",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "adaptation": "知识原理教学，不报道具体产品。全部工作台均为自制教学示意，非真实产品截图。复用个人形象，无需生成氛围图。每个场景内部按逐句语音安排多个有因果的动作，而非静态幻灯片。",
+  "scenes": [
+    {
+      "id": "sc01",
+      "seg": "hook",
+      "type": "comparison",
+      "seconds": 7.5200000000000005,
+      "text_overlay": "上传文件，不等于训练模型",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "文件进入资料库后显示可查阅；对照非训练状态；首帧有完整疑问，不黑场、不长播封面。"
+    },
+    {
+      "id": "sc02",
+      "seg": "intro",
+      "type": "text_card",
+      "seconds": 14.07,
+      "text_overlay": "这条回答，依据在哪里？",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "示例问题、回答、来源引用逐步显露；光标点击引用，展开制度原文，先展示最终收益。"
+    },
+    {
+      "id": "sc03",
+      "seg": "s1",
+      "type": "text_card",
+      "seconds": 15.05,
+      "text_overlay": "先有一个整理好的资料室",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "回到文件列表，依次检查文档标题、有效版本与来源。"
+    },
+    {
+      "id": "sc04",
+      "seg": "s2",
+      "type": "text_card",
+      "seconds": 15.33,
+      "text_overlay": "把整份文档，整理成可找的段落",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "文档噪声移走，材料和流程按标题拆开；以大小对照解释分块边界。"
+    },
+    {
+      "id": "sc05",
+      "seg": "s3",
+      "type": "text_card",
+      "seconds": 15.19,
+      "text_overlay": "文字，也能按意思找",
+      "asset_need": null,
+      "sfx_hint": "none",
+      "note": "片段始终保留出处，显示语义表示示意；不伪造检索分数或精度。"
+    },
+    {
+      "id": "sc06",
+      "seg": "s4",
+      "type": "text_card",
+      "seconds": 18.08,
+      "text_overlay": "换一种问法，也可能找到",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "逐字输入同一个报销问题，高亮要交什么与提交凭证的近义关系，检索相关片段。"
+    },
+    {
+      "id": "sc07",
+      "seg": "s5",
+      "type": "text_card",
+      "seconds": 18.279999999999998,
+      "text_overlay": "先圈候选，再仔细核对",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "关键词补充与语义检索结果并入同一列表，光标触发重排；不展示虚构性能收益。"
+    },
+    {
+      "id": "sc08",
+      "seg": "s6",
+      "type": "text_card",
+      "seconds": 18.16,
+      "text_overlay": "有了资料，才开始回答",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "问题、选中片段和回答要求依次合并到生成工作区；RAG 全称含义在这里落地。"
+    },
+    {
+      "id": "sc09",
+      "seg": "s7",
+      "type": "text_card",
+      "seconds": 17.52,
+      "text_overlay": "能点开，还要能支持结论",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "再次展开开场同一引用，对齐交通凭证、住宿发票、审批记录与原文，强调支持关系。"
+    },
+    {
+      "id": "sc10",
+      "seg": "s8",
+      "type": "text_card",
+      "seconds": 18.68,
+      "text_overlay": "没找到，就别硬答",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "输入住宿限额追问，明确资料未提供；不给出任何制度金额。"
+    },
+    {
+      "id": "sc11",
+      "seg": "s9",
+      "type": "text_card",
+      "seconds": 18.66,
+      "text_overlay": "找对内容，也要找对版本",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "同一文档的旧版和有效版切换，完成后回顾索引、检索、生成三个已发生的动作。"
+    },
+    {
+      "id": "sc12",
+      "seg": "s10",
+      "type": "text_card",
+      "seconds": 18.189999999999998,
+      "text_overlay": "可检索，不代表人人可见",
+      "asset_need": null,
+      "sfx_hint": "mechanical",
+      "note": "在片段上展示可访问和受限状态，再检查外发内容范围；不冒充已实现生产级权限。"
+    },
+    {
+      "id": "sc13",
+      "seg": "insight",
+      "type": "insight_card",
+      "seconds": 17.29,
+      "text_overlay": "先查资料，再带着依据回答",
+      "asset_need": null,
+      "sfx_hint": "chime",
+      "note": "返回最初答案，依次复现核对出处、检查版本、资料不足三个动作，完成问题闭环。"
+    },
+    {
+      "id": "sc14",
+      "seg": "outro",
+      "type": "brand_outro",
+      "seconds": 5.54666666666667,
+      "text_overlay": "工作文档，还是自己的笔记？",
+      "asset_need": null,
+      "sfx_hint": "none",
+      "note": "一个相关互动问题，保持固定个人形象；短保持终态，不加长尾静音。"
+    }
+  ]
+}

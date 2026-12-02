@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/03-public-ai-resources_sheet.png",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "width": 1286,
+    "height": 1222,
+    "fps": 25.0,
+    "vcodec": "png"
+  },
+  "commands": 1,
+  "output_identity": {
+    "size": 326758,
+    "mtime_ns": 1796113848609686238
+  },
+  "lossless": false,
+  "outputs": [
+    "knowledge/2026-12-01-my-knowledge-base/assets/footage/03-public-ai-resources_sheet.png"
+  ],
+  "notes": [
+    "no timecode stamps: this ffmpeg build has no drawtext filter (this ffmpeg build has no drawtext filter: `python3 scripts/_contract.py doctor` lists what it has and how to get a fuller build; on macOS: brew install ffmpeg-full, then put $(brew --prefix ffmpeg-full)/bin first on PATH)"
+  ],
+  "diagnostics": {
+    "fallbacks": [
+      {
+        "code": "look_no_drawtext",
+        "message": "this ffmpeg build has no drawtext filter, so the sheet has no timecode stamps (the same as --no-timecode)"
+      }
+    ]
+  }
+}

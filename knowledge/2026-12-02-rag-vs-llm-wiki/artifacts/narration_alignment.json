@@ -1,0 +1,411 @@
+{
+  "revision": "v1",
+  "method": "Whisper词时间戳+字符匹配；缺字区间插值",
+  "gap_seconds": 0.4,
+  "audio_seconds": 104.58,
+  "duration": 104.6,
+  "segments": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 6.74,
+      "cues": [
+        {
+          "text": "最近你可能刷到过这个标题——\nRAG 已死。",
+          "highlight": [
+            "RAG 已死"
+          ],
+          "local_start": 0,
+          "start": 0.0,
+          "duration": 2.66
+        },
+        {
+          "text": "真的吗？先别急着下结论。",
+          "highlight": [],
+          "local_start": 2.66,
+          "start": 2.66,
+          "duration": 1.84
+        },
+        {
+          "text": "用两场考试，\n就能把这件事看明白。",
+          "highlight": [
+            "两场考试"
+          ],
+          "local_start": 4.5,
+          "start": 4.5,
+          "duration": 2.24
+        }
+      ],
+      "asr": "最近你可能刷到过这个标题,RAG已死,真的吗?先别急着下结论,用良场考试就能把这件事看明白。",
+      "match_ratio": 0.9756
+    },
+    {
+      "id": "intro",
+      "start": 7.14,
+      "duration": 11.98,
+      "cues": [
+        {
+          "text": "第一场，开卷考试。\n这就是 RAG：",
+          "highlight": [
+            "开卷考试"
+          ],
+          "local_start": 0,
+          "start": 7.14,
+          "duration": 2.32
+        },
+        {
+          "text": "平时只把资料整理好、建好目录；",
+          "highlight": [],
+          "local_start": 2.32,
+          "start": 9.46,
+          "duration": 2.1
+        },
+        {
+          "text": "题目一来，再去资料堆里\n翻出最相关的几页，看完作答。",
+          "highlight": [],
+          "local_start": 4.42,
+          "start": 11.56,
+          "duration": 3.72
+        },
+        {
+          "text": "它的强项，是临时需要时，\n帮你从大量资料里找到证据。",
+          "highlight": [
+            "找到证据"
+          ],
+          "local_start": 8.14,
+          "start": 15.28,
+          "duration": 3.84
+        }
+      ],
+      "asr": "第一场开卷考试,这就是RAG,平时只把资料整理好建好目录,题目一来再去资料堆里翻出最相关的几页,看完作答,它的强项是临时需要时帮你从大量资料里找到证据。",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "s1",
+      "start": 19.52,
+      "duration": 14.6,
+      "cues": [
+        {
+          "text": "第二场，学完再考。\n这就是 LLM Wiki：",
+          "highlight": [
+            "学完再考"
+          ],
+          "local_start": 0,
+          "start": 19.52,
+          "duration": 2.3
+        },
+        {
+          "text": "平时就让 AI 读懂资料，\n做摘要、整理概念，",
+          "highlight": [
+            "写进笔记"
+          ],
+          "local_start": 2.3,
+          "start": 21.82,
+          "duration": 3.02
+        },
+        {
+          "text": "把资料之间的关系，\n写进笔记。",
+          "highlight": [],
+          "local_start": 5.32,
+          "start": 24.84,
+          "duration": 1.96
+        },
+        {
+          "text": "新资料来了，不是塞进柜子，\n而是更新旧笔记：",
+          "highlight": [
+            "更新旧笔记"
+          ],
+          "local_start": 7.28,
+          "start": 26.8,
+          "duration": 3.04
+        },
+        {
+          "text": "补充新结论，修改过时说法，",
+          "highlight": [],
+          "local_start": 10.32,
+          "start": 29.84,
+          "duration": 2.0
+        },
+        {
+          "text": "连接相关概念，标出矛盾的地方。",
+          "highlight": [
+            "标出矛盾"
+          ],
+          "local_start": 12.32,
+          "start": 31.84,
+          "duration": 2.28
+        }
+      ],
+      "asr": "第二场 学完再考 这就是LMWiki平时就让AI读懂资料 做摘要 整理概念把资料之间的关系写进笔记新资料来了 不是塞进柜子 而是更新就笔记补充新结论 修改过时 说法连接相关概念 标出矛盾的地方",
+      "match_ratio": 0.9829
+    },
+    {
+      "id": "s2",
+      "start": 34.52,
+      "duration": 8.46,
+      "cues": [
+        {
+          "text": "这里有一个关键提醒：",
+          "highlight": [
+            "关键提醒"
+          ],
+          "local_start": 0,
+          "start": 34.52,
+          "duration": 1.62
+        },
+        {
+          "text": "这些学习成果，保存在外部笔记里，\n不是训练进模型的大脑。",
+          "highlight": [
+            "外部笔记"
+          ],
+          "local_start": 1.62,
+          "start": 36.14,
+          "duration": 3.92
+        },
+        {
+          "text": "答题的时候，\n模型还是要翻笔记、查原文。",
+          "highlight": [],
+          "local_start": 5.54,
+          "start": 40.06,
+          "duration": 2.92
+        }
+      ],
+      "asr": "这里有一个关键提醒,这些学习成果保存在外部笔记里,不是训练进模型的大脑。答题的时候,模型还是要翻笔记,查原文。",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "s3",
+      "start": 43.38,
+      "duration": 16.76,
+      "cues": [
+        {
+          "text": "举个例子。\n你问：这款商品怎么退货？",
+          "highlight": [],
+          "local_start": 0,
+          "start": 43.38,
+          "duration": 2.26
+        },
+        {
+          "text": "RAG 马上搜政策原文，\n翻到那一页再回答；",
+          "highlight": [
+            "搜政策原文"
+          ],
+          "local_start": 2.26,
+          "start": 45.64,
+          "duration": 2.7
+        },
+        {
+          "text": "LLM Wiki 先看以前\n整理好的售后笔记，综合着答。",
+          "highlight": [
+            "售后笔记"
+          ],
+          "local_start": 4.96,
+          "start": 48.34,
+          "duration": 3.74
+        },
+        {
+          "text": "再比如，你花三个月研究一个课题：",
+          "highlight": [],
+          "local_start": 8.7,
+          "start": 52.08,
+          "duration": 2.08
+        },
+        {
+          "text": "只用 RAG，每次都重新\n翻几十篇论文；",
+          "highlight": [],
+          "local_start": 10.78,
+          "start": 54.16,
+          "duration": 2.64
+        },
+        {
+          "text": "用 Wiki，每周把新结论\n更新进笔记，越学越系统。",
+          "highlight": [
+            "越学越系统"
+          ],
+          "local_start": 13.42,
+          "start": 56.8,
+          "duration": 3.34
+        }
+      ],
+      "asr": "举个例子,你问这款商品怎么退货,RAG马上搜政策。原文翻到内页再回答,LLMWiki先看以前整理好的售后笔记,综合着答。再比如你花三个月研究一个课题,只用RAG每次都重新翻几十篇论文,用Wiki每周把新结论更新进笔记,越学越系统。",
+      "match_ratio": 0.9858
+    },
+    {
+      "id": "s4",
+      "start": 60.54,
+      "duration": 16.24,
+      "cues": [
+        {
+          "text": "那为什么有人说 RAG 已死？",
+          "highlight": [],
+          "local_start": 0,
+          "start": 60.54,
+          "duration": 1.92
+        },
+        {
+          "text": "它批评的其实是：\n不能什么问题都只靠临时翻书。",
+          "highlight": [
+            "临时翻书"
+          ],
+          "local_start": 1.92,
+          "start": 62.46,
+          "duration": 2.74
+        },
+        {
+          "text": "朴素 RAG 每次都重新开始，\n知识容易碎片化，",
+          "highlight": [],
+          "local_start": 4.66,
+          "start": 65.2,
+          "duration": 3.26
+        },
+        {
+          "text": "找到相似内容，\n也不等于找到正确答案。",
+          "highlight": [],
+          "local_start": 7.92,
+          "start": 68.46,
+          "duration": 2.52
+        },
+        {
+          "text": "但 Karpathy 在原文里\n明确说，RAG 是有效的。",
+          "highlight": [
+            "RAG 是有效的"
+          ],
+          "local_start": 10.44,
+          "start": 70.98,
+          "duration": 3.1
+        },
+        {
+          "text": "已死，更多是传播里的夸张标题。",
+          "highlight": [
+            "夸张标题"
+          ],
+          "local_start": 13.54,
+          "start": 74.08,
+          "duration": 2.7
+        }
+      ],
+      "asr": "那为什么有人说RAG已死?它批评的其实是不能什么问题都只靠临时翻书朴素RAG每次都重新开始知识容易碎片化找到相似内容也不等于找到正确答案但Corpacy在原文里明确说RAG是有效的已死更多是传播里的夸张标题",
+      "match_ratio": 0.9659
+    },
+    {
+      "id": "s5",
+      "start": 77.18,
+      "duration": 12.84,
+      "cues": [
+        {
+          "text": "怎么选？想快速问答，用 RAG；",
+          "highlight": [
+            "RAG"
+          ],
+          "local_start": 0,
+          "start": 77.18,
+          "duration": 2.2
+        },
+        {
+          "text": "想长期学习积累，\n加上 LLM Wiki。",
+          "highlight": [
+            "LLM Wiki"
+          ],
+          "local_start": 2.2,
+          "start": 79.38,
+          "duration": 2.32
+        },
+        {
+          "text": "最好的方式，是两个一起用：",
+          "highlight": [
+            "两个一起用"
+          ],
+          "local_start": 4.52,
+          "start": 81.7,
+          "duration": 1.62
+        },
+        {
+          "text": "平时用 Wiki 整理重点，\n答题时用 RAG 查原文补细节；",
+          "highlight": [],
+          "local_start": 6.14,
+          "start": 83.32,
+          "duration": 3.52
+        },
+        {
+          "text": "高价值的答案，再整理回\nWiki，下次就不用重做。",
+          "highlight": [
+            "整理回 Wiki"
+          ],
+          "local_start": 9.66,
+          "start": 86.84,
+          "duration": 3.18
+        }
+      ],
+      "asr": "怎么选?想快速问答,用RAG,想长期学习积累,加上LMWiki。最好的方式是两个一起用。平时用Wiki 整理重点答题时用RAG,查源能补细节,高价值的答案,再整理回Wiki,下次就不用重做。",
+      "match_ratio": 0.9701
+    },
+    {
+      "id": "insight",
+      "start": 90.42,
+      "duration": 7.4,
+      "cues": [
+        {
+          "text": "RAG 和 LLM Wiki，\n区别不是谁先进谁落后，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 90.42,
+          "duration": 3.32
+        },
+        {
+          "text": "而是功夫下在不同时间：",
+          "highlight": [
+            "不同时间"
+          ],
+          "local_start": 3.32,
+          "start": 93.74,
+          "duration": 1.28
+        },
+        {
+          "text": "一个把功夫放在答题时，\n一个放在平时。",
+          "highlight": [],
+          "local_start": 4.6,
+          "start": 95.02,
+          "duration": 2.8
+        }
+      ],
+      "asr": "RAG，LM，Weki，区别不是谁先进谁落后而是功夫下在不同时间一个把功夫放在答题时一个放在评识",
+      "match_ratio": 0.913
+    },
+    {
+      "id": "outro",
+      "start": 98.22,
+      "duration": 6.36,
+      "cues": [
+        {
+          "text": "记住这句话：\nRAG 是查书能力，",
+          "highlight": [
+            "查书能力"
+          ],
+          "local_start": 0,
+          "start": 98.22,
+          "duration": 2.34
+        },
+        {
+          "text": "LLM Wiki 是\n长期笔记能力。",
+          "highlight": [
+            "长期笔记能力"
+          ],
+          "local_start": 2.34,
+          "start": 100.56,
+          "duration": 1.92
+        },
+        {
+          "text": "真正好用的知识系统，两种都需要。",
+          "highlight": [
+            "两种都需要"
+          ],
+          "local_start": 4.26,
+          "start": 102.48,
+          "duration": 2.1
+        }
+      ],
+      "asr": "记住这句话,RAG是查数能力,LMWiki是长期笔记能力,真正好用的知识系统两种都需要。",
+      "match_ratio": 0.963
+    }
+  ]
+}

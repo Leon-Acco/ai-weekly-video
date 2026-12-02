@@ -10,15 +10,15 @@ identity:
   canvas: { width: 1080, height: 1920, fps: 30 }
 
 visual_language:
-  bg: "#0a0e14"            # 主底色
-  bg_alt: "#111827"
-  surface: "#1e293b"       # 卡片/底衬
-  accent: "#3b82f6"        # 科技蓝（品牌主色）
+  bg: "#101113"            # 主底色（中性炭黑，用户 2026-11-27 定版：背景禁蓝色，改写实色）
+  bg_alt: "#161719"
+  surface: "#232527"       # 卡片/底衬
+  accent: "#3b82f6"        # 科技蓝（仅限品牌字/强调色，不用于背景）
   accent_cyan: "#22d3ee"   # 高亮青（重点词/数字）
   text_primary: "#f2f5f9"
   text_secondary: "#cbd5e1"
   text_dim: "#64748b"
-  line: "#1e293b"
+  line: "#2b2d30"
 
 categories:                 # 栏目分类标签（中英对照 + 语义色）
   breakthrough: { en: BREAKTHROUGH, zh: 突破, color: "#3b82f6" }
@@ -40,7 +40,7 @@ typography:
     en_words_per_line: [5, 8]      # 每行 5~8 词
     zh_chars_per_line: [10, 16]
     position: "画面中下部安全区（top 72%~80%）"
-    bg_when_needed: "rgba(10,14,20,0.55)"
+    bg_when_needed: "rgba(10,10,11,0.55)"
     animation: "轻微淡入 + 关键词强调；禁止逐词跳动"
 
 motion:

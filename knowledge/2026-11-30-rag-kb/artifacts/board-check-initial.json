@@ -1,0 +1,200 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 17
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 217.56666666666666,
+    "samples": [
+      7.252,
+      21.757,
+      36.261,
+      50.766,
+      65.27,
+      79.774,
+      94.279,
+      108.783,
+      123.288,
+      137.792,
+      152.297,
+      166.801,
+      181.306,
+      195.81,
+      210.314
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.252,
+      50.766,
+      108.783,
+      152.297,
+      210.314
+    ],
+    "checked": 58,
+    "passed": 58
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.27 s (67.19–70.46 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 67.195,
+        "seconds": 3.269,
+        "floorSeconds": 3,
+        "until": 70.464
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"更能回答问题\" (3 words) is on screen 0.93 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "更能回答问题",
+        "selector": "#kb07-precision-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/kb07.html",
+        "bbox": {
+          "x": 1092,
+          "y": 524,
+          "width": 180,
+          "height": 30
+        },
+        "time": 93.347,
+        "words": 3,
+        "seconds": 0.93,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.27 s (182.70–185.97 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 182.698,
+        "seconds": 3.269,
+        "floorSeconds": 3,
+        "until": 185.967
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.27 s (205.94–209.21 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 205.944,
+        "seconds": 3.269,
+        "floorSeconds": 3,
+        "until": 209.213
+      }
+    ],
+    "enabled": true,
+    "step": 0.36299999999999955,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/c3a856d2-f8c2-454c-8edc-4f72dd1c93a0/frame-00-at-7.3s.png",
+      ".hyperframes/artifacts/snapshots/c3a856d2-f8c2-454c-8edc-4f72dd1c93a0/frame-01-at-50.8s.png",
+      ".hyperframes/artifacts/snapshots/c3a856d2-f8c2-454c-8edc-4f72dd1c93a0/frame-02-at-108.8s.png",
+      ".hyperframes/artifacts/snapshots/c3a856d2-f8c2-454c-8edc-4f72dd1c93a0/frame-03-at-152.3s.png",
+      ".hyperframes/artifacts/snapshots/c3a856d2-f8c2-454c-8edc-4f72dd1c93a0/frame-04-at-210.3s.png"
+    ],
+    "times": [
+      7.252,
+      50.766,
+      108.783,
+      152.297,
+      210.314
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "f73b1a34-17db-4c22-98e7-58dbde84b6af",
+    "revision": null,
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/checks/f73b1a34-17db-4c22-98e7-58dbde84b6af.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

@@ -15,3 +15,16 @@ episodes/*/assets/voice/
 
 # 品牌克隆声源（他人声音样本，不入库）
 voice/
+
+# 知识日更：媒体产物与隐私素材不入库（代码/文档/决策记录入库）
+knowledge/*/assets/
+knowledge/*/renders/
+knowledge/*/history/
+knowledge/*/artifacts/*.log
+*.wav
+*.bak
+.playwright-mcp/
+.DS_Store
+
+# 知识日更旧版渲染目录
+knowledge/*/render/

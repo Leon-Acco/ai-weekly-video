@@ -1,0 +1,50 @@
+{
+  "series": "ai-knowledge",
+  "pipeline": "knowledge-daily",
+  "style": "technical-board-light",
+  "revision": "reference-board-v1",
+  "title": "RAG 与知识库",
+  "cover_title": "RAG 和知识库",
+  "date": "2026-12-01",
+  "language": "zh",
+  "status": "in_production",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "basis": "用户提供的16:9动态图解参考，结合原有浅色要求"
+  },
+  "target_duration_sec": 219.566667,
+  "duration_basis": "沿用已确认全文和本版实测音轨，不扩写成17分钟长课",
+  "one_thing": "知识库是经过组织的资料资产；RAG 是先找资料，再带着依据回答。",
+  "storyline": "同一个报销问题，依次经过资料组织、分块、检索、生成与引用回查。",
+  "worked_example": {
+    "query": "出差报销需要哪些材料？",
+    "label": "教学示例 · 非真实企业制度"
+  },
+  "reference_application": "人物、文档、片段、模型与数据库图示逐步出现，箭头和片段流动体现因果；适时做局部近景，最后回到完整链路。不是标题加网页卡片。",
+  "source_artifacts": [
+    "source_review.md",
+    "reference-analysis.md"
+  ],
+  "script_artifact": "script.zh.json",
+  "visual_contract": "board_plan.json 与 styles/ai-knowledge.yaml 是本版唯一视觉输入；旧脚本内 visual_action 仅为历史草稿，不再作为布局依据。",
+  "board_artifact": "board_plan.json",
+  "timing_artifact": "narration_alignment.json",
+  "personal_mark": "用户提供的黑白手绘纸袋人物（MIND），右下角常驻，不添加AI生成字样",
+  "approval": "用户明确要求按参考统一且不再反复询问，连续执行到最终本地成片审核",
+  "delivery_plan": [
+    "专用管线与导演规范",
+    "可编辑HyperFrames图解工程",
+    "H.264/AAC横屏MP4",
+    "主题、日期与实测时长的统一封面",
+    "来源与质量审核记录"
+  ],
+  "excluded": [
+    "旧竖屏网页卡片布局",
+    "参考片灰黑底与他人水印",
+    "复制参考插图、音乐或声线",
+    "未经实测的相似度、准确率和延迟承诺",
+    "未授权外部发布"
+  ]
+}

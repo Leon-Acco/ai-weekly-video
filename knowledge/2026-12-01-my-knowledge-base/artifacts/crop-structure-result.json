@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/02-public-structure.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 3.517,
+    "width": 280,
+    "height": 230,
+    "fps": 60.0,
+    "vcodec": "h264"
+  },
+  "commands": 1,
+  "wrote": "3.517 s, 280x230, 60.0 fps, picture only",
+  "output_identity": {
+    "size": 12573,
+    "mtime_ns": 1796113800905785630
+  },
+  "lossless": false,
+  "unverified": [
+    "subject_framing"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

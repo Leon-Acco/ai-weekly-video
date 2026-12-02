@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "outputDir": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca",
+  "frames": [
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/frame-00-at-0s.png",
+      "time": 0
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/frame-01-at-1.9s.png",
+      "time": 1.9
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/frame-02-at-2s.png",
+      "time": 2
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/frame-03-at-2.5s.png",
+      "time": 2.5
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/frame-04-at-20s.png",
+      "time": 20
+    }
+  ],
+  "contactSheets": [
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/5e7c633a-b898-4528-92b9-c513197ce7ca/contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

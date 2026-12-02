@@ -1,0 +1,110 @@
+{
+  "revision": "reference-board-v1",
+  "entries": [
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb01.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb02.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb03.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb04.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb05.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb06.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb07.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb08.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb09.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb10.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb11.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb12.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb13.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb14.html",
+      "provenance": "agent定义的原创SVG教学图解，按声明式board_plan编译；未复制参考图片"
+    },
+    {
+      "kind": "background_image",
+      "path": "renders/hf-knowledge-board/assets/cover-background.png",
+      "provenance": "浅色知识主题背景；程序化原创插画，非实测数据，未调用生图服务"
+    },
+    {
+      "kind": "brand_mark",
+      "path": "renders/hf-knowledge-board/assets/mark.png",
+      "provenance": "用户提供的黑白手绘个人标识，仅裁边去白，不重绘，不添加AI生成字样"
+    },
+    {
+      "kind": "font",
+      "path": "renders/hf-knowledge-board/assets/fonts/regular.ttf",
+      "provenance": "用户本机Hiragino Sans GB W3导出，仅本地渲染"
+    },
+    {
+      "kind": "font",
+      "path": "renders/hf-knowledge-board/assets/fonts/bold.ttf",
+      "provenance": "用户本机Hiragino Sans GB W6导出，仅本地渲染"
+    },
+    {
+      "kind": "audio",
+      "path": "renders/hf-knowledge-board/assets/narration.mp3",
+      "provenance": "本期中文口播音轨，沿用已确认声音与词级对齐"
+    },
+    {
+      "kind": "audio",
+      "path": "renders/hf-knowledge-board/assets/bed.mp3",
+      "provenance": "本地合成原创轻音床，不含参考片音乐或声音"
+    },
+    {
+      "kind": "runtime",
+      "path": "renders/hf-knowledge-board/assets/gsap.min.js",
+      "provenance": "固定版HyperFrames CLI随带的离线GSAP运行资源，保留原许可头"
+    }
+  ]
+}

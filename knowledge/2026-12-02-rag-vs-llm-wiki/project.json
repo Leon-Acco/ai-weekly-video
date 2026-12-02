@@ -1,0 +1,19 @@
+{
+  "project_id": "2026-12-02-rag-vs-llm-wiki",
+  "series": "ai-knowledge",
+  "pipeline": "knowledge-daily",
+  "style": "ai-knowledge",
+  "date": "2026-12-02",
+  "title": "RAG 已死？看懂 RAG 与 LLM Wiki",
+  "source_doc": "<本地Obsidian知识库>/40-Resources/AI工具/Agent 概念与学习/RAG 已死？用开卷考试和学完再考看懂 RAG 与 LLM Wiki.md",
+  "visual_language": "technical-board-light",
+  "approval_mode": "final-review",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "cover_title": "RAG 已死？",
+  "teaching_note": "概念讲解 · 考试比喻帮助理解，非产品实测",
+  "board_engine": "canvas"
+}

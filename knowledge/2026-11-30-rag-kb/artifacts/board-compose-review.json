@@ -1,0 +1,56 @@
+{
+  "revision": "reference-board-v1.1-clean-head-handdrawn-cover-tz",
+  "pipeline": "knowledge-daily",
+  "video": "renders/AI-Knowledge.zh.mp4",
+  "cover": "renders/AI-Knowledge.cover.png",
+  "html": "renders/hf-knowledge-board/index.html",
+  "preview": "http://localhost:3028/#project/hf-knowledge-board",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "219.566667",
+      "size": "14098650"
+    }
+  },
+  "sha256": "1b66c5016c569754a268e2d70ce5c581bbfe293c2bcc5653469f7711aefe5426",
+  "checks": {
+    "unit_tests_passed": 17,
+    "hyperframes_ok": true,
+    "browser_executed": true,
+    "motion_samples": 300,
+    "zero_errors_and_warnings": true,
+    "full_decode_ok": true,
+    "decoded_scenes_reviewed": true,
+    "first_encoded_frame_reviewed": true
+  },
+  "reference_use": "原生HTML/SVG+GSAP实现参考式图解；未导入原片像素、水印、图片、音乐或声线；未做SSIM或逐帧像素复刻。",
+  "sound_review": "自动ASR和响度测量完成，无真人完整听审。",
+  "external_publication": false,
+  "cover_metadata": {
+    "date": "2026-12-01",
+    "timezone": "Asia/Shanghai",
+    "timezone_label": "UTC+8",
+    "total_seconds": 219.56666666666666,
+    "duration_label": "03:40"
+  },
+  "audio_cleanup": "audio-cleanup-report.json；全部14段样本数不变，处理区外实际正文样本差0；编码后的已定位杂音窗口为0",
+  "mark": "用户上传的黑白手绘MIND纸袋人物，仅裁边去白，不添加AI生成字样",
+  "first_frame_cover": true
+}

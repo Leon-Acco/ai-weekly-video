@@ -1,0 +1,186 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 13
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 106.6,
+    "samples": [
+      3.553,
+      10.66,
+      17.767,
+      24.873,
+      31.98,
+      39.087,
+      46.193,
+      53.3,
+      60.407,
+      67.513,
+      74.62,
+      81.727,
+      88.833,
+      95.94,
+      103.047
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "motion_appears_late",
+        "severity": "error",
+        "time": 103.035,
+        "selector": "#kb09-m3",
+        "message": "appears at 103.04s but should be visible by 103s (check its entrance reveal fires under seek)",
+        "rect": {
+          "left": 418.47,
+          "top": 730.62,
+          "right": 1501.53,
+          "bottom": 809.38,
+          "width": 1083.06,
+          "height": 78.77
+        },
+        "fixHint": "The renderer seeks a paused timeline; a forward-only reveal can be skipped. Ensure the entrance is applied at this time, not only played through.",
+        "dataAttributes": {
+          "data-hold": ""
+        },
+        "sourceFile": "compositions/kb09.html",
+        "bbox": {
+          "x": 418.47,
+          "y": 730.62,
+          "width": 1083.06,
+          "height": 78.77
+        },
+        "firstSeen": 103.035,
+        "lastSeen": 103.035,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.035
+        ]
+      }
+    ],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.03 s (38.97–42.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 38.974,
+        "seconds": 3.025,
+        "floorSeconds": 3,
+        "until": 41.999
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.20 s (92.54–95.74 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 92.541,
+        "seconds": 3.203,
+        "floorSeconds": 3,
+        "until": 95.744
+      }
+    ],
+    "enabled": true,
+    "step": 0.17799999999999727,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "4cea30ce-b5a3-4744-8175-b23157261260",
+    "revision": "36640394-f102-432d-83a7-e86edc34f74f",
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/checks/4cea30ce-b5a3-4744-8175-b23157261260.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.7",
+    "updateAvailable": true
+  }
+}

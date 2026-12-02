@@ -1,0 +1,12 @@
+{
+  "stage": "storyboard",
+  "status": "completed",
+  "updated_at": "2026-12-01T10:16:34+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "board_plan.json"
+  ],
+  "partial_progress": null,
+  "notes": "v2四段式8镜头：图谱/方法页/资源目录实录+目录流转、互链图谱、复利、结尾4块讲解板书，全部锚定语音cue；公司相关画面继续剔除。",
+  "error": null
+}

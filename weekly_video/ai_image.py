@@ -67,11 +67,14 @@ def _load_keys() -> dict:
 
 
 def _brand_prefix(pb: dict) -> str:
-    """品牌一致性锚点：注入每次生成 prompt，保证风格统一"""
-    vl = pb.get("visual_language", {})
-    return (f"cinematic tech documentary still, dark navy palette with blue accent "
-            f"(#{vl.get('accent', '#3b82f6')}), moody lighting, photorealistic, "
-            f"vertical 9:16 composition, no text, no logos, ")
+    """品牌一致性锚点：注入每次生成 prompt，保证风格统一。
+
+    用户 2026-11-27 定版：画面禁蓝色霓虹/全息风，一律写实纪录片摄影风
+    （中性炭黑/石墨灰 + 自然光，看起来像真实照片）。"""
+    return (f"documentary photography still, photorealistic, neutral charcoal and "
+            f"graphite palette, natural available light, muted realistic colors, "
+            f"shallow depth of field, vertical 9:16 composition, no text, no logos, "
+            f"no neon glow, no blue color cast, ")
 
 
 def generate(prompt: str, out_path: Path, provider: str = "openai",

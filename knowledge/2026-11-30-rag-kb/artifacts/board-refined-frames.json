@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "outputDir": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929",
+  "frames": [
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-00-at-0s.png",
+      "time": 0
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-01-at-2s.png",
+      "time": 2
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-02-at-24s.png",
+      "time": 24
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-03-at-29s.png",
+      "time": 29
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-04-at-105s.png",
+      "time": 105
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-05-at-109s.png",
+      "time": 109
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-06-at-132s.png",
+      "time": 132
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/frame-07-at-204s.png",
+      "time": 204
+    }
+  ],
+  "contactSheets": [
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/30fb2fff-ee0f-4fea-bc20-c3a219d46929/contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

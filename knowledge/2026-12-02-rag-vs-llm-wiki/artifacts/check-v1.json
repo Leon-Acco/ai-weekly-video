@@ -1,0 +1,452 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 13
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 0,
+        "selector": "#cover-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 208.56,
+          "top": 398,
+          "right": 1711.42,
+          "bottom": 679.59,
+          "width": 1502.86,
+          "height": 281.59
+        },
+        "containerSelector": "p.cover-meta",
+        "text": "RAG 已死？看懂 RAG 与 LLM Wiki",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cover.html",
+        "bbox": {
+          "x": 208.56,
+          "y": 398,
+          "width": 1502.86,
+          "height": 281.59
+        },
+        "firstSeen": 0,
+        "lastSeen": 1.787,
+        "occurrences": 4,
+        "heldMs": 1787,
+        "times": [
+          0,
+          0.596,
+          1.191,
+          1.787
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 53.3,
+        "selector": "#kb05-wiki > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 202.55,
+          "top": 841,
+          "right": 377.44,
+          "bottom": 877,
+          "width": 174.89,
+          "height": 36
+        },
+        "containerSelector": "p.teaching",
+        "text": "LLM Wiki",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/kb05.html",
+        "bbox": {
+          "x": 202.55,
+          "y": 841,
+          "width": 174.89,
+          "height": 36
+        },
+        "firstSeen": 50.62,
+        "lastSeen": 62.531,
+        "occurrences": 23,
+        "heldMs": 11911.000000000002,
+        "times": [
+          50.62,
+          51.216,
+          51.811,
+          52.407,
+          53.002,
+          53.3,
+          53.598,
+          54.193,
+          54.789,
+          55.384,
+          55.98,
+          56.575,
+          57.171,
+          57.766,
+          58.362,
+          58.958,
+          59.553,
+          60.149,
+          60.407,
+          60.744,
+          61.34,
+          61.935,
+          62.531
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 17.767,
+        "selector": "#kb02-query > div:nth-of-type(1) > p:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 526,
+          "top": 208.7,
+          "right": 694,
+          "bottom": 250.7,
+          "width": 168,
+          "height": 42
+        },
+        "containerSelector": "#kb02-flip-label",
+        "text": "题目一来",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.04,
+        "dataAttributes": {},
+        "sourceFile": "compositions/kb02.html",
+        "bbox": {
+          "x": 526,
+          "y": 208.7,
+          "width": 168,
+          "height": 42
+        },
+        "firstSeen": 17.767,
+        "lastSeen": 17.767,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.767
+        ]
+      }
+    ],
+    "duration": 106.6,
+    "samples": [
+      3.553,
+      10.66,
+      17.767,
+      24.873,
+      31.98,
+      39.087,
+      46.193,
+      53.3,
+      60.407,
+      67.513,
+      74.62,
+      81.727,
+      88.833,
+      95.94,
+      103.047
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false
+  },
+  "motion": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "motion_appears_late",
+        "severity": "error",
+        "time": 42.426,
+        "selector": "#kb04-remind",
+        "message": "appears at 42.43s but should be visible by 42s (check its entrance reveal fires under seek)",
+        "rect": {
+          "left": 480,
+          "top": 680,
+          "right": 1480,
+          "bottom": 780,
+          "width": 1000,
+          "height": 100
+        },
+        "fixHint": "The renderer seeks a paused timeline; a forward-only reveal can be skipped. Ensure the entrance is applied at this time, not only played through.",
+        "dataAttributes": {
+          "data-hold": ""
+        },
+        "sourceFile": "compositions/kb04.html",
+        "bbox": {
+          "x": 480,
+          "y": 680,
+          "width": 1000,
+          "height": 100
+        },
+        "firstSeen": 42.426,
+        "lastSeen": 42.426,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          42.426
+        ]
+      },
+      {
+        "code": "motion_appears_late",
+        "severity": "error",
+        "time": 73.087,
+        "selector": "#kb06-k",
+        "message": "appears at 73.09s but should be visible by 70s (check its entrance reveal fires under seek)",
+        "rect": {
+          "left": 786.57,
+          "top": 265.11,
+          "right": 1773.43,
+          "bottom": 454.89,
+          "width": 986.86,
+          "height": 189.78
+        },
+        "fixHint": "The renderer seeks a paused timeline; a forward-only reveal can be skipped. Ensure the entrance is applied at this time, not only played through.",
+        "dataAttributes": {
+          "data-hold": ""
+        },
+        "sourceFile": "compositions/kb06.html",
+        "bbox": {
+          "x": 786.57,
+          "y": 265.11,
+          "width": 986.86,
+          "height": 189.78
+        },
+        "firstSeen": 73.087,
+        "lastSeen": 73.087,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          73.087
+        ]
+      },
+      {
+        "code": "motion_appears_late",
+        "severity": "error",
+        "time": 105.174,
+        "selector": "#kb09-m3",
+        "message": "appears at 105.17s but should be visible by 104s (check its entrance reveal fires under seek)",
+        "rect": {
+          "left": 410,
+          "top": 730,
+          "right": 1510,
+          "bottom": 810,
+          "width": 1100,
+          "height": 80
+        },
+        "fixHint": "The renderer seeks a paused timeline; a forward-only reveal can be skipped. Ensure the entrance is applied at this time, not only played through.",
+        "dataAttributes": {
+          "data-hold": ""
+        },
+        "sourceFile": "compositions/kb09.html",
+        "bbox": {
+          "x": 410,
+          "y": 730,
+          "width": 1100,
+          "height": 80
+        },
+        "firstSeen": 105.174,
+        "lastSeen": 105.174,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          105.174
+        ]
+      }
+    ],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "checked": 39,
+    "passed": 39
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"RAG 已死？看懂 RAG 与 LLM Wiki\" (8 words) is on screen 2.00 s (±0.01 s), under its 2.17 s floor: hold it about 0.5 s + 0.3 s a word (2.90 s here) before it leaves or changes; see references/motion.md.",
+        "text": "RAG 已死？看懂 RAG 与 LLM Wiki",
+        "selector": "#cover-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cover.html",
+        "bbox": {
+          "x": 208.56,
+          "y": 398,
+          "width": 1502.86,
+          "height": 281.5899999999999
+        },
+        "time": 0,
+        "words": 8,
+        "seconds": 1.997,
+        "floorSeconds": 2.175
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.56 s (17.44–21.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 17.44,
+        "seconds": 3.56,
+        "floorSeconds": 3,
+        "until": 21
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.03 s (38.97–42.00 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 38.974,
+        "seconds": 3.025,
+        "floorSeconds": 3,
+        "until": 41.999
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.20 s (92.54–95.74 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 92.541,
+        "seconds": 3.203,
+        "floorSeconds": 3,
+        "until": 95.744
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"好用的系统，两种都需要\" (7 words) is on screen 1.73 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "好用的系统，两种都需要",
+        "selector": "#kb09-m3 > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/kb09.html",
+        "bbox": {
+          "x": 731.82,
+          "y": 748.96,
+          "width": 456.36,
+          "height": 41.49000000000001
+        },
+        "time": 104.876,
+        "words": 7,
+        "seconds": 1.73,
+        "floorSeconds": 2
+      }
+    ],
+    "enabled": true,
+    "step": 0.17799999999999727,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/frame-00-at-3.6s.png",
+      ".hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/frame-01-at-24.9s.png",
+      ".hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/frame-02-at-53.3s.png",
+      ".hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/frame-03-at-74.6s.png",
+      ".hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/frame-04-at-103.0s.png"
+    ],
+    "times": [
+      3.553,
+      24.873,
+      53.3,
+      74.62,
+      103.047
+    ],
+    "findingFiles": [
+      "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/finding-00-content_overlap.png",
+      "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/finding-01-content_overlap.png",
+      "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/finding-02-motion_appears_late.png",
+      "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/finding-03-motion_appears_late.png",
+      "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/ce655e5e-d83e-42fc-ab43-cfc5effb9d61/finding-04-motion_appears_late.png"
+    ]
+  },
+  "saved": {
+    "id": "447e823e-407c-4ab4-ace5-a8b613a65a46",
+    "revision": null,
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/checks/447e823e-407c-4ab4-ace5-a8b613a65a46.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.7",
+    "updateAvailable": true
+  }
+}

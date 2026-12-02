@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "output": "/var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/rag-output-timing.mp4",
+  "dry_run": true,
+  "commands": [
+    "/opt/homebrew/bin/ffmpeg -hide_banner -loglevel error -nostdin -y -protocol_whitelist file -ss 109.000000 -i ~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/AI-Knowledge.zh.mp4 -ss 1.000000 -t 8.000000 -map 0:V:0 -map 0:a:0 -sn -dn -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709 -c:a aac -b:a 192k /var/folders/_8/dwpwsrfd5pb9k2zjx0fh8wb40000gn/T/obsidian-user-recording.GORPLk/cuts/rag-output-timing.mp4"
+  ],
+  "verified": false,
+  "lossless": false,
+  "verification": [],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "expected_duration": 8.0,
+  "duration_error_ms": null,
+  "precision": "frame",
+  "reencoded": true,
+  "dropped_non_av_streams": false,
+  "dropped_audio_streams": 0,
+  "requested_start": 110.0,
+  "requested_end": 118.0,
+  "requested_segments": null,
+  "snapped_segments": null,
+  "word_segments": null,
+  "requested_duration": 8.0,
+  "output_duration": null,
+  "duration_delta_seconds": null,
+  "mode": "accurate",
+  "possible_reencode_reason": [],
+  "keyframe_snapped": false,
+  "start_snapped": false,
+  "reencode_reason": [
+    "requested"
+  ],
+  "least_exact_precision": "frame",
+  "segment_precision": null,
+  "edit_list": false,
+  "stored_preroll_seconds": null,
+  "av_start_skew_seconds": null,
+  "join_check": null,
+  "segment_end_snap_seconds": null,
+  "declick_ms": null,
+  "notes": [],
+  "nearest_keyframes": null,
+  "lossless_alternative": null,
+  "snap": null,
+  "audition": null
+}

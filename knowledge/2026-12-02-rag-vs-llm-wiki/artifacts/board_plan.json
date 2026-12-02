@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "style": "technical-board-light",
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "title": "RAG 已死？",
+      "nodes": [
+        {
+          "id": "exam1",
+          "kind": "document",
+          "x": 300,
+          "y": 300,
+          "w": 280,
+          "h": 240,
+          "label": "开卷考试",
+          "show": 0
+        },
+        {
+          "id": "vs",
+          "kind": "label",
+          "x": 760,
+          "y": 330,
+          "w": 220,
+          "h": 180,
+          "label": "VS",
+          "font_size": 96,
+          "show": 1,
+          "delay": 0.5
+        },
+        {
+          "id": "exam2",
+          "kind": "book",
+          "x": 1120,
+          "y": 300,
+          "w": 280,
+          "h": 240,
+          "label": "学完再考",
+          "show": 1
+        },
+        {
+          "id": "promise",
+          "kind": "label",
+          "x": 460,
+          "y": 680,
+          "w": 1000,
+          "h": 110,
+          "label": "两场考试，把这件事看明白",
+          "font_size": 42,
+          "show": 2,
+          "hold": true
+        }
+      ],
+      "edges": [],
+      "actions": []
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "title": "第一场：开卷考试",
+      "nodes": [
+        {
+          "id": "person",
+          "kind": "person",
+          "x": 110,
+          "y": 340,
+          "w": 220,
+          "h": 200,
+          "label": "考生",
+          "show": 0
+        },
+        {
+          "id": "query",
+          "kind": "question",
+          "x": 400,
+          "y": 185,
+          "w": 420,
+          "h": 90,
+          "label": "题目一来",
+          "font_size": 42,
+          "show": 1
+        },
+        {
+          "id": "stack",
+          "kind": "fragments",
+          "x": 760,
+          "y": 320,
+          "w": 240,
+          "h": 230,
+          "label": "资料堆",
+          "show": 1,
+          "delay": 0.4,
+          "role": "source"
+        },
+        {
+          "id": "answer",
+          "kind": "answer",
+          "x": 1360,
+          "y": 300,
+          "w": 420,
+          "h": 260,
+          "label": "看完作答",
+          "body": "翻出最相关的几页\n照着证据组织答案",
+          "show": 2,
+          "delay": 0.5,
+          "hold": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "flip",
+          "from": "query",
+          "from_side": "bottom",
+          "to": "stack",
+          "to_side": "top",
+          "label": "去翻资料",
+          "show": 1,
+          "delay": 0.3,
+          "label_y": 330
+        },
+        {
+          "id": "cite",
+          "from": "stack",
+          "to": "answer",
+          "label": "找到证据",
+          "show": 2,
+          "delay": 0.4
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "flip",
+          "cue": 1,
+          "delay": 0.5,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "edge": "cite",
+          "cue": 2,
+          "delay": 0.6,
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "kb03",
+      "seg": "s1",
+      "title": "第二场：学完再考",
+      "nodes": [
+        {
+          "id": "book",
+          "kind": "book",
+          "x": 110,
+          "y": 300,
+          "w": 240,
+          "h": 220,
+          "label": "各种资料",
+          "show": 0,
+          "role": "source"
+        },
+        {
+          "id": "wiki",
+          "kind": "document",
+          "x": 820,
+          "y": 300,
+          "w": 260,
+          "h": 240,
+          "label": "LLM Wiki 笔记",
+          "show": 1,
+          "role": "source"
+        },
+        {
+          "id": "newdoc",
+          "kind": "document",
+          "x": 380,
+          "y": 600,
+          "w": 200,
+          "h": 180,
+          "label": "新资料",
+          "show": 2,
+          "role": "muted"
+        },
+        {
+          "id": "updates",
+          "kind": "label",
+          "x": 1150,
+          "y": 620,
+          "w": 640,
+          "h": 150,
+          "label": "持续更新",
+          "body": "补充新结论 · 修改过时说法\n连接相关概念 · 标出矛盾",
+          "font_size": 36,
+          "show": 3,
+          "delay": 0.5,
+          "hold": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "read",
+          "from": "book",
+          "to": "wiki",
+          "label": "平时整理成笔记",
+          "show": 1,
+          "delay": 0.4
+        },
+        {
+          "id": "update",
+          "from": "newdoc",
+          "from_side": "right",
+          "to": "wiki",
+          "to_side": "bottom",
+          "label": "更新旧笔记",
+          "show": 2,
+          "delay": 0.4
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "read",
+          "cue": 1,
+          "delay": 0.5,
+          "duration": 0.8
+        },
+        {
+          "kind": "travel",
+          "edge": "update",
+          "cue": 2,
+          "delay": 0.6,
+          "duration": 0.7
+        }
+      ]
+    },
+    {
+      "id": "kb04",
+      "seg": "s2",
+      "title": "一个关键提醒",
+      "nodes": [
+        {
+          "id": "model",
+          "kind": "model",
+          "x": 180,
+          "y": 320,
+          "w": 260,
+          "h": 250,
+          "label": "模型大脑",
+          "show": 0
+        },
+        {
+          "id": "neq",
+          "kind": "label",
+          "x": 620,
+          "y": 360,
+          "w": 220,
+          "h": 180,
+          "label": "≠",
+          "font_size": 128,
+          "show": 1,
+          "role": "muted"
+        },
+        {
+          "id": "notes",
+          "kind": "document",
+          "x": 1020,
+          "y": 320,
+          "w": 260,
+          "h": 240,
+          "label": "外部笔记",
+          "show": 1,
+          "delay": 0.4,
+          "role": "source",
+          "hold": true
+        },
+        {
+          "id": "remind",
+          "kind": "label",
+          "x": 480,
+          "y": 680,
+          "w": 1000,
+          "h": 100,
+          "label": "答题时，还是要翻笔记、查原文",
+          "font_size": 42,
+          "show": 2,
+          "hold": true
+        }
+      ],
+      "edges": [],
+      "actions": []
+    },
+    {
+      "id": "kb05",
+      "seg": "s3",
+      "title": "两个例子",
+      "nodes": [
+        {
+          "id": "q",
+          "kind": "question",
+          "x": 110,
+          "y": 190,
+          "w": 520,
+          "h": 90,
+          "label": "这款商品怎么退货？",
+          "font_size": 42,
+          "show": 0
+        },
+        {
+          "id": "rag",
+          "kind": "search",
+          "x": 150,
+          "y": 360,
+          "w": 220,
+          "h": 200,
+          "label": "RAG",
+          "show": 1
+        },
+        {
+          "id": "ragt",
+          "kind": "label",
+          "x": 400,
+          "y": 380,
+          "w": 290,
+          "h": 120,
+          "label": "搜原文",
+          "body": "马上搜政策原文\n翻到那一页再回答",
+          "font_size": 36,
+          "show": 1,
+          "delay": 0.5,
+          "role": "muted"
+        },
+        {
+          "id": "wiki",
+          "kind": "document",
+          "x": 720,
+          "y": 360,
+          "w": 220,
+          "h": 180,
+          "label": "LLM Wiki",
+          "show": 2,
+          "delay": 0.2
+        },
+        {
+          "id": "wikit",
+          "kind": "label",
+          "x": 990,
+          "y": 380,
+          "w": 290,
+          "h": 120,
+          "label": "查笔记",
+          "body": "先查整理好的售后笔记\n综合着回答",
+          "font_size": 36,
+          "show": 2,
+          "delay": 0.6,
+          "role": "muted"
+        },
+        {
+          "id": "long",
+          "kind": "label",
+          "x": 110,
+          "y": 640,
+          "w": 1280,
+          "h": 190,
+          "label": "长期研究",
+          "body": "三个月研究一个课题：\n只用 RAG，每次重翻\n几十篇论文；\n用 Wiki，每周更新结论\n越学越系统",
+          "font_size": 30,
+          "show": 3,
+          "delay": 0.4,
+          "hold": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "go",
+          "from": "q",
+          "from_side": "bottom",
+          "to": "rag",
+          "to_side": "top",
+          "show": 1,
+          "delay": 0.3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "go",
+          "cue": 1,
+          "delay": 0.6,
+          "duration": 0.7
+        }
+      ]
+    },
+    {
+      "id": "kb06",
+      "seg": "s4",
+      "title": "为什么有人说 RAG 已死？",
+      "nodes": [
+        {
+          "id": "p1",
+          "kind": "label",
+          "x": 120,
+          "y": 260,
+          "w": 520,
+          "h": 110,
+          "label": "每次都重新开始",
+          "font_size": 36,
+          "show": 2,
+          "delay": 0.2,
+          "role": "muted"
+        },
+        {
+          "id": "p2",
+          "kind": "label",
+          "x": 120,
+          "y": 420,
+          "w": 520,
+          "h": 110,
+          "label": "知识容易碎片化",
+          "font_size": 36,
+          "show": 2,
+          "delay": 0.8,
+          "role": "muted"
+        },
+        {
+          "id": "p3",
+          "kind": "label",
+          "x": 120,
+          "y": 580,
+          "w": 520,
+          "h": 110,
+          "label": "相似 ≠ 正确答案",
+          "font_size": 36,
+          "show": 3,
+          "role": "muted"
+        },
+        {
+          "id": "k",
+          "kind": "label",
+          "x": 760,
+          "y": 260,
+          "w": 1040,
+          "h": 200,
+          "label": "原文态度",
+          "body": "Karpathy 原始文档：\nRAG 是有效的",
+          "font_size": 48,
+          "show": 4,
+          "hold": true
+        },
+        {
+          "id": "t",
+          "kind": "label",
+          "x": 760,
+          "y": 530,
+          "w": 1040,
+          "h": 180,
+          "label": "夸张标题",
+          "body": "“已死”更多是\n传播里的夸张标题",
+          "font_size": 42,
+          "show": 5,
+          "hold": true
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "focus",
+          "target": "k",
+          "cue": 4,
+          "delay": 0.3
+        }
+      ]
+    },
+    {
+      "id": "kb07",
+      "seg": "s5",
+      "title": "怎么选？",
+      "nodes": [
+        {
+          "id": "choice",
+          "kind": "label",
+          "x": 120,
+          "y": 190,
+          "w": 560,
+          "h": 150,
+          "label": "口诀",
+          "body": "快速问答 → RAG\n长期积累 → 加 Wiki",
+          "font_size": 36,
+          "show": 0,
+          "hold": true,
+          "role": "muted"
+        },
+        {
+          "id": "wiki",
+          "kind": "document",
+          "x": 220,
+          "y": 430,
+          "w": 260,
+          "h": 240,
+          "label": "LLM Wiki\n平时整理重点",
+          "show": 1,
+          "role": "source"
+        },
+        {
+          "id": "rag",
+          "kind": "search",
+          "x": 1420,
+          "y": 430,
+          "w": 240,
+          "h": 220,
+          "label": "RAG\n答题查原文",
+          "show": 2
+        },
+        {
+          "id": "writeback",
+          "kind": "label",
+          "x": 660,
+          "y": 730,
+          "w": 620,
+          "h": 90,
+          "label": "高价值答案，再整理回 Wiki",
+          "font_size": 36,
+          "show": 4,
+          "hold": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "lookup",
+          "from": "wiki",
+          "to": "rag",
+          "label": "答题时查原文、补细节",
+          "show": 3,
+          "delay": 0.3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "travel",
+          "edge": "lookup",
+          "cue": 3,
+          "delay": 0.5,
+          "duration": 0.9
+        }
+      ]
+    },
+    {
+      "id": "kb08",
+      "seg": "insight",
+      "title": "不是一个先进、一个落后",
+      "nodes": [
+        {
+          "id": "rag",
+          "kind": "search",
+          "x": 240,
+          "y": 330,
+          "w": 240,
+          "h": 210,
+          "label": "RAG\n功夫在答题时",
+          "show": 0,
+          "hold": true
+        },
+        {
+          "id": "wiki",
+          "kind": "document",
+          "x": 1380,
+          "y": 320,
+          "w": 260,
+          "h": 240,
+          "label": "LLM Wiki\n功夫在平时",
+          "show": 1,
+          "role": "source",
+          "hold": true
+        },
+        {
+          "id": "vs",
+          "kind": "label",
+          "x": 720,
+          "y": 350,
+          "w": 420,
+          "h": 200,
+          "label": "时间不同",
+          "body": "不是谁先进\n是功夫的时间不同",
+          "font_size": 42,
+          "show": 2,
+          "hold": true
+        }
+      ],
+      "edges": [],
+      "actions": []
+    },
+    {
+      "id": "kb09",
+      "seg": "outro",
+      "title": "记住这句话",
+      "nodes": [
+        {
+          "id": "m1",
+          "kind": "label",
+          "x": 360,
+          "y": 290,
+          "w": 1200,
+          "h": 150,
+          "label": "RAG 是查书能力",
+          "font_size": 60,
+          "show": 0,
+          "hold": true
+        },
+        {
+          "id": "m2",
+          "kind": "label",
+          "x": 360,
+          "y": 510,
+          "w": 1200,
+          "h": 150,
+          "label": "LLM Wiki 是长期笔记能力",
+          "font_size": 60,
+          "show": 1,
+          "hold": true
+        },
+        {
+          "id": "m3",
+          "kind": "label",
+          "x": 410,
+          "y": 730,
+          "w": 1100,
+          "h": 80,
+          "label": "好用的系统，两种都需要",
+          "font_size": 42,
+          "show": 1,
+          "delay": 0.3,
+          "hold": true,
+          "role": "source"
+        }
+      ],
+      "edges": [],
+      "actions": []
+    }
+  ]
+}

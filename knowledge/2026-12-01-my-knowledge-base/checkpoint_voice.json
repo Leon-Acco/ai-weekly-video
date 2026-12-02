@@ -1,0 +1,13 @@
+{
+  "stage": "voice",
+  "status": "completed",
+  "updated_at": "2026-12-01T10:16:34+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "narration_alignment.json",
+    "audio-cleanup-report.json"
+  ],
+  "partial_progress": null,
+  "notes": "v2重新配音8段96.69秒无占位；intro/s2/s3/outro前导残音按波形证据清理，其余短淡入，样本数不变；逐词对齐完成。",
+  "error": null
+}

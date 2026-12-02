@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/01-how-built-rules.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 2.206,
+    "width": 950,
+    "height": 534,
+    "fps": 55.294,
+    "vcodec": "h264"
+  },
+  "commands": 1,
+  "wrote": "2.206 s, 950x534, 55.294 fps, picture only",
+  "output_identity": {
+    "size": 82862,
+    "mtime_ns": 1796118693563218797
+  },
+  "lossless": false,
+  "unverified": [
+    "subject_framing"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

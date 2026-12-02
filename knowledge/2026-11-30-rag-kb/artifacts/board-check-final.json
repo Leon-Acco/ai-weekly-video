@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 17
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 217.56666666666666,
+    "samples": [
+      7.252,
+      21.757,
+      36.261,
+      50.766,
+      65.27,
+      79.774,
+      94.279,
+      108.783,
+      123.288,
+      137.792,
+      152.297,
+      166.801,
+      181.306,
+      195.81,
+      210.314
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "specPath": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/index.motion.json",
+    "samples": 300
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      7.252,
+      50.766,
+      108.783,
+      152.297,
+      210.314
+    ],
+    "checked": 58,
+    "passed": 58
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.36299999999999955,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/0e4bb68c-3f0d-4da0-a659-07d624157fdf/frame-00-at-7.3s.png",
+      ".hyperframes/artifacts/snapshots/0e4bb68c-3f0d-4da0-a659-07d624157fdf/frame-01-at-50.8s.png",
+      ".hyperframes/artifacts/snapshots/0e4bb68c-3f0d-4da0-a659-07d624157fdf/frame-02-at-108.8s.png",
+      ".hyperframes/artifacts/snapshots/0e4bb68c-3f0d-4da0-a659-07d624157fdf/frame-03-at-152.3s.png",
+      ".hyperframes/artifacts/snapshots/0e4bb68c-3f0d-4da0-a659-07d624157fdf/frame-04-at-210.3s.png"
+    ],
+    "times": [
+      7.252,
+      50.766,
+      108.783,
+      152.297,
+      210.314
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "41999623-187f-4fc6-8bcb-b49517950bb7",
+    "revision": "eace01b7-4ce0-4e59-8001-ca697293e3a9",
+    "report": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/checks/41999623-187f-4fc6-8bcb-b49517950bb7.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

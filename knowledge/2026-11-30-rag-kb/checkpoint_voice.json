@@ -1,0 +1,15 @@
+{
+  "stage": "voice",
+  "status": "completed",
+  "updated_at": "2026-12-01T02:33:24+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "audio_cleanup_plan.json",
+    "audio-cleanup-report.json",
+    "audio-head-inspection.json",
+    "narration_alignment.json"
+  ],
+  "partial_progress": null,
+  "notes": "14段逐段清理前导残音及去爆点；样本数和正文位置不变，实际处理区外样本最大差0；重新PCM拼接并以正确采样率ASR复核，没有统一硬裁首字。",
+  "error": null
+}

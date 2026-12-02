@@ -61,10 +61,10 @@ BASE_CSS = f"""
     @font-face {{ font-family: 'PingFang SC'; src: local('PingFang SC'); }}
     #root {{ position: absolute; inset: 0;
       background:
-        radial-gradient(900px 700px at 18% 12%, rgba(37,52,74,0.9), transparent 60%),
-        radial-gradient(800px 600px at 85% 30%, rgba(30,58,95,0.75), transparent 65%),
-        radial-gradient(1000px 800px at 50% 95%, rgba(16,24,38,0.9), transparent 70%),
-        linear-gradient(160deg, #131b28 0%, #0a0e14 55%, #0d1420 100%);
+        radial-gradient(900px 700px at 18% 12%, rgba(52,54,58,0.9), transparent 60%),
+        radial-gradient(800px 600px at 85% 30%, rgba(38,40,43,0.75), transparent 65%),
+        radial-gradient(1000px 800px at 50% 95%, rgba(16,17,18,0.9), transparent 70%),
+        linear-gradient(160deg, #1a1c1e 0%, #101113 55%, #141517 100%);
       font-family: 'PingFangLocal', 'Noto Sans JP', sans-serif; overflow: hidden; }}
     .en {{ font-family: 'Inter', 'Noto Sans JP', sans-serif; }}
     .brand {{ font-family: 'Archivo Black', 'Inter', sans-serif; }}
@@ -74,10 +74,10 @@ BASE_CSS = f"""
     /* 浏览器窗口 */
     .bwin {{ position: absolute; left: {WIN['left']}px; right: {WIN['right']}px;
       top: {WIN['top']}px; height: {WIN['bottom'] - WIN['top']}px;
-      border-radius: 26px; overflow: hidden; background: #0d1117;
+      border-radius: 26px; overflow: hidden; background: #111213;
       box-shadow: 0 40px 120px rgba(0,0,0,0.65), 0 0 0 1px rgba(148,163,184,0.18); }}
     .bbar {{ position: absolute; left: 0; right: 0; top: 0; height: {WIN['bar']}px;
-      background: #161c26; display: flex; align-items: center; padding: 0 26px; gap: 10px; }}
+      background: #1d1f21; display: flex; align-items: center; padding: 0 26px; gap: 10px; }}
     .bdot {{ width: 15px; height: 15px; border-radius: 50%; }}
     .burl {{ margin-left: 16px; height: 34px; padding: 0 22px; border-radius: 10px;
       background: rgba(148,163,184,0.12); color: #8b98a9; font-size: 24px;
@@ -115,8 +115,8 @@ def _page(comp_id: str, extra_css: str, body: str, tweens: list[str]) -> str:
   </style>
   <div id="root" data-composition-id="{comp_id}" data-width="{W}" data-height="{H}">
     <div class="amb" data-layout-ignore>
-      <i style="left:-120px; top:200px; width:520px; height:520px; background:#3b82f6;"></i>
-      <i style="right:-140px; top:900px; width:560px; height:560px; background:#0ea5e9;"></i>
+      <i style="left:-120px; top:200px; width:520px; height:520px; background:#8a8d92;"></i>
+      <i style="right:-140px; top:900px; width:560px; height:560px; background:#5d6065;"></i>
     </div>
     {body}
   </div>
@@ -344,7 +344,7 @@ def comp_data_card(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     css += """
     .row { position: absolute; left: 60px; right: 60px; height: 100px;
       display: flex; align-items: center; justify-content: space-between; gap: 26px;
-      background: rgba(30,41,59,0.5); border: 1px solid rgba(59,130,246,0.25);
+      background: rgba(20,20,22,0.55); border: 1px solid rgba(160,164,170,0.22);
       border-radius: 18px; padding: 0 36px; box-sizing: border-box; }
     .row-label { font-size: 32px; color: #94a3b8; font-weight: 700; }
     .row-value { font-size: 36px; font-weight: 800; color: #f2f5f9;
@@ -382,10 +382,10 @@ def comp_ai_visual(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     .bghold img {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%;
       object-fit: cover; }}
     .bgdim {{ position: absolute; inset: 0;
-      background: linear-gradient(rgba(10,14,20,0.35), rgba(10,14,20,0.55)); }}
+      background: linear-gradient(rgba(10,10,11,0.35), rgba(10,10,11,0.55)); }}
     #{comp_id}-claim {{ position: absolute; left: 60px; top: 180px; right: 60px;
       font-size: 56px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
-      text-shadow: 0 4px 24px rgba(10,14,20,0.8);
+      text-shadow: 0 4px 24px rgba(10,10,11,0.8);
       display: flex; justify-content: space-between; align-items: flex-end; }}
     #{comp_id}-tag {{ position: absolute; right: 60px; top: 246px; font-size: 22px;
       letter-spacing: 4px; color: rgba(242,245,249,0.55); }}
@@ -547,7 +547,9 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             (rdir / "compositions" / f"{comp_id}.html").write_text(html, encoding="utf-8")
             hosts.append((comp_id, round(cursor, 2), dur))
             nxt = plan["scenes"][min(plan["scenes"].index(sc) + 1, len(plan["scenes"]) - 1)]
-            step_gap = 0.2 if nxt["seg"] != sc["seg"] else 0.0   # 段内连续（音频无停顿）
+            # 段间间隔须与音轨拼接 GAP 一致（0.3s），否则视频每段比音频早 0.1s、
+            # 累计漂移且片尾 outro 语音被截断；段内连续（音频无停顿）
+            step_gap = 0.3 if nxt["seg"] != sc["seg"] else 0.0
             cursor += dur + step_gap
         total = round(cursor, 2)
 

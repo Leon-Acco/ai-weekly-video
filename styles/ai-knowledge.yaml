@@ -1,0 +1,90 @@
+name: ai-knowledge
+version: 1.1.0
+visual_language: technical-board-light
+reference:
+  kind: 用户提供的RAG长视频，仅分析图解语言，不复用其中图片、水印、声音或叙述
+  source_dimensions: [1280, 720]
+  source_duration_seconds: 1024.266016
+  principles:
+    - 以图示对象而非网页容器作为画面主角
+    - 每次讲解增加一个节点、连线、片段或高亮
+    - 同一问题、同一文档片段贯穿索引到回答
+    - 分步拆解后回到完整链路
+  privacy: 参考原片、抽帧与转写只保留仓库外本地分析目录；仓库只存风格结论
+canvas:
+  width: 1920
+  height: 1080
+  fps: 30
+  action_safe: 0.90
+  title_safe: 0.80
+palette:
+  background: '#f6f8fb'
+  ink: '#202b3b'
+  muted: '#5d697b'
+  primary: '#1263df'
+  source: '#167b6f'
+  model: '#b76b39'
+  rule: '#cbd5e3'
+  highlight: '#e2edff'
+typography:
+  family: KnowledgeBoard
+  regular_collection_index: 0
+  bold_collection_index: 2
+  local_source: /System/Library/Fonts/Hiragino Sans GB.ttc
+  title: 64
+  node_label: 36
+  annotation: 30
+  subtitle: 42
+  numeric: 36
+layout:
+  header_x: 96
+  header_y: 62
+  board_top: 180
+  board_bottom: 840
+  subtitle_y: 895
+  mark_right: 72
+  mark_bottom: 62
+motion:
+  reveal_seconds: 0.35
+  connector_seconds: 0.55
+  travel_seconds: 0.8
+  reveal_ease: power2.out
+  travel_ease: power2.inOut
+  principle: 节点先出现、连线随后画出、数据沿连线移动；动作由语音cue驱动，不使用墙钟或无限循环
+audio:
+  voice_volume: 1.0
+  bgm_volume: 0.15
+  bed_loop_seconds: 220
+  reference_audio_reuse: false
+brand:
+  name: acho
+  personal_mark: 用户提供的黑白手绘纸袋人物，衣服上有MIND字样
+  source_kind: user-supplied-image
+  show_ai_label: false
+  image_height: 144
+  placement: 右下角常驻，保留原图线条，去除多余白边，不重绘
+cover:
+  contents: [居中主题, 日期, 实测时长, 个人标识]
+  intro_seconds: 2.0
+  timezone: Asia/Shanghai
+  timezone_label: UTC+8
+  date_policy: today
+  background: knowledge-diagram
+  background_color: '#edf3fc'
+  style: 首帧正式封面有文档、知识库与连接网络主题背景；标题居中，下方东八区当天日期和实测时长
+quality:
+  banned:
+    - 大标题加网页卡片并靠光标假装视频
+    - 通篇列表与密集段落
+    - 只有字幕更新，主体长期不变化
+    - 与当前讲解无关的装饰动画
+    - 假检索分数或无标记的示意数据
+    - 不经原文核验的效果承诺
+    - 复制参考视频的水印、插图、音乐或他人声线
+  required:
+    - 每镜头说明一个因果关系
+    - 图示对象具有明确含义，连线端点准确连接
+    - 概念演示与真实产品清楚区分
+    - 超参数、距离或向量示意必须明确为教学示例
+    - HyperFrames lint/check 与解码抽帧通过
+    - 技术门禁通过不等于用户已认可设计

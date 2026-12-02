@@ -1,0 +1,12 @@
+{
+  "stage": "plan",
+  "status": "completed",
+  "updated_at": "2026-12-02T03:28:57+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "episode_plan.json"
+  ],
+  "partial_progress": null,
+  "notes": "9段两场考试结构，预算约2分钟；纯板书比喻图示，无录屏；连续执行授权继续。",
+  "error": null
+}

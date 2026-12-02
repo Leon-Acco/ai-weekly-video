@@ -1,0 +1,76 @@
+# AI 知识日更：参考视频驱动的动态技术板书管线
+name: knowledge-daily
+version: 1.0.0
+category: knowledge-explainer
+description: 本地知识文档 → 通俗口播 → 动态技术板书 → 声画对齐 → 成片审核
+orchestration:
+  mode: executive-producer
+  series: ai-knowledge
+  style: styles/ai-knowledge.yaml
+  authorization: 用户明确要求连续执行时写入 decision_log；不逐阶段重复询问，最终呈交本地成片审核
+  boundary: Python 只负责工具与持久化，选题、写稿、分镜和质量判断由 agent 执行
+stages:
+  - id: research
+    skill: skills/pipelines/knowledge-daily/source-director.md
+    produces: source_review
+    required_artifacts_in: []
+    tools_available: [knowledge-init]
+    review_focus: 指定原文已阅读；概念和示例分开；不做新闻RSS抓取，不外传私有文档
+    success_criteria: source_review.md 有来源、范围、关键事实与不确定性
+    human_approval_default: false
+  - id: plan
+    skill: skills/pipelines/knowledge-daily/producer-director.md
+    produces: episode_plan
+    required_artifacts_in: [source_review]
+    tools_available: []
+    review_focus: 一个学习问题、一个贯穿案例、一个可记忆结论；遵守技术板书风格，而非网页模板
+    success_criteria: episode_plan.json 明确内容边界与预算
+    human_approval_default: false
+  - id: script
+    skill: skills/pipelines/knowledge-daily/script-director.md
+    produces: script
+    required_artifacts_in: [episode_plan]
+    tools_available: []
+    review_focus: 先白话再术语；分句字幕与旁白一致；事实回查；不作准确率或传播效果保证
+    success_criteria: script.zh.json 通过现有脚本结构校验
+    human_approval_default: false
+  - id: storyboard
+    skill: skills/pipelines/knowledge-daily/board-director.md
+    produces: board_plan
+    required_artifacts_in: [script]
+    tools_available: []
+    review_focus: 主体是图示与数据流；节点、连线、片段随讲解出现；不是标题加静态段落
+    success_criteria: board_plan.json 通过专用schema，所有动作有语音锚点
+    human_approval_default: false
+  - id: assets
+    skill: skills/pipelines/knowledge-daily/board-director.md
+    produces: asset_manifest
+    required_artifacts_in: [board_plan]
+    tools_available: [knowledge-assets]
+    review_focus: 同一套自制图标、字体、颜色与个人标识；不复制参考水印、图片和音乐
+    success_criteria: 素材provenance完整，私有参考原片与音轨不进入仓库
+    human_approval_default: false
+  - id: voice
+    skill: skills/pipelines/knowledge-daily/voice-director.md
+    produces: narration_alignment
+    required_artifacts_in: [script]
+    tools_available: [tts, knowledge-audio-inspect, knowledge-audio-clean, knowledge-align]
+    review_focus: 既有克隆音色；PCM拼接；逐词对齐；无静音占位与已识别的额外语音
+    success_criteria: 本版中文旁白、逐段实测与字幕时间轴一致
+    human_approval_default: false
+  - id: compose
+    skill: skills/pipelines/knowledge-daily/compose-director.md
+    produces: renders
+    required_artifacts_in: [board_plan, narration_alignment, asset_manifest]
+    tools_available: [knowledge-build, hyperframes-check, hyperframes-render]
+    review_focus: 参考式逐步图解；浅色横屏；字幕与动作对齐；个人标识常驻；检查与解码证据齐全
+    success_criteria: HTML工程、MP4、参考对标审核；不是仅交HTML或检查报告
+    human_approval_default: true
+  - id: publish
+    skill: skills/pipelines/knowledge-daily/package-director.md
+    produces: publish_package
+    required_artifacts_in: [renders]
+    tools_available: [knowledge-cover]
+    review_focus: 主题、日期、实测时长的统一封面；标题与简介不夸大，来源可追溯
+    success_criteria: 本地封面、文案与来源清单；外部发布须另有授权
+    human_approval_default: false

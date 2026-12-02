@@ -1,0 +1,1112 @@
+{
+  "ok": true,
+  "outputDir": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1",
+  "frames": [
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-01-at-0.3s.png",
+      "time": 0.3,
+      "role": "beat",
+      "label": "sc01 + identity"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-02-at-3.76s.png",
+      "time": 3.76,
+      "role": "beat",
+      "label": "sc01 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-03-at-7.82s.png",
+      "time": 7.82,
+      "role": "beat",
+      "label": "sc02"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-04-at-14.555s.png",
+      "time": 14.555,
+      "role": "beat",
+      "label": "sc02 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-05-at-21.89s.png",
+      "time": 21.89,
+      "role": "beat",
+      "label": "sc03"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-06-at-29.115s.png",
+      "time": 29.115,
+      "role": "beat",
+      "label": "sc03 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-07-at-36.94s.png",
+      "time": 36.94,
+      "role": "beat",
+      "label": "sc04"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-08-at-44.305s.png",
+      "time": 44.305,
+      "role": "beat",
+      "label": "sc04 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-09-at-52.27s.png",
+      "time": 52.27,
+      "role": "beat",
+      "label": "sc05"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-10-at-59.565s.png",
+      "time": 59.565,
+      "role": "beat",
+      "label": "sc05 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-11-at-67.46s.png",
+      "time": 67.46,
+      "role": "beat",
+      "label": "sc06"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-12-at-76.2s.png",
+      "time": 76.2,
+      "role": "beat",
+      "label": "sc06 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-13-at-85.54s.png",
+      "time": 85.54,
+      "role": "beat",
+      "label": "sc07"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-14-at-94.38s.png",
+      "time": 94.38,
+      "role": "beat",
+      "label": "sc07 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-15-at-103.82s.png",
+      "time": 103.82,
+      "role": "beat",
+      "label": "sc08"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-16-at-108.784s.png",
+      "time": 108.784,
+      "role": "beat",
+      "label": "identity mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-17-at-112.6s.png",
+      "time": 112.6,
+      "role": "beat",
+      "label": "sc08 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-18-at-121.98s.png",
+      "time": 121.98,
+      "role": "beat",
+      "label": "sc09"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-19-at-130.44s.png",
+      "time": 130.44,
+      "role": "beat",
+      "label": "sc09 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-20-at-139.5s.png",
+      "time": 139.5,
+      "role": "beat",
+      "label": "sc10"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-21-at-148.54s.png",
+      "time": 148.54,
+      "role": "beat",
+      "label": "sc10 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-22-at-158.18s.png",
+      "time": 158.18,
+      "role": "beat",
+      "label": "sc11"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-23-at-167.21s.png",
+      "time": 167.21,
+      "role": "beat",
+      "label": "sc11 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-24-at-176.84s.png",
+      "time": 176.84,
+      "role": "beat",
+      "label": "sc12"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-25-at-185.635s.png",
+      "time": 185.635,
+      "role": "beat",
+      "label": "sc12 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-26-at-195.03s.png",
+      "time": 195.03,
+      "role": "beat",
+      "label": "sc13"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-27-at-203.375s.png",
+      "time": 203.375,
+      "role": "beat",
+      "label": "sc13 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-28-at-212.32s.png",
+      "time": 212.32,
+      "role": "beat",
+      "label": "sc14"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-29-at-214.794s.png",
+      "time": 214.794,
+      "role": "beat",
+      "label": "sc14 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-1-at-7.32s.png",
+      "time": 7.32,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-2-at-7.42s.png",
+      "time": 7.42,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-3-at-7.52s.png",
+      "time": 7.52,
+      "role": "seam",
+      "label": "cut sc01 -> sc02"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-4-at-7.62s.png",
+      "time": 7.62,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-5-at-7.72s.png",
+      "time": 7.72,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-1-at-21.39s.png",
+      "time": 21.39,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-2-at-21.49s.png",
+      "time": 21.49,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-3-at-21.59s.png",
+      "time": 21.59,
+      "role": "seam",
+      "label": "cut sc02 -> sc03"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-4-at-21.69s.png",
+      "time": 21.69,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-5-at-21.79s.png",
+      "time": 21.79,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-1-at-36.44s.png",
+      "time": 36.44,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-2-at-36.54s.png",
+      "time": 36.54,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-3-at-36.64s.png",
+      "time": 36.64,
+      "role": "seam",
+      "label": "cut sc03 -> sc04"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-4-at-36.74s.png",
+      "time": 36.74,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-5-at-36.84s.png",
+      "time": 36.84,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-1-at-51.77s.png",
+      "time": 51.77,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-2-at-51.87s.png",
+      "time": 51.87,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-3-at-51.97s.png",
+      "time": 51.97,
+      "role": "seam",
+      "label": "cut sc04 -> sc05"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-4-at-52.07s.png",
+      "time": 52.07,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-5-at-52.17s.png",
+      "time": 52.17,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-1-at-66.96s.png",
+      "time": 66.96,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-2-at-67.06s.png",
+      "time": 67.06,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-3-at-67.16s.png",
+      "time": 67.16,
+      "role": "seam",
+      "label": "cut sc05 -> sc06"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-4-at-67.26s.png",
+      "time": 67.26,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-5-at-67.36s.png",
+      "time": 67.36,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-1-at-85.04s.png",
+      "time": 85.04,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-2-at-85.14s.png",
+      "time": 85.14,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-3-at-85.24s.png",
+      "time": 85.24,
+      "role": "seam",
+      "label": "cut sc06 -> sc07"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-4-at-85.34s.png",
+      "time": 85.34,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-5-at-85.44s.png",
+      "time": 85.44,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-1-at-103.32s.png",
+      "time": 103.32,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-2-at-103.42s.png",
+      "time": 103.42,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-3-at-103.52s.png",
+      "time": 103.52,
+      "role": "seam",
+      "label": "cut sc07 -> sc08"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-4-at-103.62s.png",
+      "time": 103.62,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-5-at-103.72s.png",
+      "time": 103.72,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-1-at-121.48s.png",
+      "time": 121.48,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-2-at-121.58s.png",
+      "time": 121.58,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-3-at-121.68s.png",
+      "time": 121.68,
+      "role": "seam",
+      "label": "cut sc08 -> sc09"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-4-at-121.78s.png",
+      "time": 121.78,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-5-at-121.88s.png",
+      "time": 121.88,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-1-at-139s.png",
+      "time": 139,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-2-at-139.1s.png",
+      "time": 139.1,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-3-at-139.2s.png",
+      "time": 139.2,
+      "role": "seam",
+      "label": "cut sc09 -> sc10"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-4-at-139.3s.png",
+      "time": 139.3,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-5-at-139.4s.png",
+      "time": 139.4,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-1-at-157.68s.png",
+      "time": 157.68,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-2-at-157.78s.png",
+      "time": 157.78,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-3-at-157.88s.png",
+      "time": 157.88,
+      "role": "seam",
+      "label": "cut sc10 -> sc11"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-4-at-157.98s.png",
+      "time": 157.98,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-5-at-158.08s.png",
+      "time": 158.08,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-1-at-176.34s.png",
+      "time": 176.34,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-2-at-176.44s.png",
+      "time": 176.44,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-3-at-176.54s.png",
+      "time": 176.54,
+      "role": "seam",
+      "label": "cut sc11 -> sc12"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-4-at-176.64s.png",
+      "time": 176.64,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-5-at-176.74s.png",
+      "time": 176.74,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-1-at-194.53s.png",
+      "time": 194.53,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-2-at-194.63s.png",
+      "time": 194.63,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-3-at-194.73s.png",
+      "time": 194.73,
+      "role": "seam",
+      "label": "cut sc12 -> sc13"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-4-at-194.83s.png",
+      "time": 194.83,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-5-at-194.93s.png",
+      "time": 194.93,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-1-at-211.82s.png",
+      "time": 211.82,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-2-at-211.92s.png",
+      "time": 211.92,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-3-at-212.02s.png",
+      "time": 212.02,
+      "role": "seam",
+      "label": "cut sc13 -> sc14"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-4-at-212.12s.png",
+      "time": 212.12,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-5-at-212.22s.png",
+      "time": 212.22,
+      "role": "seam",
+      "label": "+0.2"
+    }
+  ],
+  "contactSheets": [
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-beats-1.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-beats-2.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-01.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-02.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-03.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-04.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-05.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-06.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-07.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-08.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-09.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-10.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-11.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-12.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-13.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-phone-1.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-phone-2.jpg"
+  ],
+  "review": {
+    "window": [
+      0,
+      217.56666666666666
+    ],
+    "scenes": [
+      {
+        "id": "sc01",
+        "start": 0,
+        "end": 7.52
+      },
+      {
+        "id": "identity",
+        "start": 0,
+        "end": 217.567
+      },
+      {
+        "id": "sc02",
+        "start": 7.52,
+        "end": 21.59
+      },
+      {
+        "id": "sc03",
+        "start": 21.59,
+        "end": 36.64
+      },
+      {
+        "id": "sc04",
+        "start": 36.64,
+        "end": 51.97
+      },
+      {
+        "id": "sc05",
+        "start": 51.97,
+        "end": 67.16
+      },
+      {
+        "id": "sc06",
+        "start": 67.16,
+        "end": 85.24
+      },
+      {
+        "id": "sc07",
+        "start": 85.24,
+        "end": 103.52
+      },
+      {
+        "id": "sc08",
+        "start": 103.52,
+        "end": 121.68
+      },
+      {
+        "id": "sc09",
+        "start": 121.68,
+        "end": 139.2
+      },
+      {
+        "id": "sc10",
+        "start": 139.2,
+        "end": 157.88
+      },
+      {
+        "id": "sc11",
+        "start": 157.88,
+        "end": 176.54
+      },
+      {
+        "id": "sc12",
+        "start": 176.54,
+        "end": 194.73
+      },
+      {
+        "id": "sc13",
+        "start": 194.73,
+        "end": 212.02
+      },
+      {
+        "id": "sc14",
+        "start": 212.02,
+        "end": 217.567
+      }
+    ],
+    "beats": [
+      {
+        "time": 0.3,
+        "label": "sc01 + identity",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-01-at-0.3s.png"
+      },
+      {
+        "time": 3.76,
+        "label": "sc01 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-02-at-3.76s.png"
+      },
+      {
+        "time": 7.82,
+        "label": "sc02",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-03-at-7.82s.png"
+      },
+      {
+        "time": 14.555,
+        "label": "sc02 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-04-at-14.555s.png"
+      },
+      {
+        "time": 21.89,
+        "label": "sc03",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-05-at-21.89s.png"
+      },
+      {
+        "time": 29.115,
+        "label": "sc03 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-06-at-29.115s.png"
+      },
+      {
+        "time": 36.94,
+        "label": "sc04",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-07-at-36.94s.png"
+      },
+      {
+        "time": 44.305,
+        "label": "sc04 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-08-at-44.305s.png"
+      },
+      {
+        "time": 52.27,
+        "label": "sc05",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-09-at-52.27s.png"
+      },
+      {
+        "time": 59.565,
+        "label": "sc05 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-10-at-59.565s.png"
+      },
+      {
+        "time": 67.46,
+        "label": "sc06",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-11-at-67.46s.png"
+      },
+      {
+        "time": 76.2,
+        "label": "sc06 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-12-at-76.2s.png"
+      },
+      {
+        "time": 85.54,
+        "label": "sc07",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-13-at-85.54s.png"
+      },
+      {
+        "time": 94.38,
+        "label": "sc07 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-14-at-94.38s.png"
+      },
+      {
+        "time": 103.82,
+        "label": "sc08",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-15-at-103.82s.png"
+      },
+      {
+        "time": 108.784,
+        "label": "identity mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-16-at-108.784s.png"
+      },
+      {
+        "time": 112.6,
+        "label": "sc08 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-17-at-112.6s.png"
+      },
+      {
+        "time": 121.98,
+        "label": "sc09",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-18-at-121.98s.png"
+      },
+      {
+        "time": 130.44,
+        "label": "sc09 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-19-at-130.44s.png"
+      },
+      {
+        "time": 139.5,
+        "label": "sc10",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-20-at-139.5s.png"
+      },
+      {
+        "time": 148.54,
+        "label": "sc10 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-21-at-148.54s.png"
+      },
+      {
+        "time": 158.18,
+        "label": "sc11",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-22-at-158.18s.png"
+      },
+      {
+        "time": 167.21,
+        "label": "sc11 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-23-at-167.21s.png"
+      },
+      {
+        "time": 176.84,
+        "label": "sc12",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-24-at-176.84s.png"
+      },
+      {
+        "time": 185.635,
+        "label": "sc12 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-25-at-185.635s.png"
+      },
+      {
+        "time": 195.03,
+        "label": "sc13",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-26-at-195.03s.png"
+      },
+      {
+        "time": 203.375,
+        "label": "sc13 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-27-at-203.375s.png"
+      },
+      {
+        "time": 212.32,
+        "label": "sc14",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-28-at-212.32s.png"
+      },
+      {
+        "time": 214.794,
+        "label": "sc14 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/beat-29-at-214.794s.png"
+      }
+    ],
+    "seams": [
+      {
+        "time": 7.52,
+        "from": "sc01",
+        "to": "sc02",
+        "times": [
+          7.32,
+          7.42,
+          7.52,
+          7.62,
+          7.72
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-1-at-7.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-2-at-7.42s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-3-at-7.52s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-4-at-7.62s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-01-5-at-7.72s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-01.jpg"
+      },
+      {
+        "time": 21.59,
+        "from": "sc02",
+        "to": "sc03",
+        "times": [
+          21.39,
+          21.49,
+          21.59,
+          21.69,
+          21.79
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-1-at-21.39s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-2-at-21.49s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-3-at-21.59s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-4-at-21.69s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-02-5-at-21.79s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-02.jpg"
+      },
+      {
+        "time": 36.64,
+        "from": "sc03",
+        "to": "sc04",
+        "times": [
+          36.44,
+          36.54,
+          36.64,
+          36.74,
+          36.84
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-1-at-36.44s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-2-at-36.54s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-3-at-36.64s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-4-at-36.74s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-03-5-at-36.84s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-03.jpg"
+      },
+      {
+        "time": 51.97,
+        "from": "sc04",
+        "to": "sc05",
+        "times": [
+          51.77,
+          51.87,
+          51.97,
+          52.07,
+          52.17
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-1-at-51.77s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-2-at-51.87s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-3-at-51.97s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-4-at-52.07s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-04-5-at-52.17s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-04.jpg"
+      },
+      {
+        "time": 67.16,
+        "from": "sc05",
+        "to": "sc06",
+        "times": [
+          66.96,
+          67.06,
+          67.16,
+          67.26,
+          67.36
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-1-at-66.96s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-2-at-67.06s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-3-at-67.16s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-4-at-67.26s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-05-5-at-67.36s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-05.jpg"
+      },
+      {
+        "time": 85.24,
+        "from": "sc06",
+        "to": "sc07",
+        "times": [
+          85.04,
+          85.14,
+          85.24,
+          85.34,
+          85.44
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-1-at-85.04s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-2-at-85.14s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-3-at-85.24s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-4-at-85.34s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-06-5-at-85.44s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-06.jpg"
+      },
+      {
+        "time": 103.52,
+        "from": "sc07",
+        "to": "sc08",
+        "times": [
+          103.32,
+          103.42,
+          103.52,
+          103.62,
+          103.72
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-1-at-103.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-2-at-103.42s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-3-at-103.52s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-4-at-103.62s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-07-5-at-103.72s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-07.jpg"
+      },
+      {
+        "time": 121.68,
+        "from": "sc08",
+        "to": "sc09",
+        "times": [
+          121.48,
+          121.58,
+          121.68,
+          121.78,
+          121.88
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-1-at-121.48s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-2-at-121.58s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-3-at-121.68s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-4-at-121.78s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-08-5-at-121.88s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-08.jpg"
+      },
+      {
+        "time": 139.2,
+        "from": "sc09",
+        "to": "sc10",
+        "times": [
+          139,
+          139.1,
+          139.2,
+          139.3,
+          139.4
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-1-at-139s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-2-at-139.1s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-3-at-139.2s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-4-at-139.3s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-09-5-at-139.4s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-09.jpg"
+      },
+      {
+        "time": 157.88,
+        "from": "sc10",
+        "to": "sc11",
+        "times": [
+          157.68,
+          157.78,
+          157.88,
+          157.98,
+          158.08
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-1-at-157.68s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-2-at-157.78s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-3-at-157.88s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-4-at-157.98s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-10-5-at-158.08s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-10.jpg"
+      },
+      {
+        "time": 176.54,
+        "from": "sc11",
+        "to": "sc12",
+        "times": [
+          176.34,
+          176.44,
+          176.54,
+          176.64,
+          176.74
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-1-at-176.34s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-2-at-176.44s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-3-at-176.54s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-4-at-176.64s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-11-5-at-176.74s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-11.jpg"
+      },
+      {
+        "time": 194.73,
+        "from": "sc12",
+        "to": "sc13",
+        "times": [
+          194.53,
+          194.63,
+          194.73,
+          194.83,
+          194.93
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-1-at-194.53s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-2-at-194.63s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-3-at-194.73s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-4-at-194.83s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-12-5-at-194.93s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-12.jpg"
+      },
+      {
+        "time": 212.02,
+        "from": "sc13",
+        "to": "sc14",
+        "times": [
+          211.82,
+          211.92,
+          212.02,
+          212.12,
+          212.22
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-1-at-211.82s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-2-at-211.92s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-3-at-212.02s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-4-at-212.12s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/seam-13-5-at-212.22s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-13.jpg"
+      }
+    ],
+    "sheets": {
+      "beats": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-beats-1.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-beats-2.jpg"
+      ],
+      "seams": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-01.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-02.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-03.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-04.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-05.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-06.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-07.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-08.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-09.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-10.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-11.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-12.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-seam-13.jpg"
+      ],
+      "phone": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-phone-1.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/.hyperframes/artifacts/snapshots/2f56f97f-7af9-407a-ba0c-09db63a7e8d1/review-phone-2.jpg"
+      ]
+    },
+    "notes": []
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

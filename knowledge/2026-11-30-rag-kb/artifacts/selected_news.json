@@ -1,0 +1,85 @@
+{
+  "week": "2026-11-30_2026-11-30",
+  "content_type": "knowledge-explainer",
+  "adaptation_note": "沿用现有产物结构以通过下游契约。stories 是同一知识专题的两个教学单元，不是两条新闻、两个独立来源或两个视频。分数是编辑判断，不代表点击率或完播率预测。",
+  "theme": {
+    "headline": "LOOK IT UP, THEN ANSWER",
+    "one_liner": "把文件传给 AI，不等于重新训练模型；在常见知识库问答中，知识库整理资料，RAG 找出依据再辅助回答。",
+    "one_liner_en": "A knowledge base organizes the material; RAG retrieves evidence to help answer a question. Uploading a file is not the same as retraining the model."
+  },
+  "audience": "听过 AI 知识库，但不清楚上传、训练与检索区别的入门观众",
+  "opening_question": "把文件传给 AI，它就真的学会了吗？",
+  "platform_title_draft": "把文件传给 AI，它就学会了？一次看懂 RAG 与知识库",
+  "cover_title": "RAG 与 知识库",
+  "creator_brief": "creator_brief.md",
+  "stories": [
+    {
+      "id": "s1",
+      "role": "lead",
+      "category": "tools",
+      "value_tag": "IMPACT",
+      "candidate_ids": ["c001"],
+      "title": "上传资料，不等于模型重新学会了知识",
+      "title_en": "Uploading a file is not retraining the model",
+      "facts": [
+        "来源第 6–9 行描述的 RAG 在生成回答前检索相关文档片段，并作为提示词上下文；这是本片所讲的外部资料辅助回答流程，不能把它等同于训练模型。",
+        "来源第 488–492 行将知识库解释为有组织、可检索的知识资产，而不仅是文档堆积。"
+      ],
+      "demo": "在明确标记为教学示例的工作台中，围绕“出差报销需要哪些材料？”对照缺少出处与可展开引用的回答；借此引出知识库和 RAG 的区别。",
+      "impact": "帮助观众区分上传、检索与训练，不再仅凭“文件已上传”或回答流畅就认定系统掌握了全部资料。",
+      "scores": {"impact": 22, "novelty": 5, "visual": 18, "interest": 14, "utility": 9, "credibility": 7, "total": 75},
+      "score_basis": {
+        "impact": "涉及个人笔记和企业文档问答的常见使用认知；不是行业新突破，不打满分。",
+        "novelty": "是常青概念，没有新增发布事件，技术新颖性低。",
+        "visual": "来源 visual_potential 支持上传、检索、引用展开的连续演示，但不是实际产品实测。",
+        "interest": "用上传是否等于学会的疑问进入，比先念定义更贴近受众已有行为；属于编辑假设，待真实数据验证。",
+        "utility": "能直接用于辨别一次问答是否提供依据。",
+        "credibility": "可回到指定笔记核对定义，已检查表述边界；只有本地单一笔记来源，不冒充外部官方核验。"
+      },
+      "rationale": "承担本期的点击理由与认知纠偏，不夸大模型能力，也不把所有文件上传功能一概称为 RAG。",
+      "source_path": "<本地Obsidian知识库>/60-Zettel/AI-学习/02 · RAG 与知识库.md"
+    },
+    {
+      "id": "s2",
+      "role": "product",
+      "category": "tools",
+      "value_tag": "PRODUCTIVITY",
+      "candidate_ids": ["c001"],
+      "title": "跟着一个问题，看清资料如何变成带出处的答案",
+      "title_en": "Follow one question from documents to a cited answer",
+      "facts": [
+        "来源第 27–39、100–109、160–168 行分别说明索引、检索和生成三个阶段。",
+        "来源第 170–186 行给出根据资料回答、引用来源和资料不足时说明的提示词示例；这些是约束要求，不是模型必定遵守的保证。",
+        "来源第 111–148 行说明向量检索与关键词检索各有长短，混合检索和重排序可作为优化方式；本期不承诺固定收益或固定延迟。",
+        "来源第 656–708 行涉及知识更新、权限和冲突处理；有知识库并不意味着无需管理有效版本或访问范围。"
+      ],
+      "demo": "同一报销查询贯穿文档展开与分块、搜索、候选片段重排、回答生成、引用回看，再展示缺少依据时的状态；界面和制度内容均明确为教学示意。",
+      "impact": "看完能用三个问题检查回答：有没有对应原文、版本是否有效、没有依据时是否说明。",
+      "scores": {"impact": 23, "novelty": 5, "visual": 20, "interest": 13, "utility": 10, "credibility": 7, "total": 78},
+      "score_basis": {
+        "impact": "把抽象流程落到可检查的问答依据，覆盖个人与企业知识库应用。",
+        "novelty": "演示的是既有通用原理，没有宣称新算法或新产品。",
+        "visual": "各阶段都有明确的输入、操作和结果，适合用户要求的交互感 HTML。",
+        "interest": "同一问题逐步得到可溯源答案，具有过程期待；传播吸引力仍需发布后验证。",
+        "utility": "给出可操作的来源、版本和资料不足三项判断方法。",
+        "credibility": "三阶段及引用要求均可回溯笔记；不以教学界面冒充产品实测，不声称检索后必然正确。"
+      },
+      "rationale": "承担本期的演示证据与收藏价值，与主线共用一个问题，不转成工具推荐或架构巡览。",
+      "source_path": "<本地Obsidian知识库>/60-Zettel/AI-学习/02 · RAG 与知识库.md"
+    }
+  ],
+  "rejected_notable": [],
+  "excluded_angles": [
+    {"angle": "照着笔记从英文全称逐条讲起", "reason": "开场缺少与受众相关的问题，容易变成课程目录。"},
+    {"angle": "盘点全部框架、模型、向量数据库", "reason": "偏离核心承诺，来源中的旧 API 和产品排序也未经当前验证。"},
+    {"angle": "RAG 彻底消除幻觉或天然保护隐私", "reason": "不准确，属于必须排除的夸大表达。"},
+    {"angle": "本期深入比较微调、长上下文和 GraphRAG", "reason": "可后续独立选题；本期只在必要处说明边界，不另开长线。"}
+  ],
+  "review": {
+    "fact_spot_checks": [
+      {"claim": "生成前先检索相关片段并注入上下文", "digest_candidate": "c001", "source_lines": [6, 9], "result": "通过，已回原笔记核对"},
+      {"claim": "知识库包含数据、组织方式和检索能力", "digest_candidate": "c001", "source_lines": [488, 492], "result": "通过，已回原笔记核对"}
+    ],
+    "limitations": ["未做外部联网验证", "尚未产出新口播或新视频", "标题、开场和互动均为创作草案，非传播效果承诺"]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version":1,
+  "mode":"mute-leading-artifact-preserve-timeline",
+  "evidence":"逐段5毫秒RMS区间与ASR检查：多段在约0.115–0.265秒有孤立短音，之后静音，再进入正文。部分早先被裁剪的片段仍残留其末端。不能给所有片段统一剪掉固定时长。",
+  "segments":[
+    {"id":"hook","mute_before_seconds":0.10,"fade_ms":8,"reason":"前0–0.045秒弱独立脉冲，正文强起音在0.135秒；保留35毫秒余量"},
+    {"id":"intro","mute_before_seconds":0,"fade_ms":8,"reason":"此前已裁掉额外短音；当前正文从0.03秒连续开始，只做极短去爆点淡入"},
+    {"id":"s1","mute_before_seconds":0,"fade_ms":8,"reason":"正文从片头连续起音，不静音首字，只做8毫秒边界淡入"},
+    {"id":"s2","mute_before_seconds":0,"fade_ms":8,"reason":"正文从片头连续起音，不静音首字，只做8毫秒边界淡入"},
+    {"id":"s3","mute_before_seconds":0.02,"fade_ms":8,"reason":"清除正文0.05秒起音前的低电平底噪，保留起音前余量"},
+    {"id":"s4","mute_before_seconds":0.42,"fade_ms":8,"reason":"孤立短音0.115–0.265秒，正文起音0.45秒；静音边界放在两者之间"},
+    {"id":"s5","mute_before_seconds":0.34,"fade_ms":8,"reason":"孤立短音0.115–0.245秒，正文起音0.37秒；静音边界保留30毫秒余量"},
+    {"id":"s6","mute_before_seconds":0.335,"fade_ms":8,"reason":"前导短音及微弱尾部约0.115–0.29秒，正文在0.365秒开始"},
+    {"id":"s7","mute_before_seconds":0.09,"fade_ms":8,"reason":"清除正文0.12秒起音前的低电平残音，不碰正文首词"},
+    {"id":"s8","mute_before_seconds":0.405,"fade_ms":8,"reason":"孤立短音约0.115–0.255秒，正文起音0.435秒"},
+    {"id":"s9","mute_before_seconds":0.10,"fade_ms":8,"reason":"前0–0.07秒为旧裁剪后残留短音，正文起音0.135秒"},
+    {"id":"s10","mute_before_seconds":0,"fade_ms":8,"reason":"首词含弱辅音，避免误切，只对样本边界做8毫秒淡入"},
+    {"id":"insight","mute_before_seconds":0.33,"fade_ms":8,"reason":"前0–0.06秒为孤立残音，正文在0.36秒起音"},
+    {"id":"outro","mute_before_seconds":0.03,"fade_ms":8,"reason":"正文0.08秒起音，清理此前低电平声并保留起音余量"}
+  ]
+}

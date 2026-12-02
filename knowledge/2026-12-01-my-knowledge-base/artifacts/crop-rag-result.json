@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/04-my-rag-output.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 8.0,
+    "width": 1920,
+    "height": 820,
+    "fps": 30.0,
+    "vcodec": "h264",
+    "acodec": "aac",
+    "channels": 2
+  },
+  "commands": 1,
+  "wrote": "8.000 s, 1920x820, 30.0 fps, picture and sound",
+  "output_identity": {
+    "size": 297389,
+    "mtime_ns": 1796113894393599398
+  },
+  "lossless": false,
+  "unverified": [
+    "subject_framing"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

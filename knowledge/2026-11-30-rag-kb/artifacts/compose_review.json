@@ -1,0 +1,62 @@
+{
+  "revision": "creator-v2",
+  "status": "awaiting_human",
+  "video": "renders/RAG-知识库.creator-v2.zh.mp4",
+  "cover": "renders/RAG-知识库.creator-v2.cover.png",
+  "html_project": "renders/hf-knowledge-v2/index.html",
+  "preview": "http://localhost:3027/#project/hf-knowledge-v2",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "217.566667",
+      "size": "12066192"
+    }
+  },
+  "video_sha256": "ca626a874a908d8e0e41186a93a22fe5354fd566cb160a67bbec95a8b91fbc07",
+  "checks": {
+    "hyperframes_ok": true,
+    "browser_executed": true,
+    "all_error_and_warning_counts_zero": true,
+    "full_decode_ok": true,
+    "motion_samples": 300,
+    "decoded_frame_reviewed": true
+  },
+  "audio_review": "自动ASR与响度测量完成；没有真人完整听审，音色自然度由用户试听确认。",
+  "loudness_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.0 LUFS\n    Threshold: -25.2 LUFS\n\n  Loudness range:\n    LRA:         1.8 LU\n    Threshold: -35.2 LUFS\n    LRA low:   -16.1 LUFS\n    LRA high:  -14.2 LUFS\n\n  True peak:\n    Peak:       -4.2 dBFS\n[out#0/null @ 0x9e50183c0] video:0KiB audio:40794KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:03:37.56 bitrate=N/A speed= 255x elapsed=0:00:00.85    \n",
+  "fact_spot_checks": [
+    {
+      "claim": "RAG先检索后辅助生成",
+      "source_lines": [
+        6,
+        9
+      ],
+      "result": "与指定笔记吻合"
+    },
+    {
+      "claim": "知识库是有组织且可检索的知识资产",
+      "source_lines": [
+        488,
+        492
+      ],
+      "result": "与指定笔记吻合"
+    }
+  ],
+  "external_publication": false
+}

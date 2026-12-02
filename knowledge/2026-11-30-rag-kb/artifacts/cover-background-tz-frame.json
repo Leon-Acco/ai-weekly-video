@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "outputDir": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/45cfc79c-33cf-4e4c-8a51-7d552efa07d1",
+  "frames": [
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/45cfc79c-33cf-4e4c-8a51-7d552efa07d1/frame-00-at-0s.png",
+      "time": 0
+    }
+  ],
+  "contactSheets": [
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/45cfc79c-33cf-4e4c-8a51-7d552efa07d1/contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

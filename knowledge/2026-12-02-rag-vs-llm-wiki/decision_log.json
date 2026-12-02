@@ -1,0 +1,48 @@
+[
+  {
+    "time": "2026-12-02T11:48:07.360146+08:00",
+    "category": "composition",
+    "subject": "rag-dead-v1-delivery",
+    "decision": "用户指定原创笔记《RAG 已死？》为本期源；四层结构（疑问→两场考试→标题真相→选择与组合）106.6秒板书成片；诚实呈现Karpathy原文说RAG有效，已死是夸张；选型表与误会详述留给笔记。",
+    "reason": "笔记自带比喻与来源，适合板书概念讲解；review_state未核实故不作外部保证；连续执行授权至本地验片。",
+    "alternatives": [
+      "展开8行选型表会超时长且是笔记强项",
+      "宣称已外部核验不实",
+      "沿用上一期脚注口径已被发现并修正"
+    ]
+  },
+  {
+    "time": "2026-12-02T14:06:46.681213+08:00",
+    "category": "visual-upgrade",
+    "subject": "canvas-board-engine",
+    "decision": "应用户“更专业、canvas格式、复合化展示”要求，板书渲染器升级canvas引擎：seeded确定性paintBoard按帧绘制纸面纹理、手绘双笔道方框、弧线墨线箭头、标题下划线与标记笔高亮，与HTML精排版文字复合；本期以v2-canvas交付。",
+    "reason": "HyperFrames canvas由GSAP tween onUpdate驱动保证寻帧确定性；默认svg模式保留，旧项目与测试不受影响。",
+    "alternatives": [
+      "继续纯SVG平面卡片区隔不足",
+      "p5/Three.js对知识板书过重",
+      "引入第三方手绘素材库有版权与风格风险"
+    ]
+  },
+  {
+    "time": "2026-12-02T14:11:13.268315+08:00",
+    "category": "composition",
+    "subject": "rag-dead-v2-canvas-delivery",
+    "decision": "v2-canvas完成并修复数据包流动动画缺失（painter补packet绘制）；106.6秒canvas手绘板书成片交本地验片。",
+    "reason": "canvas模式travel动作此前被painter忽略，属功能回归；快照核查发现后补齐并重新渲染。",
+    "alternatives": [
+      "缺失流动动画会削弱复合感",
+      "不改painter而退回SVG违背本次升级目标"
+    ]
+  },
+  {
+    "time": "2026-12-02T15:04:43.529836+08:00",
+    "category": "publication-packaging",
+    "subject": "platform-topic-rag-vs-llm-wiki",
+    "decision": "按平台流量建议（12月4日前带话题#聊聊你更想让AI查什么文档投稿）改写本期标题与描述：标题点题文档选择，描述把 RAG/LLM Wiki 映射为工作文档与个人笔记两种查文档能力并给出使用场景与个人用法，话题标签首位。不代用户投稿。",
+    "reason": "视频结论查书能力+长期笔记能力正是该话题的答案；标题保留 RAG 已死钩子兼顾点击与话题相关性。",
+    "alternatives": [
+      "保留纯知识型文案与活动话题不匹配",
+      "夸大RAG已死结论违背来源边界"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "stage": "compose",
+  "status": "completed",
+  "updated_at": "2026-12-01T03:36:04+00:00",
+  "human_approved": true,
+  "artifacts": [
+    "board-compose-review.json",
+    "audio-cleanup-report.json",
+    "encoded-onset-verification.json",
+    "cover_metadata.json",
+    "renders/AI-Knowledge.zh.mp4",
+    "renders/AI-Knowledge.cover.png",
+    "renders/hf-knowledge-board/index.html"
+  ],
+  "partial_progress": {
+    "revision": "clean-head-handdrawn-background-tz",
+    "cover_intro_seconds": 2,
+    "timezone": "Asia/Shanghai",
+    "date": "2026-12-01",
+    "duration": 219.566667
+  },
+  "notes": "用户本轮全部反馈已实现：逐段清理源WAV额外前导短音并加短淡入，不改片段长度和正文位置；右下角为上传手绘图，不带AI生成；首帧2秒正式封面，居中RAG和知识库，有主题背景，东八区今天2026-12-01，实测总时长03:40。17项回归、完整浏览器检查与解码通过，已查看实际首帧；未做人耳完整听审，不对外发布。 | approved_by: user",
+  "error": null
+}

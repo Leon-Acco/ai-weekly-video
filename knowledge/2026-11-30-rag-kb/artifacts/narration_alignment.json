@@ -1,0 +1,823 @@
+{
+  "revision": "creator-v2",
+  "method": "Whisper词时间戳+字符匹配；缺字区间插值",
+  "gap_seconds": 0.4,
+  "audio_seconds": 217.54,
+  "duration": 217.56666666666666,
+  "segments": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 7.12,
+      "cues": [
+        {
+          "text": "把文件传给 AI，它就学会了？",
+          "highlight": [
+            "学会了"
+          ],
+          "local_start": 0,
+          "start": 0.0,
+          "duration": 2.1
+        },
+        {
+          "text": "不一定。",
+          "highlight": [],
+          "local_start": 2.1,
+          "start": 2.1,
+          "duration": 0.4
+        },
+        {
+          "text": "很多知识库问答，\n不是在重新训练模型，",
+          "highlight": [
+            "重新训练"
+          ],
+          "local_start": 2.5,
+          "start": 2.5,
+          "duration": 2.46
+        },
+        {
+          "text": "而是在回答前，先去查资料。",
+          "highlight": [
+            "先去查资料"
+          ],
+          "local_start": 4.96,
+          "start": 4.96,
+          "duration": 2.16
+        }
+      ],
+      "asr": "把文件传给AI，他就学会了。不一定很多知识库问答不是在重新训练模型而是在回答前先去查资料。",
+      "match_ratio": 0.9762
+    },
+    {
+      "id": "intro",
+      "start": 7.52,
+      "duration": 13.67,
+      "cues": [
+        {
+          "text": "拿一份示例报销制度来说。",
+          "highlight": [
+            "示例"
+          ],
+          "local_start": 0,
+          "start": 7.52,
+          "duration": 1.76
+        },
+        {
+          "text": "你问：出差要交什么材料？",
+          "highlight": [],
+          "local_start": 1.76,
+          "start": 9.28,
+          "duration": 2.03
+        },
+        {
+          "text": "它列出交通凭证、\n住宿发票和审批记录。",
+          "highlight": [],
+          "local_start": 3.79,
+          "start": 11.31,
+          "duration": 2.97
+        },
+        {
+          "text": "先别急着信，\n点开下面这条引用。",
+          "highlight": [
+            "引用"
+          ],
+          "local_start": 6.76,
+          "start": 14.28,
+          "duration": 2.36
+        },
+        {
+          "text": "能不能找到\n支持这个答案的原文？",
+          "highlight": [
+            "支持",
+            "原文"
+          ],
+          "local_start": 9.12,
+          "start": 16.64,
+          "duration": 2.24
+        },
+        {
+          "text": "这比它说得像不像专家，\n更值得看。",
+          "highlight": [],
+          "local_start": 11.36,
+          "start": 18.88,
+          "duration": 2.31
+        }
+      ],
+      "asr": "拿一份势力报销制度来说,你问出差要交什么材料?他列出交通评证、注诉发票和审批记录,先别急着信,点开下面这条引用。能不能找到支持这个答案的原文?这比他说的像不像专家更值得看。",
+      "match_ratio": 0.8974
+    },
+    {
+      "id": "s1",
+      "start": 21.59,
+      "duration": 14.65,
+      "cues": [
+        {
+          "text": "先把过程倒回去。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 21.59,
+          "duration": 1.3
+        },
+        {
+          "text": "这份制度，和其他文档\n一起放在哪里？知识库。",
+          "highlight": [
+            "知识库"
+          ],
+          "local_start": 1.3,
+          "start": 22.89,
+          "duration": 3.12
+        },
+        {
+          "text": "你可以把它想成\n一个整理好的资料室。",
+          "highlight": [],
+          "local_start": 4.42,
+          "start": 26.01,
+          "duration": 2.34
+        },
+        {
+          "text": "但不是建个文件夹，\n把文件一股脑丢进去就完事。",
+          "highlight": [],
+          "local_start": 6.76,
+          "start": 28.35,
+          "duration": 3.58
+        },
+        {
+          "text": "哪些是有效版本，\n内容怎么组织，",
+          "highlight": [
+            "有效版本"
+          ],
+          "local_start": 10.34,
+          "start": 31.93,
+          "duration": 2.58
+        },
+        {
+          "text": "原文从哪来，都得有交代。",
+          "highlight": [
+            "原文"
+          ],
+          "local_start": 12.92,
+          "start": 34.51,
+          "duration": 1.73
+        }
+      ],
+      "asr": "先把过程倒回去,这份制度和其他文档一起放在哪里,知识库。你可以把它想成一个整理好的资料室,但不是建个文件家,把文件一股脑丢进去就完事。哪些是有效版本,内容怎么组织,原文从哪来都得有交代。",
+      "match_ratio": 0.9881
+    },
+    {
+      "id": "s2",
+      "start": 36.64,
+      "duration": 14.93,
+      "cues": [
+        {
+          "text": "接下来，让资料变得好找。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 36.64,
+          "duration": 1.64
+        },
+        {
+          "text": "先把文档里的文字读出来，",
+          "highlight": [],
+          "local_start": 1.64,
+          "start": 38.28,
+          "duration": 1.82
+        },
+        {
+          "text": "清掉重复的页眉、广告和乱码，\n再按内容切成小段。",
+          "highlight": [
+            "切成小段"
+          ],
+          "local_start": 3.46,
+          "start": 40.1,
+          "duration": 3.56
+        },
+        {
+          "text": "比如，报销材料是一段，\n审批流程是另一段。",
+          "highlight": [],
+          "local_start": 7.02,
+          "start": 43.66,
+          "duration": 3.22
+        },
+        {
+          "text": "段落太大，\n容易带回无关内容；",
+          "highlight": [],
+          "local_start": 10.24,
+          "start": 46.88,
+          "duration": 2.12
+        },
+        {
+          "text": "太小，又可能把\n一句完整的规定切断。",
+          "highlight": [],
+          "local_start": 12.36,
+          "start": 49.0,
+          "duration": 2.57
+        }
+      ],
+      "asr": "接下来让资料变得好找,先把文档里的文字读出来,清掉重复的叶媒、广告和乱码再按内容切成小段。比如,报销材料是一段,审批流程是另一段。段落太大,容易带回无关内容,太小又可能把一句完整的规定切断。",
+      "match_ratio": 0.9765
+    },
+    {
+      "id": "s3",
+      "start": 51.97,
+      "duration": 14.79,
+      "cues": [
+        {
+          "text": "每个片段还要带着自己的出处，\n别切完就找不到家。",
+          "highlight": [
+            "出处"
+          ],
+          "local_start": 0,
+          "start": 51.97,
+          "duration": 3.38
+        },
+        {
+          "text": "常见做法，还会把它转成\n一组表示语义的数字，",
+          "highlight": [
+            "语义"
+          ],
+          "local_start": 3.38,
+          "start": 55.35,
+          "duration": 3.18
+        },
+        {
+          "text": "这叫向量化，\n也叫 Embedding。",
+          "highlight": [
+            "向量化"
+          ],
+          "local_start": 6.56,
+          "start": 58.53,
+          "duration": 1.9
+        },
+        {
+          "text": "你不用记公式，\n记住用途就行：",
+          "highlight": [],
+          "local_start": 8.46,
+          "start": 60.43,
+          "duration": 2.14
+        },
+        {
+          "text": "让系统不只按字面找，\n还能按意思，",
+          "highlight": [
+            "按意思"
+          ],
+          "local_start": 10.6,
+          "start": 62.57,
+          "duration": 2.56
+        },
+        {
+          "text": "找出可能相关的内容。",
+          "highlight": [],
+          "local_start": 13.16,
+          "start": 65.13,
+          "duration": 1.63
+        }
+      ],
+      "asr": "每个片段还要带着自己的处处,别切完就找不到家。常见做法还会把它转成一组表示语意的数字,这叫象量化也叫Embedding。你不用计工式,记住用途就行。让系统不治安自面找还能按意思,找出可能相关的内容。",
+      "match_ratio": 0.9121
+    },
+    {
+      "id": "s4",
+      "start": 67.16,
+      "duration": 17.68,
+      "cues": [
+        {
+          "text": "这时，你输入问题：\n出差报销需要哪些材料？",
+          "highlight": [],
+          "local_start": 0,
+          "start": 67.16,
+          "duration": 3.48
+        },
+        {
+          "text": "系统也把问题\n转成相应的语义表示，",
+          "highlight": [
+            "语义表示"
+          ],
+          "local_start": 3.48,
+          "start": 70.64,
+          "duration": 2.26
+        },
+        {
+          "text": "去找相关片段。",
+          "highlight": [],
+          "local_start": 5.74,
+          "start": 72.9,
+          "duration": 1.24
+        },
+        {
+          "text": "所以你说报销要交什么，\n文档写需要提交哪些凭证，",
+          "highlight": [],
+          "local_start": 6.98,
+          "start": 74.14,
+          "duration": 3.82
+        },
+        {
+          "text": "字不完全一样，\n也有机会匹配上。",
+          "highlight": [],
+          "local_start": 10.8,
+          "start": 77.96,
+          "duration": 2.48
+        },
+        {
+          "text": "这一步，叫检索。",
+          "highlight": [
+            "检索"
+          ],
+          "local_start": 13.28,
+          "start": 80.44,
+          "duration": 1.14
+        },
+        {
+          "text": "找到的不是整间资料室，\n而是和问题相关的几段。",
+          "highlight": [],
+          "local_start": 14.42,
+          "start": 81.58,
+          "duration": 3.26
+        }
+      ],
+      "asr": "这时你输入问题,出差报销需要哪些材料,系统也把问题转成相应的语异表示去找相关片段。所以你说报销要教什么,文档写需要提交哪些评证,字不完全一样,也有机会匹配上。这一步叫检索,找到的不是整件资料事而是和问题相关的极端。",
+      "match_ratio": 0.9286
+    },
+    {
+      "id": "s5",
+      "start": 85.24,
+      "duration": 17.88,
+      "cues": [
+        {
+          "text": "但按意思找，\n不一定擅长精确编号。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 85.24,
+          "duration": 2.78
+        },
+        {
+          "text": "遇到制度编号、产品型号，\n也可以结合关键词检索。",
+          "highlight": [
+            "关键词检索"
+          ],
+          "local_start": 2.78,
+          "start": 88.02,
+          "duration": 3.56
+        },
+        {
+          "text": "需要时，再用重排序，",
+          "highlight": [
+            "重排序"
+          ],
+          "local_start": 6.34,
+          "start": 91.58,
+          "duration": 1.5
+        },
+        {
+          "text": "把更能回答问题的片段往前放。",
+          "highlight": [],
+          "local_start": 7.84,
+          "start": 93.08,
+          "duration": 2.16
+        },
+        {
+          "text": "你可以理解成\n先圈出候选，再仔细核对。",
+          "highlight": [],
+          "local_start": 10.0,
+          "start": 95.24,
+          "duration": 3.02
+        },
+        {
+          "text": "用不用这些步骤，\n要拿实际问题测试，",
+          "highlight": [
+            "实际问题"
+          ],
+          "local_start": 13.02,
+          "start": 98.26,
+          "duration": 2.58
+        },
+        {
+          "text": "不是功能开得越多，\n答案就越准。",
+          "highlight": [],
+          "local_start": 15.6,
+          "start": 100.84,
+          "duration": 2.28
+        }
+      ],
+      "asr": "但按意思找,不一定擅长精确编号。遇到制度编号、产品型号也可以结合关键词检索,需要时再用重排序,把更能回答问题的片段往前放。你可以理解成先圈出后选,再仔细核对。用不用这些步骤,要拿实际问题测试,不是功能开的越多,答案就越准。",
+      "match_ratio": 0.9798
+    },
+    {
+      "id": "s6",
+      "start": 103.52,
+      "duration": 17.76,
+      "cues": [
+        {
+          "text": "找到资料，\n才轮到大模型写答案。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 103.52,
+          "duration": 2.42
+        },
+        {
+          "text": "系统把你的问题、\n找回来的片段，一起交给它，",
+          "highlight": [],
+          "local_start": 2.42,
+          "start": 105.94,
+          "duration": 2.94
+        },
+        {
+          "text": "再加上要求：\n根据资料回答，标出来源；",
+          "highlight": [
+            "来源"
+          ],
+          "local_start": 5.36,
+          "start": 108.88,
+          "duration": 2.7
+        },
+        {
+          "text": "资料没写的，\n就说明没找到。",
+          "highlight": [],
+          "local_start": 8.06,
+          "start": 111.58,
+          "duration": 2.02
+        },
+        {
+          "text": "这个先检索、\n再辅助生成的过程，",
+          "highlight": [],
+          "local_start": 10.08,
+          "start": 113.6,
+          "duration": 2.5
+        },
+        {
+          "text": "就是 RAG，检索增强生成。",
+          "highlight": [
+            "RAG"
+          ],
+          "local_start": 12.58,
+          "start": 116.1,
+          "duration": 2.28
+        },
+        {
+          "text": "它不是单独一个数据库，\n也不是一个模型名字。",
+          "highlight": [],
+          "local_start": 14.86,
+          "start": 118.38,
+          "duration": 2.9
+        }
+      ],
+      "asr": "找到资料才轮到大模型写答案系统把你的问题找回来的片段一起交给它再加上要求 根据资料回答标出来源资料没写的就说明没找到这个先检索在辅助生成的过程就是RAG检索增强生成它不是单独一个数据库也不是一个模型名字",
+      "match_ratio": 0.99
+    },
+    {
+      "id": "s7",
+      "start": 121.68,
+      "duration": 17.12,
+      "cues": [
+        {
+          "text": "现在回到开头那条回答。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 121.68,
+          "duration": 1.68
+        },
+        {
+          "text": "需要交通凭证、住宿发票\n和出差审批记录。",
+          "highlight": [],
+          "local_start": 1.68,
+          "start": 123.36,
+          "duration": 3.26
+        },
+        {
+          "text": "点开引用，对应的是\n示例制度里的报销材料这一节。",
+          "highlight": [
+            "引用"
+          ],
+          "local_start": 4.94,
+          "start": 126.62,
+          "duration": 3.26
+        },
+        {
+          "text": "好，这句话有依据了。",
+          "highlight": [
+            "依据"
+          ],
+          "local_start": 8.2,
+          "start": 129.88,
+          "duration": 1.3
+        },
+        {
+          "text": "但注意，有个引用标记还不够，",
+          "highlight": [],
+          "local_start": 9.5,
+          "start": 131.18,
+          "duration": 2.16
+        },
+        {
+          "text": "你得看原文\n是不是真的支持结论。",
+          "highlight": [
+            "支持结论"
+          ],
+          "local_start": 11.66,
+          "start": 133.34,
+          "duration": 2.58
+        },
+        {
+          "text": "链接能打开，和答案说得对，\n是两回事。",
+          "highlight": [],
+          "local_start": 14.24,
+          "start": 135.92,
+          "duration": 2.88
+        }
+      ],
+      "asr": "现在回到开头那条回答,需要交通评证、住宿发票和出差审批记录,点开引用对应的是势力制度里的报销材料这一节。好,这句话有依据了,但注意,有个引用标记还不够,你得看原文是不是真的支持结论。链接能打开和答案说得对是两回事。",
+      "match_ratio": 0.9691
+    },
+    {
+      "id": "s8",
+      "start": 139.2,
+      "duration": 18.28,
+      "cues": [
+        {
+          "text": "再追问一句：\n住宿一天最多能报多少？",
+          "highlight": [],
+          "local_start": 0,
+          "start": 139.2,
+          "duration": 3.02
+        },
+        {
+          "text": "这份示例资料没写。",
+          "highlight": [],
+          "local_start": 3.02,
+          "start": 142.22,
+          "duration": 1.52
+        },
+        {
+          "text": "那合理的表现，就应该是：\n当前资料没有提供这个上限。",
+          "highlight": [
+            "没有提供"
+          ],
+          "local_start": 4.54,
+          "start": 143.74,
+          "duration": 3.44
+        },
+        {
+          "text": "而不是从别处猜个数字，\n冒充你公司的规定。",
+          "highlight": [],
+          "local_start": 7.98,
+          "start": 147.18,
+          "duration": 2.98
+        },
+        {
+          "text": "检索增强能降低乱答的风险，\n但不是关掉幻觉的开关。",
+          "highlight": [
+            "不是",
+            "开关"
+          ],
+          "local_start": 10.96,
+          "start": 150.16,
+          "duration": 4.04
+        },
+        {
+          "text": "这些要求，仍然要靠测试\n检查有没有做到。",
+          "highlight": [
+            "测试"
+          ],
+          "local_start": 15.0,
+          "start": 154.2,
+          "duration": 3.28
+        }
+      ],
+      "asr": "再追问一句 注诉一天最多能报多少这份视力资料没写那合理的表现就应该是当前资料没有提供这个上限而不是从别处拆个数字冒充你公司的规定检索增强能降低乱达的风险但不是关掉幻觉的开关这些要求仍然要靠测试检查有没有做到",
+      "match_ratio": 0.9412
+    },
+    {
+      "id": "s9",
+      "start": 157.88,
+      "duration": 18.26,
+      "cues": [
+        {
+          "text": "还有一个容易忽略的坑：\n资料找对了，版本却旧了。",
+          "highlight": [
+            "版本却旧了"
+          ],
+          "local_start": 0,
+          "start": 157.88,
+          "duration": 3.56
+        },
+        {
+          "text": "制度已经更新，\n检索还在翻旧文件，",
+          "highlight": [],
+          "local_start": 3.56,
+          "start": 161.44,
+          "duration": 2.66
+        },
+        {
+          "text": "回答照样可能出错。",
+          "highlight": [],
+          "local_start": 6.22,
+          "start": 164.1,
+          "duration": 1.42
+        },
+        {
+          "text": "所以知识库不是一次上传\n就大功告成。",
+          "highlight": [],
+          "local_start": 7.64,
+          "start": 165.52,
+          "duration": 2.74
+        },
+        {
+          "text": "谁维护、什么时候更新、\n旧版怎么处理，都得管。",
+          "highlight": [
+            "更新"
+          ],
+          "local_start": 10.38,
+          "start": 168.26,
+          "duration": 2.94
+        },
+        {
+          "text": "先建索引、再检索、最后生成，",
+          "highlight": [
+            "索引",
+            "生成"
+          ],
+          "local_start": 13.32,
+          "start": 171.2,
+          "duration": 2.22
+        },
+        {
+          "text": "这三个环节，\n哪一步都不能只图省事。",
+          "highlight": [],
+          "local_start": 15.54,
+          "start": 173.42,
+          "duration": 2.72
+        }
+      ],
+      "asr": "还有一个容易忽略的坑,资料找对了,版本缺旧了,制度已经更新,检索还在翻旧文件,回答照样可能出错,所以知识库不是一次上传就大功告成,谁维护什么时候更新,旧版怎么处理都得管。先见所引,再检索,最后生成。这三个环节,哪一步都不能指图省市。",
+      "match_ratio": 0.951
+    },
+    {
+      "id": "s10",
+      "start": 176.54,
+      "duration": 17.79,
+      "cues": [
+        {
+          "text": "如果放的是公司资料，\n还得多问一句：谁有权看？",
+          "highlight": [
+            "谁有权看"
+          ],
+          "local_start": 0,
+          "start": 176.54,
+          "duration": 3.22
+        },
+        {
+          "text": "检索不能把无权访问的内容\n拿给模型，",
+          "highlight": [],
+          "local_start": 3.22,
+          "start": 179.76,
+          "duration": 2.64
+        },
+        {
+          "text": "更不能以为文件存在本地，\n片段就不会传出去。",
+          "highlight": [],
+          "local_start": 5.86,
+          "start": 182.4,
+          "duration": 3.6
+        },
+        {
+          "text": "用外部模型时，\n到底发送哪些内容，",
+          "highlight": [
+            "发送哪些内容"
+          ],
+          "local_start": 9.46,
+          "start": 186.0,
+          "duration": 2.4
+        },
+        {
+          "text": "有没有脱敏，都得确认。",
+          "highlight": [],
+          "local_start": 11.86,
+          "start": 188.4,
+          "duration": 1.6
+        },
+        {
+          "text": "RAG 负责连接知识，",
+          "highlight": [],
+          "local_start": 13.46,
+          "start": 190.0,
+          "duration": 1.64
+        },
+        {
+          "text": "不会自动替你把权限\n和隐私问题解决掉。",
+          "highlight": [
+            "权限",
+            "隐私"
+          ],
+          "local_start": 15.1,
+          "start": 191.64,
+          "duration": 2.69
+        }
+      ],
+      "asr": "如果放的是公司资料,还得多问一句,谁有权看?检索不能把无权访问的内容拿给模型,更不能以为文件存在本地,片段就不会传出去,用外部模型时到底发送哪些内容,有没有脱敏都得确认。RAG负责连接知识,不会自动替你把权限和隐私问题解决掉。",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "insight",
+      "start": 194.73,
+      "duration": 16.89,
+      "cues": [
+        {
+          "text": "所以，看一个知识库助手\n靠不靠谱，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 194.73,
+          "duration": 2.34
+        },
+        {
+          "text": "别只看它回答得多顺。",
+          "highlight": [],
+          "local_start": 2.34,
+          "start": 197.07,
+          "duration": 1.5
+        },
+        {
+          "text": "点开出处，核对版本，",
+          "highlight": [
+            "出处",
+            "版本"
+          ],
+          "local_start": 3.84,
+          "start": 198.57,
+          "duration": 1.62
+        },
+        {
+          "text": "再试一个资料里没有的问题。",
+          "highlight": [],
+          "local_start": 5.46,
+          "start": 200.19,
+          "duration": 1.56
+        },
+        {
+          "text": "知识库负责把资料整理好，",
+          "highlight": [
+            "知识库"
+          ],
+          "local_start": 7.02,
+          "start": 201.75,
+          "duration": 1.94
+        },
+        {
+          "text": "RAG 负责找出依据再回答。",
+          "highlight": [
+            "RAG"
+          ],
+          "local_start": 8.96,
+          "start": 203.69,
+          "duration": 2.2
+        },
+        {
+          "text": "它更像开卷考试，\n不是把书重新背进脑子；",
+          "highlight": [
+            "开卷考试"
+          ],
+          "local_start": 11.16,
+          "start": 205.89,
+          "duration": 3.2
+        },
+        {
+          "text": "能翻到书，\n也不代表每次都会答对。",
+          "highlight": [],
+          "local_start": 14.36,
+          "start": 209.09,
+          "duration": 2.53
+        }
+      ],
+      "asr": "所以看一个知识库助手靠不靠谱别只看他回答的多顺点开出处核对版本再试一个资料里没有的问题知识库负责把资料整理好RAG负责找出依据再回答他更向开卷考试不是把书重新背进脑子能翻到书也不代表每次都会答对",
+      "match_ratio": 0.9588
+    },
+    {
+      "id": "outro",
+      "start": 212.02,
+      "duration": 5.52,
+      "cues": [
+        {
+          "text": "你更想让 AI 查工作文档，\n还是自己的笔记？",
+          "highlight": [],
+          "local_start": 0,
+          "start": 212.02,
+          "duration": 2.92
+        },
+        {
+          "text": "评论区说说。",
+          "highlight": [],
+          "local_start": 2.92,
+          "start": 214.94,
+          "duration": 0.78
+        },
+        {
+          "text": "每天一个问题，\n把 AI 讲明白。",
+          "highlight": [],
+          "local_start": 3.7,
+          "start": 215.72,
+          "duration": 1.82
+        }
+      ],
+      "asr": "你更想让AI查工作文档,还是自己的笔记?评论区说说,每天一个问题,把AI讲明白。",
+      "match_ratio": 1.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "script",
+  "status": "completed",
+  "updated_at": "2026-12-01T10:16:34+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "script.zh.json"
+  ],
+  "partial_progress": null,
+  "notes": "v2四段式8段讲稿（成果→怎么建→能力与问题→必要性），623字逐字字幕校验通过；数字仅用录屏可见的498笔记，不虚构年限成果。",
+  "error": null
+}

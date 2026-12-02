@@ -1,0 +1,12 @@
+{
+  "stage": "script",
+  "status": "completed",
+  "updated_at": "2026-12-02T03:28:57+00:00",
+  "human_approved": null,
+  "artifacts": [
+    "script.zh.json"
+  ],
+  "partial_progress": null,
+  "notes": "v1讲稿8段逐字字幕校验通过；数字与术语全部来自用户笔记；比喻层结论未作外部核验保证。",
+  "error": null
+}

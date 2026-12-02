@@ -97,7 +97,7 @@ def qc_trim(wav_path: Path, target_text: str, language: str = "zh") -> dict:
         if tgt4 in acc:
             pos = acc.index(tgt4)          # 目标正文首字符的偏移
             cum = 0
-            cut_j = i
+            cut_j = 0 if pos == 0 else i
             for j, w2 in enumerate(words):
                 if cum >= pos and pos > 0:  # 该词起点 ≥ 泄漏结束 → 从此词裁
                     cut_j = j
@@ -207,44 +207,35 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
     # 时长回写
     timing = {}
     for seg in segments:
-        timing[seg["id"]] = round(probe_duration(seg_dir / f"{seg['id']}.wav"), 2)
+        timing[seg["id"]] = round(probe_duration(seg_dir / f"{seg['id']}.wav"), 6)
     script["timing"] = timing
     # audio_dir = ep/assets/audio → ep 目录
     script_path = audio_dir.parent.parent / "artifacts" / f"script.{lang}.json"
     script_path.write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 拼接清单：段间 gap，末段后不加
-    lst = seg_dir / "concat.txt"
-    lines = []
-    for i, seg in enumerate(segments):
-        lines.append(f"file '{seg['id']}.wav'")
-        if i < len(segments) - 1:
-            lines.append("file 'gap.wav'")
-    lst.write_text("\n".join(lines), encoding="utf-8")
-
-    gap_wav = seg_dir / "gap.wav"
-    first_wav = seg_dir / f"{segments[0]['id']}.wav"
-    sr_probe = subprocess.run(
-        ["ffprobe", "-v", "error", "-select_streams", "a:0",
-         "-show_entries", "stream=sample_rate", "-of", "csv=p=0",
-         str(first_wav)], capture_output=True, text=True, check=True)
-    silence_wav(gap_wav, gap, int(sr_probe.stdout.strip()))
-
-    mp3 = audio_dir / f"narration.{lang}.mp3"
-    # 响度标准化（EBU R128）：声音洪亮、全片电平一致
-    ln = vcfg.get("loudnorm", True)
-    loud_filter = (f"loudnorm=I={vcfg.get('loudnorm_I', -13)}:TP=-1.5:LRA=11"
-                   if ln else "anull")
-    # 两步编码：concat → WAV → libmp3lame（绕开原生 AAC psymodel 断言崩溃）
+    # 在 PCM 样本层拼接，避免 concat demuxer 的时间基导致段间漂移。
+    import numpy as np
+    import soundfile as sf
+    parts = []
+    sample_rate = None
+    channels = None
+    for index, seg in enumerate(segments):
+        samples, rate = sf.read(seg_dir / f"{seg['id']}.wav", dtype="float32", always_2d=True)
+        if sample_rate is None:
+            sample_rate, channels = rate, samples.shape[1]
+        if rate != sample_rate or samples.shape[1] != channels:
+            raise ValueError("配音片段的采样率和声道数必须一致")
+        if index:
+            parts.append(np.zeros((round(gap * sample_rate), channels), dtype=np.float32))
+        parts.append(samples)
     wav_mid = audio_dir / f"narration.{lang}.raw.wav"
-    subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-         "-i", str(lst), "-af", loud_filter, "-ar", "44100", "-ac", "2",
-         "-c:a", "pcm_s16le", str(wav_mid)],
-        check=True, cwd=seg_dir,
-    )
+    sf.write(wav_mid, np.concatenate(parts), sample_rate, subtype="PCM_16")
+    mp3 = audio_dir / f"narration.{lang}.mp3"
+    loud_filter = (f"loudnorm=I={vcfg.get('loudnorm_I', -13)}:TP=-1.5:LRA=11"
+                   if vcfg.get("loudnorm", True) else "anull")
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_mid),
+         "-af", loud_filter, "-ar", "44100", "-ac", "2",
          "-c:a", "libmp3lame", "-q:a", "2", str(mp3)],
         check=True,
     )
@@ -254,15 +245,22 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
     return timing, fallback
 
 
-def run_tts(ep_dir: Path, force: bool = False) -> dict:
-    """主入口：zh/en 两套 script → 双轨配音。模型只加载一次。"""
+def run_tts(ep_dir: Path, force: bool = False, langs: list[str] | None = None) -> dict:
+    """为指定语言合成配音；知识项目默认中文，旧项目保持双语，模型只加载一次。"""
+    if langs is None:
+        project_path = ep_dir / "project.json"
+        project = json.loads(project_path.read_text(encoding="utf-8")) if project_path.exists() else {}
+        langs = ["zh"] if project.get("pipeline") == "knowledge-daily" else ["zh", "en"]
+    if not langs or any(lang not in ("zh", "en") for lang in langs):
+        raise ValueError("配音语言只支持 zh、en")
+    langs = list(dict.fromkeys(langs))
     cfg = _load_cfg()
     voice_cfgs = cfg["voice"]   # {zh: {instruct, language, speed}, en: {...}}
     audio_dir = ep_dir / "assets" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
 
     scripts = {}
-    for lang in ("zh", "en"):
+    for lang in langs:
         p = ep_dir / "artifacts" / f"script.{lang}.json"
         if not p.exists():
             raise FileNotFoundError(f"缺少 script.{lang}.json：请先完成 script 阶段（含人工审核）")
@@ -285,7 +283,7 @@ def run_tts(ep_dir: Path, force: bool = False) -> dict:
     result = {}
     gap = float(cfg.get("voice", {}).get("gap_seconds", 0.4))
     all_fallback = []
-    for lang in ("zh", "en"):
+    for lang in langs:
         vcfg = {**voice_cfgs.get(lang, {}), **{k: v for k, v in voice_cfgs.items()
                                                if k in ("seed", "loudnorm", "loudnorm_I")}}
         timing, fb = _tts_one_language(lang, scripts[lang], audio_dir,

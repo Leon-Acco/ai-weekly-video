@@ -1,0 +1,796 @@
+{
+  "ok": true,
+  "outputDir": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930",
+  "frames": [
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-01-at-0.3s.png",
+      "time": 0.3,
+      "role": "beat",
+      "label": "cover"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-02-at-1s.png",
+      "time": 1,
+      "role": "beat",
+      "label": "cover mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-03-at-2.3s.png",
+      "time": 2.3,
+      "role": "beat",
+      "label": "kb01 + identity"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-04-at-5.57s.png",
+      "time": 5.57,
+      "role": "beat",
+      "label": "kb01 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-05-at-9.44s.png",
+      "time": 9.44,
+      "role": "beat",
+      "label": "kb02"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-06-at-15.33s.png",
+      "time": 15.33,
+      "role": "beat",
+      "label": "kb02 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-07-at-21.82s.png",
+      "time": 21.82,
+      "role": "beat",
+      "label": "kb03"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-08-at-29.02s.png",
+      "time": 29.02,
+      "role": "beat",
+      "label": "kb03 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-09-at-36.82s.png",
+      "time": 36.82,
+      "role": "beat",
+      "label": "kb04"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-10-at-40.95s.png",
+      "time": 40.95,
+      "role": "beat",
+      "label": "kb04 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-11-at-45.68s.png",
+      "time": 45.68,
+      "role": "beat",
+      "label": "kb05"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-12-at-53.96s.png",
+      "time": 53.96,
+      "role": "beat",
+      "label": "kb05 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-13-at-54.3s.png",
+      "time": 54.3,
+      "role": "beat",
+      "label": "identity mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-14-at-62.84s.png",
+      "time": 62.84,
+      "role": "beat",
+      "label": "kb06"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-15-at-70.86s.png",
+      "time": 70.86,
+      "role": "beat",
+      "label": "kb06 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-16-at-79.48s.png",
+      "time": 79.48,
+      "role": "beat",
+      "label": "kb07"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-17-at-85.8s.png",
+      "time": 85.8,
+      "role": "beat",
+      "label": "kb07 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-18-at-92.72s.png",
+      "time": 92.72,
+      "role": "beat",
+      "label": "kb08"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-19-at-96.32s.png",
+      "time": 96.32,
+      "role": "beat",
+      "label": "kb08 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-20-at-100.52s.png",
+      "time": 100.52,
+      "role": "beat",
+      "label": "kb09"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-21-at-103.41s.png",
+      "time": 103.41,
+      "role": "beat",
+      "label": "kb09 mid"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-1-at-1.8s.png",
+      "time": 1.8,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-2-at-1.9s.png",
+      "time": 1.9,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-3-at-2s.png",
+      "time": 2,
+      "role": "seam",
+      "label": "cut cover -> kb01"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-4-at-2.1s.png",
+      "time": 2.1,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-5-at-2.2s.png",
+      "time": 2.2,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-1-at-8.94s.png",
+      "time": 8.94,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-2-at-9.04s.png",
+      "time": 9.04,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-3-at-9.14s.png",
+      "time": 9.14,
+      "role": "seam",
+      "label": "cut kb01 -> kb02"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-4-at-9.24s.png",
+      "time": 9.24,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-5-at-9.34s.png",
+      "time": 9.34,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-1-at-21.32s.png",
+      "time": 21.32,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-2-at-21.42s.png",
+      "time": 21.42,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-3-at-21.52s.png",
+      "time": 21.52,
+      "role": "seam",
+      "label": "cut kb02 -> kb03"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-4-at-21.62s.png",
+      "time": 21.62,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-5-at-21.72s.png",
+      "time": 21.72,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-1-at-36.32s.png",
+      "time": 36.32,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-2-at-36.42s.png",
+      "time": 36.42,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-3-at-36.52s.png",
+      "time": 36.52,
+      "role": "seam",
+      "label": "cut kb03 -> kb04"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-4-at-36.62s.png",
+      "time": 36.62,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-5-at-36.72s.png",
+      "time": 36.72,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-1-at-45.18s.png",
+      "time": 45.18,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-2-at-45.28s.png",
+      "time": 45.28,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-3-at-45.38s.png",
+      "time": 45.38,
+      "role": "seam",
+      "label": "cut kb04 -> kb05"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-4-at-45.48s.png",
+      "time": 45.48,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-5-at-45.58s.png",
+      "time": 45.58,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-1-at-62.34s.png",
+      "time": 62.34,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-2-at-62.44s.png",
+      "time": 62.44,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-3-at-62.54s.png",
+      "time": 62.54,
+      "role": "seam",
+      "label": "cut kb05 -> kb06"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-4-at-62.64s.png",
+      "time": 62.64,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-5-at-62.74s.png",
+      "time": 62.74,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-1-at-78.98s.png",
+      "time": 78.98,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-2-at-79.08s.png",
+      "time": 79.08,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-3-at-79.18s.png",
+      "time": 79.18,
+      "role": "seam",
+      "label": "cut kb06 -> kb07"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-4-at-79.28s.png",
+      "time": 79.28,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-5-at-79.38s.png",
+      "time": 79.38,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-1-at-92.22s.png",
+      "time": 92.22,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-2-at-92.32s.png",
+      "time": 92.32,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-3-at-92.42s.png",
+      "time": 92.42,
+      "role": "seam",
+      "label": "cut kb07 -> kb08"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-4-at-92.52s.png",
+      "time": 92.52,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-5-at-92.62s.png",
+      "time": 92.62,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-1-at-100.02s.png",
+      "time": 100.02,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-2-at-100.12s.png",
+      "time": 100.12,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-3-at-100.22s.png",
+      "time": 100.22,
+      "role": "seam",
+      "label": "cut kb08 -> kb09"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-4-at-100.32s.png",
+      "time": 100.32,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-5-at-100.42s.png",
+      "time": 100.42,
+      "role": "seam",
+      "label": "+0.2"
+    }
+  ],
+  "contactSheets": [
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-beats-1.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-beats-2.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-01.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-02.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-03.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-04.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-05.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-06.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-07.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-08.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-09.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-phone-1.jpg",
+    "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-phone-2.jpg"
+  ],
+  "review": {
+    "window": [
+      0,
+      106.6
+    ],
+    "scenes": [
+      {
+        "id": "cover",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "id": "kb01",
+        "start": 2,
+        "end": 9.14
+      },
+      {
+        "id": "identity",
+        "start": 2,
+        "end": 106.6
+      },
+      {
+        "id": "kb02",
+        "start": 9.14,
+        "end": 21.52
+      },
+      {
+        "id": "kb03",
+        "start": 21.52,
+        "end": 36.52
+      },
+      {
+        "id": "kb04",
+        "start": 36.52,
+        "end": 45.38
+      },
+      {
+        "id": "kb05",
+        "start": 45.38,
+        "end": 62.54
+      },
+      {
+        "id": "kb06",
+        "start": 62.54,
+        "end": 79.18
+      },
+      {
+        "id": "kb07",
+        "start": 79.18,
+        "end": 92.42
+      },
+      {
+        "id": "kb08",
+        "start": 92.42,
+        "end": 100.22
+      },
+      {
+        "id": "kb09",
+        "start": 100.22,
+        "end": 106.6
+      }
+    ],
+    "beats": [
+      {
+        "time": 0.3,
+        "label": "cover",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-01-at-0.3s.png"
+      },
+      {
+        "time": 1,
+        "label": "cover mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-02-at-1s.png"
+      },
+      {
+        "time": 2.3,
+        "label": "kb01 + identity",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-03-at-2.3s.png"
+      },
+      {
+        "time": 5.57,
+        "label": "kb01 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-04-at-5.57s.png"
+      },
+      {
+        "time": 9.44,
+        "label": "kb02",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-05-at-9.44s.png"
+      },
+      {
+        "time": 15.33,
+        "label": "kb02 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-06-at-15.33s.png"
+      },
+      {
+        "time": 21.82,
+        "label": "kb03",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-07-at-21.82s.png"
+      },
+      {
+        "time": 29.02,
+        "label": "kb03 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-08-at-29.02s.png"
+      },
+      {
+        "time": 36.82,
+        "label": "kb04",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-09-at-36.82s.png"
+      },
+      {
+        "time": 40.95,
+        "label": "kb04 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-10-at-40.95s.png"
+      },
+      {
+        "time": 45.68,
+        "label": "kb05",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-11-at-45.68s.png"
+      },
+      {
+        "time": 53.96,
+        "label": "kb05 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-12-at-53.96s.png"
+      },
+      {
+        "time": 54.3,
+        "label": "identity mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-13-at-54.3s.png"
+      },
+      {
+        "time": 62.84,
+        "label": "kb06",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-14-at-62.84s.png"
+      },
+      {
+        "time": 70.86,
+        "label": "kb06 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-15-at-70.86s.png"
+      },
+      {
+        "time": 79.48,
+        "label": "kb07",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-16-at-79.48s.png"
+      },
+      {
+        "time": 85.8,
+        "label": "kb07 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-17-at-85.8s.png"
+      },
+      {
+        "time": 92.72,
+        "label": "kb08",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-18-at-92.72s.png"
+      },
+      {
+        "time": 96.32,
+        "label": "kb08 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-19-at-96.32s.png"
+      },
+      {
+        "time": 100.52,
+        "label": "kb09",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-20-at-100.52s.png"
+      },
+      {
+        "time": 103.41,
+        "label": "kb09 mid",
+        "path": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/beat-21-at-103.41s.png"
+      }
+    ],
+    "seams": [
+      {
+        "time": 2,
+        "from": "cover",
+        "to": "kb01",
+        "times": [
+          1.8,
+          1.9,
+          2,
+          2.1,
+          2.2
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-1-at-1.8s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-2-at-1.9s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-3-at-2s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-4-at-2.1s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-01-5-at-2.2s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-01.jpg"
+      },
+      {
+        "time": 9.14,
+        "from": "kb01",
+        "to": "kb02",
+        "times": [
+          8.94,
+          9.04,
+          9.14,
+          9.24,
+          9.34
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-1-at-8.94s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-2-at-9.04s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-3-at-9.14s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-4-at-9.24s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-02-5-at-9.34s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-02.jpg"
+      },
+      {
+        "time": 21.52,
+        "from": "kb02",
+        "to": "kb03",
+        "times": [
+          21.32,
+          21.42,
+          21.52,
+          21.62,
+          21.72
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-1-at-21.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-2-at-21.42s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-3-at-21.52s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-4-at-21.62s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-03-5-at-21.72s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-03.jpg"
+      },
+      {
+        "time": 36.52,
+        "from": "kb03",
+        "to": "kb04",
+        "times": [
+          36.32,
+          36.42,
+          36.52,
+          36.62,
+          36.72
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-1-at-36.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-2-at-36.42s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-3-at-36.52s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-4-at-36.62s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-04-5-at-36.72s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-04.jpg"
+      },
+      {
+        "time": 45.38,
+        "from": "kb04",
+        "to": "kb05",
+        "times": [
+          45.18,
+          45.28,
+          45.38,
+          45.48,
+          45.58
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-1-at-45.18s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-2-at-45.28s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-3-at-45.38s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-4-at-45.48s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-05-5-at-45.58s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-05.jpg"
+      },
+      {
+        "time": 62.54,
+        "from": "kb05",
+        "to": "kb06",
+        "times": [
+          62.34,
+          62.44,
+          62.54,
+          62.64,
+          62.74
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-1-at-62.34s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-2-at-62.44s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-3-at-62.54s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-4-at-62.64s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-06-5-at-62.74s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-06.jpg"
+      },
+      {
+        "time": 79.18,
+        "from": "kb06",
+        "to": "kb07",
+        "times": [
+          78.98,
+          79.08,
+          79.18,
+          79.28,
+          79.38
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-1-at-78.98s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-2-at-79.08s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-3-at-79.18s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-4-at-79.28s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-07-5-at-79.38s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-07.jpg"
+      },
+      {
+        "time": 92.42,
+        "from": "kb07",
+        "to": "kb08",
+        "times": [
+          92.22,
+          92.32,
+          92.42,
+          92.52,
+          92.62
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-1-at-92.22s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-2-at-92.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-3-at-92.42s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-4-at-92.52s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-08-5-at-92.62s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-08.jpg"
+      },
+      {
+        "time": 100.22,
+        "from": "kb08",
+        "to": "kb09",
+        "times": [
+          100.02,
+          100.12,
+          100.22,
+          100.32,
+          100.42
+        ],
+        "paths": [
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-1-at-100.02s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-2-at-100.12s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-3-at-100.22s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-4-at-100.32s.png",
+          "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/seam-09-5-at-100.42s.png"
+        ],
+        "sheet": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-09.jpg"
+      }
+    ],
+    "sheets": {
+      "beats": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-beats-1.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-beats-2.jpg"
+      ],
+      "seams": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-01.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-02.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-03.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-04.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-05.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-06.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-07.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-08.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-seam-09.jpg"
+      ],
+      "phone": [
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-phone-1.jpg",
+        "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-12-02-rag-vs-llm-wiki/renders/hf-knowledge-board/.hyperframes/artifacts/snapshots/1e8d27ad-ab23-4cfb-8561-b369f5b5b930/review-phone-2.jpg"
+      ]
+    },
+    "notes": []
+  },
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.7",
+    "updateAvailable": true
+  }
+}

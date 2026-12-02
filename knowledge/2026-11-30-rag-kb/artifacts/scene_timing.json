@@ -1,0 +1,50 @@
+{
+ "total": 183.54,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.0,
+   "dur": 20.48
+  },
+  {
+   "id": "what",
+   "start": 20.88,
+   "dur": 18.93
+  },
+  {
+   "id": "why",
+   "start": 40.21,
+   "dur": 22.6
+  },
+  {
+   "id": "indexinga",
+   "start": 63.21,
+   "dur": 21.76
+  },
+  {
+   "id": "indexingb",
+   "start": 84.97,
+   "dur": 17.81
+  },
+  {
+   "id": "retrieval",
+   "start": 103.18,
+   "dur": 28.4
+  },
+  {
+   "id": "generation",
+   "start": 131.98,
+   "dur": 15.12
+  },
+  {
+   "id": "vs_ft",
+   "start": 147.5,
+   "dur": 19.92
+  },
+  {
+   "id": "outro",
+   "start": 167.82,
+   "dur": 15.72
+  }
+ ]
+}

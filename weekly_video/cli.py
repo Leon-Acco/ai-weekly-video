@@ -2,7 +2,7 @@
 """命令行入口：AI WEEKLY 管线的工具层。
 
 架构纪律：这里只有工具与持久化，没有编排与判断——
-阶段顺序、选题、写稿、分镜、审查由 agent 按 pipeline_defs/weekly-news.yaml 与 skills/ 执行。
+阶段顺序、选题、写稿、分镜、审查由 agent 按项目声明的 pipeline_defs manifest 与 skills/ 执行。
 
 工具清单：
   init          建 episode 目录骨架 + project.json
@@ -197,7 +197,8 @@ def cmd_tts(args):
     cfg = _load_cfg()
     _apply_proxy(cfg)
     ep_dir = resolve_episode(args)
-    print(tts.run_tts(ep_dir, force=args.force))
+    langs = args.lang.split(",") if getattr(args, "lang", None) else None
+    print(tts.run_tts(ep_dir, force=args.force, langs=langs))
 
 
 def cmd_assets(args):
@@ -214,6 +215,26 @@ def cmd_render(args):
     langs = args.lang.split(",") if getattr(args, "lang", None) else None
     print(render.run_render(ep_dir, force=args.force, langs=langs,
                             render_video=bool(getattr(args, "video", False))))
+
+
+def cmd_knowledge(args):
+    """执行知识栏目独立工具，按项目声明选择板书或历史渲染器。"""
+    from weekly_video import knowledge, knowledge_board
+    if args.operation == "init" and not getattr(args, "dir", None):
+        raise ValueError("knowledge init 必须显式提供 --dir，避免误写旧周报目录")
+    ep_dir = resolve_episode(args)
+    if args.operation in ("audio-inspect", "audio-clean"):
+        from weekly_video import audio_cleanup
+        operation = audio_cleanup.inspect_heads if args.operation == "audio-inspect" else audio_cleanup.apply_plan
+        print(operation(ep_dir))
+        return
+    if args.operation == "init":
+        print(knowledge_board.init_episode(ep_dir, args.source, args.title, args.date))
+        return
+    project_path = ep_dir / "project.json"
+    project = json.loads(project_path.read_text(encoding="utf-8")) if project_path.exists() else {}
+    module = knowledge_board if args.operation in ("assets", "build", "cover") and project.get("pipeline") == "knowledge-daily" else knowledge
+    print(getattr(module, args.operation)(ep_dir))
 
 
 def cmd_publish(args):
@@ -268,6 +289,7 @@ def main():
     sp = sub.add_parser("tts", help="OmniVoice 配音（zh/en）→ narration.{zh,en}.mp3")
     ep_args(sp)
     sp.add_argument("--force", action="store_true")
+    sp.add_argument("--lang", help="逗号分隔语言，例如 zh；默认 zh,en")
     try:
         from weekly_video import tts as tts_mod
         if hasattr(tts_mod, "run_tts"):
@@ -288,6 +310,14 @@ def main():
     sp.add_argument("--lang", help="逗号分隔语言（默认 zh,en）")
     sp.add_argument("--video", action="store_true", help="HTML 确认后渲染 MP4")
     sp.set_defaults(func=cmd_render)
+
+    sp = sub.add_parser("knowledge", help="知识日更：初始化、素材、对齐、板书构建与封面")
+    sp.add_argument("operation", choices=["init", "assets", "audio-inspect", "audio-clean", "align", "build", "cover"])
+    ep_args(sp)
+    sp.add_argument("--source", help="初始化时指定本地知识文档")
+    sp.add_argument("--title", help="初始化时指定主题")
+    sp.add_argument("--date", help="栏目日期 YYYY-MM-DD；默认今天")
+    sp.set_defaults(func=cmd_knowledge)
 
     sp = sub.add_parser("publish", help="发布审核包 → publish/")
     ep_args(sp)

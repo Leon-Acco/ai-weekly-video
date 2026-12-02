@@ -1,0 +1,61 @@
+{
+  "entries": [
+    {
+      "path": "assets/footage/safe-galaxy-selects.mp4",
+      "probe_summary": {
+        "duration_s": 7.133,
+        "width": 1028,
+        "height": 578,
+        "fps": 60.0,
+        "vcodec": "h264"
+      },
+      "verified": true,
+      "privacy_reviewed": true,
+      "review": "逐帧OCR与裁切后联系表审看；图谱已删悬停标题，目录只保留公开局部；RAG为用户已有作品短例。"
+    },
+    {
+      "path": "assets/footage/02-public-structure.mp4",
+      "probe_summary": {
+        "duration_s": 3.517,
+        "width": 280,
+        "height": 230,
+        "fps": 60.0,
+        "vcodec": "h264"
+      },
+      "verified": true,
+      "privacy_reviewed": true,
+      "review": "逐帧OCR与裁切后联系表审看；图谱已删悬停标题，目录只保留公开局部；RAG为用户已有作品短例。"
+    },
+    {
+      "path": "assets/footage/03-public-ai-resources.mp4",
+      "probe_summary": {
+        "duration_s": 2.2,
+        "width": 280,
+        "height": 400,
+        "fps": 60.0,
+        "vcodec": "h264"
+      },
+      "verified": true,
+      "privacy_reviewed": true,
+      "review": "逐帧OCR与裁切后联系表审看；图谱已删悬停标题，目录只保留公开局部；RAG为用户已有作品短例。"
+    },
+    {
+      "path": "assets/footage/04-my-rag-output.mp4",
+      "probe_summary": {
+        "duration_s": 8.0,
+        "width": 1920,
+        "height": 820,
+        "fps": 30.0,
+        "vcodec": "h264",
+        "acodec": "aac",
+        "channels": 2
+      },
+      "verified": true,
+      "privacy_reviewed": true,
+      "review": "逐帧OCR与裁切后联系表审看；图谱已删悬停标题，目录只保留公开局部；RAG为用户已有作品短例。"
+    }
+  ],
+  "original_changed": false,
+  "source_user_recording_audio": false,
+  "notes": "look联系表不含时间码：本机FFmpeg无drawtext，不影响HyperFrames原生字幕"
+}

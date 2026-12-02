@@ -1,0 +1,383 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 41,
+  "infoCount": 0,
+  "findings": [
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc01-training\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc01-training",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc01-training\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc01.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc01-lookup\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc01-lookup",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc01-lookup\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc01.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc02-question\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc02-question",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc02-question\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc02.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc02-answer\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc02-answer",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc02-answer\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc02.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc02-proof\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc02-proof",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc02-proof\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc02.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc03-valid\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc03-valid",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc03-valid\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc03.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc03-old\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc03-old",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc03-old\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc03.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc03-origin\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc03-origin",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc03-origin\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc03.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc03-summary\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc03-summary",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc03-summary\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc03.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc04-chunks\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc04-chunks",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc04-chunks\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc04.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc04-balance\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc04-balance",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc04-balance\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc04.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc05-origin\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc05-origin",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc05-origin\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc05.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc05-embedding\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc05-embedding",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc05-embedding\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc05.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc05-meaning\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc05-meaning",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc05-meaning\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc05.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc06-query .glyph\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc06-query .glyph",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc06-query .glyph\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc06.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc06-match\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc06-match",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc06-match\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc06.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc06-few\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc06-few",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc06-few\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc06.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc07-keyword\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc07-keyword",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc07-keyword\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc07.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc07-test\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc07-test",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc07-test\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc07.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc08-context\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc08-context",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc08-context\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc08.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc08-rules\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc08-rules",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc08-rules\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc08.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc08-rag\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc08-rag",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc08-rag\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc08.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc09-evidence\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc09-evidence",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc09-evidence\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc09.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc09-support\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc09-support",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc09-support\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc09.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc10-query .glyph\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc10-query .glyph",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc10-query .glyph\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc10.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc10-scope\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc10-scope",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc10-scope\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc10.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc10-unknown\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc10-unknown",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc10-unknown\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc10.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc10-check\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc10-check",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc10-check\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc10.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc11-old\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc11-old",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc11-old\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc11.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc11-current\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc11-current",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc11-current\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc11.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc11-maintain\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc11-maintain",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc11-maintain\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc11.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc11-phases\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc11-phases",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc11-phases\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc11.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc12-restricted\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc12-restricted",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc12-restricted\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc12.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc12-outbound\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc12-outbound",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc12-outbound\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc12.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc12-boundary\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc12-boundary",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc12-boundary\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc12.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc13-source\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc13-source",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc13-source\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc13.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc13-version\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc13-version",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc13-version\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc13.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc13-empty\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc13-empty",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc13-empty\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc13.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc13-memory\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc13-memory",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc13-memory\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc13.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc14-notes\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc14-notes",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc14-notes\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc14.html"
+    },
+    {
+      "code": "gsap_timeline_set_initial_hide",
+      "severity": "warning",
+      "message": "Initial hidden state for \"#sc14-end\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+      "selector": "#sc14-end",
+      "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes.",
+      "snippet": "tl.set(\"#sc14-end\", { opacity: 0 }, 0)",
+      "file": "~/workspace/agent/projects/ai-weekly-video/knowledge/2026-11-30-rag-kb/renders/hf-knowledge-v2/compositions/sc14.html"
+    }
+  ],
+  "filesScanned": 17,
+  "_meta": {
+    "version": "0.8.210",
+    "latestVersion": "0.10.1",
+    "updateAvailable": true
+  }
+}

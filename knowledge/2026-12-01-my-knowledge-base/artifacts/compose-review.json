@@ -1,0 +1,41 @@
+{
+  "revision": "personal-library-story-v2",
+  "video": "renders/My-Knowledge-Base.zh.mp4",
+  "cover": "renders/AI-Knowledge.cover.png",
+  "html": "renders/hf-knowledge-board/index.html",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "98.700000",
+      "size": "66786613"
+    }
+  },
+  "sha256": "f3452e3a5cf79405aa29326a8832c5d246c358ddfa5dd477b359bb52e7183db4",
+  "checks": {
+    "unit_tests_passed": 17,
+    "hyperframes_zero_errors_warnings": true,
+    "full_decode_ok": true,
+    "decoded_frames_reviewed": true
+  },
+  "structure": "四段式98.7秒：成果图谱→方法页怎么建→目录流转板书→资源目录找得回→互链与图谱板书→复利必要性板书→第二大脑→行动号召",
+  "audio": "8段克隆声线96.69秒，逐词对齐；intro/s2/s3/outro前导残音按证据清理；响度-15.0 LUFS；未真人听审",
+  "privacy": "录屏只用安全选段（方法页/图谱5–7.5与10–15/资源目录39.8–44.6）；公司项目树、内部笔记卡、方案正文全部剔除；原片只读",
+  "external_publication": false
+}

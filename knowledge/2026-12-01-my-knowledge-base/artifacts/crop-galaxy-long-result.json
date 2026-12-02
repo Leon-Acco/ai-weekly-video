@@ -1,0 +1,32 @@
+{
+  "status": "completed",
+  "output": "knowledge/2026-12-01-my-knowledge-base/assets/footage/06-galaxy-long.mp4",
+  "dry_run": false,
+  "verified": true,
+  "summary": {
+    "duration_s": 7.5,
+    "width": 1028,
+    "height": 578,
+    "fps": 60.0,
+    "vcodec": "h264"
+  },
+  "commands": 1,
+  "wrote": "7.500 s, 1028x578, 60.0 fps, picture only",
+  "output_identity": {
+    "size": 14738964,
+    "mtime_ns": 1796118994782776278
+  },
+  "lossless": false,
+  "unverified": [
+    "subject_framing"
+  ],
+  "encoder": "libx264",
+  "encode": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium",
+    "hw": false,
+    "policy": null
+  },
+  "dropped_non_av_streams": false
+}

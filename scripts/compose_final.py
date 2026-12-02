@@ -135,12 +135,12 @@ def main():
             sents + [""] * (total_cues - len(sents))
         # 每句实测起点（绝对）
         # 重建该段在音轨中的归一化词流（按段 base 时间过滤）
-        seg_words = [(c0, c1, st, en, norm(w.word.strip()))
-                     for (c0, c1, st, en) in word_meta
+        seg_words = [(c0, st, en, norm(w.word.strip()))
+                     for (c0, st, en) in word_meta
                      if base - 0.5 <= st <= base + wav_dur[sid] + 1.0]
         seg_acc = ""
         seg_map = []
-        for c0, c1, st, en, wn in seg_words:
+        for c0, st, en, wn in seg_words:
             seg_map.append((len(seg_acc), st, en))
             seg_acc += wn
         # 段内字符流定位每句
@@ -161,20 +161,40 @@ def main():
             sent_times.append((idx, st))
             pos_in_seg = idx + len(key)
         # 场景秒数与 cue（按场景瓜分句子）
+        # 边界语义（2026-11-27 修复）：场景区间必须铺满该段音频 [base, base+wav_dur]，
+        # 否则音频尾句悬空、视频比音轨短。首场景起点=base（段音频起点），
+        # 中间场景起点=该场景首句实测起点，末场景终点=段音频终点。
         idx0 = 0
+        bounds = []
         for sc_i, sc in enumerate(scs):
             n = cue_counts[sc_i]
-            first_t = sent_times[idx0][1] if idx0 < len(sent_times) else (sent_times[-1][1] if sent_times else base)
-            last_idx = min(idx0 + n - 1, len(sent_times) - 1)
-            end_t = sent_times[last_idx][1] if last_idx < len(sent_times) else first_t + 2
-            next_first = sent_times[idx0 + n][1] if idx0 + n < len(sent_times) else None
-            span_end = next_first if next_first else (first_t + n * 2)
-            for j, cue in enumerate(sc.get("cues") or []):
-                gi = idx0 + j
-                if gi < len(sent_times):
-                    cue["t"] = round(max(0.0, sent_times[gi][1] - first_t), 2)
-            sc["seconds"] = round(max(span_end - first_t, 1.5), 2)
+            if idx0 < len(sent_times):
+                bounds.append(sent_times[idx0][1])
+            else:
+                bounds.append(base + sc_i * 2.0)
             idx0 += n
+        spans = []
+        for sc_i in range(len(scs)):
+            start = base if sc_i == 0 else bounds[sc_i]
+            end = bounds[sc_i + 1] if sc_i + 1 < len(scs) else base + wav_dur[sid]
+            spans.append(max(end - start, 1.2))
+        # whisper 时间戳前压会触发下限钳制产生冗余；段内按比例回缩，
+        # 保证 Σ场景秒 = WAV 时长（声画零漂移，片尾 outro 不被截断）
+        tot = sum(spans)
+        if tot > wav_dur[sid] and tot > 0:
+            k = wav_dur[sid] / tot
+            spans = [s * k for s in spans]
+        starts = []
+        acc = base
+        for s in spans:
+            starts.append(acc)
+            acc += s
+        for sc_i, sc in enumerate(scs):
+            for j, cue in enumerate(sc.get("cues") or []):
+                gi = sum(cue_counts[:sc_i]) + j
+                if gi < len(sent_times):
+                    cue["t"] = round(max(0.0, sent_times[gi][1] - starts[sc_i]), 2)
+            sc["seconds"] = round(spans[sc_i], 2)
 
     (EP / "artifacts" / "scene_plan.json").write_text(
         json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")

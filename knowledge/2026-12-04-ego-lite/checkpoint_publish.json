@@ -1,0 +1,21 @@
+{
+  "stage": "publish",
+  "status": "completed",
+  "updated_at": "2026-12-04T08:36:14.675675+00:00",
+  "human_approved": true,
+  "artifacts": [
+    "publish/ego-lite.zh.mp4",
+    "publish/cover.png",
+    "publish/title.txt",
+    "publish/description.txt",
+    "publish/hashtags.txt",
+    "publish/sources.md"
+  ],
+  "partial_progress": {
+    "revision": "creator-v3-official-footage",
+    "duration": 52.43,
+    "format": "1920x1080"
+  },
+  "notes": "本地发布包装完成（含官方素材来源标注）。未执行平台上传。",
+  "error": null
+}

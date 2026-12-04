@@ -156,14 +156,10 @@ publish     主题/日期/实测时长封面 + 标题描述 + 来源清单 → p
 依赖：Python 3.11+（[uv](https://docs.astral.sh/uv/)）、FFmpeg、Node 22+、
 HyperFrames（`npx hyperframes`）、Apple Silicon（OmniVoice 走 MPS）。
 
-<details>
-<summary><b>安装注意</b></summary>
-
-`omnivoice` 是本地 VoiceStudio 仓库的 path 依赖（`pyproject.toml` 中指向本机路径），
-克隆后需改为你自己的 VoiceStudio 路径；克隆声源样本与真实 `config.yaml`
-（含个人路径）不入库，模板见 `config.example.yaml`。
-
-</details>
+> **新机部署看 [SETUP.md](SETUP.md)**：clone 本仓库 + 同级 clone
+> [VoiceStudio](https://github.com/Leon-Acco/VoiceStudio)（相对路径依赖，零改动）+
+> `uv sync` 两条命令即可跑通；含代理、ego lite、密钥与冒烟验证全清单。
+> 克隆声源样本与真实 `config.yaml`（含个人路径）不入库，模板见 `config.example.yaml`。
 
 ```bash
 uv sync

@@ -1,0 +1,160 @@
+{
+  "revision": "reference-board-v1",
+  "entries": [
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb01.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb02.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "media_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb03.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "media_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb04.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "media_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb05.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "media_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb06.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb07.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "vector_scene",
+      "path": "renders/hf-knowledge-board/compositions/kb08.html",
+      "provenance": "agent定义的真实素材剪辑与原生字幕图示；图解不伪装成软件录屏"
+    },
+    {
+      "kind": "video",
+      "path": "renders/hf-knowledge-board/assets/footage-kb03.mp4",
+      "provenance": "按agent明确选段裁切并审看过的素材；无原声混入",
+      "timing": {
+        "source": "assets/footage/off_usage_task.mp4",
+        "media_seconds": 12.0,
+        "media_start": 0.0,
+        "media_end": 12.0,
+        "scene_seconds": 6.44,
+        "playback_rate": 1.8633540372670807,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "kind": "video",
+      "path": "renders/hf-knowledge-board/assets/footage-kb04.mp4",
+      "provenance": "按agent明确选段裁切并审看过的素材；无原声混入",
+      "timing": {
+        "source": "assets/footage/off_usage_spaces.mp4",
+        "media_seconds": 7.0,
+        "media_start": 0.0,
+        "media_end": 7.0,
+        "scene_seconds": 5.2700000000000005,
+        "playback_rate": 1.3282732447817835,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "kind": "video",
+      "path": "renders/hf-knowledge-board/assets/footage-kb05.mp4",
+      "provenance": "按agent明确选段裁切并审看过的素材；无原声混入",
+      "timing": {
+        "source": "assets/footage/off_usage_done.mp4",
+        "media_seconds": 7.5,
+        "media_start": 0.0,
+        "media_end": 7.5,
+        "scene_seconds": 5.6000000000000005,
+        "playback_rate": 1.3392857142857142,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "kind": "video",
+      "path": "renders/hf-knowledge-board/assets/footage-kb06.mp4",
+      "provenance": "按agent明确选段裁切并审看过的素材；无原声混入",
+      "timing": {
+        "source": "assets/footage/d2_search.mp4",
+        "media_seconds": 11.233008,
+        "media_start": 0.0,
+        "media_end": 11.23,
+        "scene_seconds": 6.36,
+        "playback_rate": 1.7657232704402515,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "kind": "background_image",
+      "path": "renders/hf-knowledge-board/assets/cover-background.png",
+      "provenance": "浅色知识主题背景；程序化原创插画，非实测数据，未调用生图服务"
+    },
+    {
+      "kind": "brand_mark",
+      "path": "renders/hf-knowledge-board/assets/mark.png",
+      "provenance": "用户提供的黑白手绘个人标识，仅裁边去白，不重绘，不添加AI生成字样"
+    },
+    {
+      "kind": "font",
+      "path": "renders/hf-knowledge-board/assets/fonts/regular.ttf",
+      "provenance": "用户本机Hiragino Sans GB W3导出，仅本地渲染"
+    },
+    {
+      "kind": "font",
+      "path": "renders/hf-knowledge-board/assets/fonts/bold.ttf",
+      "provenance": "用户本机Hiragino Sans GB W6导出，仅本地渲染"
+    },
+    {
+      "kind": "audio",
+      "path": "renders/hf-knowledge-board/assets/narration.mp3",
+      "provenance": "本期中文口播音轨，沿用已确认声音与词级对齐"
+    },
+    {
+      "kind": "audio",
+      "path": "renders/hf-knowledge-board/assets/bed.mp3",
+      "provenance": "本地合成原创轻音床，不含参考片音乐或声音"
+    },
+    {
+      "kind": "runtime",
+      "path": "renders/hf-knowledge-board/assets/gsap.min.js",
+      "provenance": "固定版HyperFrames CLI随带的离线GSAP运行资源，保留原许可头"
+    }
+  ]
+}

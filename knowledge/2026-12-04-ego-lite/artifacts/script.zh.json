@@ -1,0 +1,211 @@
+{
+  "week": "2026-12-04",
+  "lang": "zh",
+  "series": "ai-knowledge",
+  "episode": "ego-lite",
+  "revision": "creator-v3-official-footage",
+  "approval_status": "user_approved_continuous",
+  "title": "ego-lite：给 AI Agent 用的浏览器",
+  "cover_title": "ego-lite 与 AI 浏览器",
+  "theme_headline": "A BROWSER YOUR AGENT CAN DRIVE",
+  "source_doc": "knowledge/ego-lite-source.md",
+  "language_scope": "zh",
+  "style": "technical-board-light，横屏 1920x1080，浅灰白 #f5f5f7、正文 #1d1d1f、单一蓝 #0071e3，Hiragino Sans GB；真实录屏演示以 footage 嵌入板书场景，演示全部来自本机 ego-browser 实测",
+  "duration_note": "体验视角旁白 v2；成片约 63 秒；演示为 CDP 页面级真实连续录制",
+  "production_notes": "演示素材：官方文档视频 egolite.ai/docs（cdn.ego.app，creator 出镜授权场景）+ 本机 CDP 实录交叉验证；来源已在 sources.md 标注",
+  "teaching_fixture": "教学示例标记持续显示；httpbin 表单数据为演示用虚构信息",
+  "segments": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "story_ref": "s1",
+      "narration": "我把一个任务直接丢给了浏览器：帮我打开 YouTube，放 Never Gonna Give You Up。然后，它自己就完成了。",
+      "subtitles": [
+        {
+          "text": "我把一个任务直接丢给了浏览器：帮我打开 YouTube，",
+          "highlight": []
+        },
+        {
+          "text": "放 Never Gonna Give You Up。，",
+          "highlight": []
+        },
+        {
+          "text": "然后，它自己就完成了。",
+          "highlight": []
+        }
+      ],
+      "on_screen": "给 AI 用的浏览器",
+      "visual_action": "首帧出现『人手光标』与『Agent 光标』的对比图示，ego-lite 名称标签弹出"
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "story_ref": "s1",
+      "narration": "这个浏览器叫 ego-lite，人和 AI Agent 共用。官方说它免费，还能直接用你 Chrome 里已登录的账号。这段演示，来自官方文档。",
+      "subtitles": [
+        {
+          "text": "这个浏览器叫 ego-lite，",
+          "highlight": []
+        },
+        {
+          "text": "人和 AI Agent 共用。，",
+          "highlight": []
+        },
+        {
+          "text": "官方说它免费，",
+          "highlight": []
+        },
+        {
+          "text": "还能直接用你 Chrome 里已登录的账号。，",
+          "highlight": []
+        },
+        {
+          "text": "这段演示，来自官方文档。",
+          "highlight": []
+        }
+      ],
+      "on_screen": "任务空间 · 语义快照 · 人机交接",
+      "visual_action": "三个关键词标签依次亮起；右侧出现『实测录制』徽章"
+    },
+    {
+      "id": "d1",
+      "kind": "demo",
+      "story_ref": "s1",
+      "narration": "注意看：任务下发之后，它开了一个自己的浏览器工作区——不打扰你正在看的任何页面。",
+      "subtitles": [
+        {
+          "text": "注意看：任务下发之后，",
+          "highlight": []
+        },
+        {
+          "text": "它开了一个自己的浏览器工作区——不打扰你正在看的任何页面。，",
+          "highlight": []
+        }
+      ],
+      "on_screen": "snapshot()：AI 眼中的页面",
+      "visual_action": "播放 D1_语义快照.mp4：example.com 导航 + 快照叠加面板"
+    },
+    {
+      "id": "d2",
+      "kind": "demo",
+      "story_ref": "s2",
+      "narration": "它的每个任务都有独立 Space，Agent 在哪个空间浏览，一眼就能看到。",
+      "subtitles": [
+        {
+          "text": "它的每个任务都有独立 Space，",
+          "highlight": []
+        },
+        {
+          "text": "Agent 在哪个空间浏览，",
+          "highlight": []
+        },
+        {
+          "text": "一眼就能看到。，",
+          "highlight": []
+        }
+      ],
+      "on_screen": "语义操作：零坐标",
+      "visual_action": "播放 D2_语义搜索.mp4：GitHub 搜索框按名称定位填写提交"
+    },
+    {
+      "id": "d3",
+      "kind": "demo",
+      "story_ref": "s2",
+      "narration": "几秒之后，视频找到了，页面打开了，自己开始播放。全程我没碰一下鼠标。",
+      "subtitles": [
+        {
+          "text": "几秒之后，",
+          "highlight": []
+        },
+        {
+          "text": "视频找到了，",
+          "highlight": []
+        },
+        {
+          "text": "页面打开了，",
+          "highlight": []
+        },
+        {
+          "text": "自己开始播放。，",
+          "highlight": []
+        },
+        {
+          "text": "全程我没碰一下鼠标。",
+          "highlight": []
+        }
+      ],
+      "on_screen": "evaluate()：结构化提取",
+      "visual_action": "播放 D3_数据提取.mp4：HN 提取 + JSON 叠加面板"
+    },
+    {
+      "id": "d4",
+      "kind": "demo",
+      "story_ref": "s3",
+      "narration": "我自己也在本机实测了一遍：语义定位搜索框、逐字打字、提交表单——一样的真实。",
+      "subtitles": [
+        {
+          "text": "我自己也在本机实测了一遍：语义定位搜索框，逐字打字，",
+          "highlight": []
+        },
+        {
+          "text": "提交表单——一样的真实。，",
+          "highlight": []
+        }
+      ],
+      "on_screen": "全流程无人参与",
+      "visual_action": "播放 D4_表单全流程.mp4：五步表单操作"
+    },
+    {
+      "id": "handoff",
+      "kind": "concept",
+      "story_ref": "s3",
+      "narration": "登录和验证码它会交还给人，处理完再接管回来。人和 AI，各干各擅长的。",
+      "subtitles": [
+        {
+          "text": "登录和验证码它会交还给人，",
+          "highlight": []
+        },
+        {
+          "text": "处理完再接管回来。，",
+          "highlight": []
+        },
+        {
+          "text": "人和 AI，各干各擅长的。",
+          "highlight": []
+        }
+      ],
+      "on_screen": "handOff()：人机交接",
+      "visual_action": "图示：Agent 光标与人手光标在浏览器窗口间交接，双向箭头"
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "story_ref": "s3",
+      "narration": "工作文档、自己的笔记，都可以交给它。你想让 Agent 操作你的浏览器吗？评论区聊。",
+      "subtitles": [
+        {
+          "text": "工作文档、自己的笔记，都可以交给它。",
+          "highlight": []
+        },
+        {
+          "text": "你想让 Agent 操作你的浏览器吗？，评论区聊。",
+          "highlight": []
+        }
+      ],
+      "on_screen": "你想让 Agent 操作浏览器吗？",
+      "visual_action": "三个应用场景标签浮入，结尾互动问题放大停留"
+    }
+  ],
+  "insight_statement": "语义快照加人机交接，让浏览器第一次成为 Agent 的工作界面，而不是人的专属工具",
+  "total_word_count": 312,
+  "timing": {
+    "hook": 6.39,
+    "intro": 8.44,
+    "d1": 6.04,
+    "d2": 4.87,
+    "d3": 5.2,
+    "d4": 5.96,
+    "handoff": 5.3,
+    "outro": 5.42
+  }
+}

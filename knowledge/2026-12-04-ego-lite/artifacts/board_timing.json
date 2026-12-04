@@ -1,0 +1,119 @@
+{
+  "duration": 52.43333333333333,
+  "intro_seconds": 2.0,
+  "audio_start": 2.0,
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "start": 2.0,
+      "duration": 6.79,
+      "media": null
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "start": 8.79,
+      "duration": 8.84,
+      "media": null
+    },
+    {
+      "id": "kb03",
+      "seg": "d1",
+      "start": 17.630000000000003,
+      "duration": 6.44,
+      "media": {
+        "source": "assets/footage/off_usage_task.mp4",
+        "media_seconds": 12.0,
+        "media_start": 0.0,
+        "media_end": 12.0,
+        "scene_seconds": 6.44,
+        "playback_rate": 1.8633540372670807,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb04",
+      "seg": "d2",
+      "start": 24.07,
+      "duration": 5.2700000000000005,
+      "media": {
+        "source": "assets/footage/off_usage_spaces.mp4",
+        "media_seconds": 7.0,
+        "media_start": 0.0,
+        "media_end": 7.0,
+        "scene_seconds": 5.2700000000000005,
+        "playback_rate": 1.3282732447817835,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb05",
+      "seg": "d3",
+      "start": 29.34,
+      "duration": 5.6000000000000005,
+      "media": {
+        "source": "assets/footage/off_usage_done.mp4",
+        "media_seconds": 7.5,
+        "media_start": 0.0,
+        "media_end": 7.5,
+        "scene_seconds": 5.6000000000000005,
+        "playback_rate": 1.3392857142857142,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb06",
+      "seg": "d4",
+      "start": 34.94,
+      "duration": 6.36,
+      "media": {
+        "source": "assets/footage/d2_search.mp4",
+        "media_seconds": 11.233008,
+        "media_start": 0.0,
+        "media_end": 11.23,
+        "scene_seconds": 6.36,
+        "playback_rate": 1.7657232704402515,
+        "viewport": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "muted": true
+      }
+    },
+    {
+      "id": "kb07",
+      "seg": "handoff",
+      "start": 41.3,
+      "duration": 5.7,
+      "media": null
+    },
+    {
+      "id": "kb08",
+      "seg": "outro",
+      "start": 47.0,
+      "duration": 5.433333333333328,
+      "media": null
+    }
+  ]
+}

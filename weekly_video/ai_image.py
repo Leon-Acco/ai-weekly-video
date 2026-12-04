@@ -25,11 +25,11 @@ log = logging.getLogger("ai_image")
 PROJ_ROOT = Path(__file__).resolve().parent.parent
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
-OM_ENV = Path("~/workspace/python/projects/OpenMontage/.env")
+OM_ENV = Path(os.path.expanduser("~/workspace/python/projects/OpenMontage/.env"))
 
 # ToAPIs：用户指定的 AI 生成统一网关（记忆 toapis-api-gateway：大陆必须用 toapis.cn）
 # 密钥复用 OpenMontage/.env 的 TOAPIS_API_KEY / TOAPIS_BASE_URL；生图模型 gpt-image-2
-OM_ENV = Path("~/workspace/python/projects/OpenMontage/.env")
+OM_ENV = Path(os.path.expanduser("~/workspace/python/projects/OpenMontage/.env"))
 
 def _toapis_creds() -> dict:
     creds = {}

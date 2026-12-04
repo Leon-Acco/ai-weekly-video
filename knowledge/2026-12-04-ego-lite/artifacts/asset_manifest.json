@@ -1,0 +1,50 @@
+{
+  "revision": "technical-board-light-v1",
+  "entries": [
+    {
+      "kind": "background_image",
+      "path": "assets/knowledge/cover-background.png",
+      "provenance": "浅色文档、知识库与连接网络主题插画；预设程序化绘制，非实测数据，不调用图像生成服务"
+    },
+    {
+      "kind": "font",
+      "path": "assets/knowledge/fonts/regular.ttf",
+      "provenance": "用户本机字体导出，仅本地渲染，不公开分发"
+    },
+    {
+      "kind": "font",
+      "path": "assets/knowledge/fonts/bold.ttf",
+      "provenance": "用户本机字体导出，仅本地渲染，不公开分发"
+    },
+    {
+      "kind": "runtime",
+      "path": "assets/knowledge/gsap.min.js",
+      "provenance": "固定版HyperFrames CLI随带的GSAP，保留原许可头"
+    },
+    {
+      "kind": "audio",
+      "path": "assets/knowledge/bed.mp3",
+      "provenance": "本地合成原创轻音床，不包含参考片声音"
+    },
+    {
+      "kind": "brand_mark",
+      "path": "assets/knowledge/mark.png",
+      "provenance": "用户提供的黑白手绘标识，仅裁边去白，不重绘，不推断AI生成来源"
+    },
+    {
+      "kind": "vector_icon",
+      "path": "assets/knowledge/icons/document.svg",
+      "provenance": "统一原创教学SVG图示，由声明式分镜显式引用，未复制参考片图片"
+    },
+    {
+      "kind": "vector_icon",
+      "path": "assets/knowledge/icons/model.svg",
+      "provenance": "统一原创教学SVG图示，由声明式分镜显式引用，未复制参考片图片"
+    },
+    {
+      "kind": "vector_icon",
+      "path": "assets/knowledge/icons/person.svg",
+      "provenance": "统一原创教学SVG图示，由声明式分镜显式引用，未复制参考片图片"
+    }
+  ]
+}

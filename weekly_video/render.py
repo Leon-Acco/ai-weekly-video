@@ -30,9 +30,12 @@ EGO_BROWSER = "/Applications/ego lite.app/Contents/MacOS/ego lite"
 
 W, H = 1080, 1920
 # 窗口几何：内容带 168~1330；窗口 240~1160；字幕带 1210~1330；品牌块 1560
-WIN = {"left": 60, "right": 60, "top": 240, "bar": 56, "bottom": 1160}
-CAP_TOP = 1398
-BRAND_TOP = 1560
+WIN = {"left": 60, "right": 60, "top": 380, "bar": 56, "bottom": 1150}
+CAP_TOP = 1180
+BRAND_TOP = 1380
+# HyperFrames 多挂载渲染的采集区比 1920 少底部 84px（未填充画布=白条，2026-12-04 定位）；
+# 渲染完成后用品牌暗色覆盖（该区域本就无内容，视觉等价于根背景）
+WHITE_STRIP_FIX = {"y": 1824, "h": 96, "color": "0x0a0e14"}
 
 FONT_FACE = """
     @font-face { font-family: 'PingFangLocal'; src: local('PingFang SC'); }
@@ -42,6 +45,12 @@ FONT_FACE = """
 
 def load_playbook() -> dict:
     with open(PLAYBOOK_PATH, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def _load_config() -> dict:
+    """读 config.yaml（gap 等运行参数与 tts 共用同一来源）"""
+    with open(PROJ_ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
@@ -86,12 +95,13 @@ BASE_CSS = f"""
       bottom: 0; overflow: hidden; background: #fff; }}
     .bview img {{ position: absolute; left: 0; top: 0; width: 100%; }}
     /* 逐句字幕（电影式：轻盈底、适中字号、底部字幕带） */
-    .cap {{ position: absolute; left: 30px; right: 30px; top: {CAP_TOP}px;
+    .cap {{ position: absolute; left: 130px; right: 130px; top: {CAP_TOP}px;
       min-height: 64px; display: flex; align-items: center; justify-content: center;
       padding: 10px 20px; box-sizing: border-box; }}
     .cap span {{ font-size: 34px; font-weight: 600; color: #ffffff;
       line-height: 1.3; text-align: center; letter-spacing: 1.5px;
       text-shadow: 0 2px 12px rgba(6,9,14,1), 0 0 4px rgba(6,9,14,0.9); }}
+    .cap .hl {{ color: #4d9fff; font-weight: 900; }}
     /* 数据浮层（用户视角标注卡） */
     .dchip {{ position: absolute; padding: 18px 30px; border-radius: 16px;
       background: rgba(6,9,14,0.78); border-left: 5px solid #22d3ee;
@@ -100,7 +110,7 @@ BASE_CSS = f"""
     .dchip-value {{ margin-top: 8px; font-size: 38px; font-weight: 800; color: #22d3ee;
       font-family: 'Inter', 'PingFangLocal', sans-serif; }}
     /* 固定品牌块（全程驻留） */
-    .bbrand {{ position: absolute; left: 40px; right: 40px; top: {BRAND_TOP}px;
+    .bbrand {{ position: absolute; left: 60px; right: 150px; top: {BRAND_TOP}px;
       display: flex; align-items: center; justify-content: center; gap: 22px; }}
     .bbrand .bb-logo {{ font-family: 'Archivo Black', sans-serif; font-size: 44px;
       color: #3b82f6; letter-spacing: 2px; }}
@@ -131,6 +141,22 @@ def _brand(vol: int, seg_label: str) -> str:
             f'<div class="bb-seg">{seg_label} · VOL.{vol:02d}</div></div>')
 
 
+def _cues_for(sc: dict, lang: str) -> list:
+    """取该语言的逐句字幕：cues_{lang} 优先，缺省回退共享 cues。"""
+    return sc.get(f"cues_{lang}") or sc.get("cues") or []
+
+
+def _rich(text: str, highlights: list | None) -> str:
+    """字幕关键词高亮：把 highlight 命中的词包成 .hl span（品牌蓝加粗）。"""
+    import html as _html
+    safe = _html.escape(text)
+    for w in highlights or []:
+        w = str(w).strip()
+        if w and w in safe:
+            safe = safe.replace(_html.escape(w), f'<span class="hl">{_html.escape(w)}</span>')
+    return safe
+
+
 def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
                       seg_label: str, plate_path: Path, lang: str) -> str:
     """滚动剧场：浏览器窗口 + 长图按句节拍滚动 + 逐句字幕 + 品牌块。
@@ -141,7 +167,7 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     plate_img = Image.open(plate_path)
     pw, phh = plate_img.size
     view_w = W - WIN["left"] - WIN["right"]            # 960
-    view_h = WIN["bottom"] - WIN["top"] - WIN["bar"]   # 864
+    view_h = WIN["bottom"] - WIN["top"] - WIN["bar"]   # 714
     # 自适应缩放：已裁正文栏（≤1500px 宽）→ 1.0× 全宽可读；
     # 未裁全宽页（>1500px）→ 1.6× 用户视角放大
     ZOOM = 1.6 if pw > 1500 else 1.0
@@ -149,12 +175,15 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     disp_h = disp_w * phh / pw                          # 放大后长图高度
     scroll_range = max(disp_h - view_h, 0)
     x_off = -(disp_w - view_w) / 2                      # 水平居中（内容栏）
+    # 短图（高度不足窗口）：强制铺满窗口（object-fit: cover），消灭漏底白块；
+    # 不滚动，走慢推动画
+    short_img = disp_h < view_h
     img_src = f"assets/{comp_id}{plate_path.suffix}"
 
     claim = (sc.get(f"text_overlay_{lang}") or sc.get("text_overlay")
              or sc.get("claim") or "")
     domain = sc.get("domain", "")
-    cues = sc.get("cues") or []
+    cues = _cues_for(sc, lang)
     waypoints = sc.get("waypoints") or []
 
     body = f"""
@@ -166,13 +195,14 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         <div class="burl">{domain}</div>
       </div>
       <div class="bview"><img id="{comp_id}-shot" src="{img_src}" alt=""
-           style="width: {disp_w:.0f}px; height: auto; left: {x_off:.0f}px;"></div>
+           style="{f'width: 100%; height: 100%; object-fit: cover;' if short_img else
+                  f'width: {disp_w:.0f}px; height: auto; left: {x_off:.0f}px;'}"></div>
     </div>
     <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
     {_brand(vol, seg_label)}
     """
     css = f"""
-    #{comp_id}-claim {{ position: absolute; left: 60px; top: 172px; right: 60px;
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 300px; right: 60px;
       font-size: 44px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
       display: flex; justify-content: space-between; align-items: flex-end; }}
     #{comp_id}-claim::after {{ content: '{(sc.get("source_note") or "")}'; font-size: 24px;
@@ -191,14 +221,15 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
             f'tl.to("#{comp_id}-shot", {{ y: {-round(frac * scroll_range)}, '
             f'duration: 0.9, ease: "power2.inOut" }}, {t});')
     # 逐句字幕条：长句在逗号处拆分为多段，均分该句时长
-    caps = []  # (t, dur, text)
+    caps = []  # (t, dur, text, highlight)
     for i, cue in enumerate(cues):
         start = cue["t"] if i > 0 else 0.15
         cend = cues[i + 1]["t"] if i + 1 < len(cues) else dur
         cdur = max(round(cend - start, 2), 0.8)
         text = cue["text"].rstrip("。")
+        hl = cue.get("highlight")
         if len(text) <= 19:
-            caps.append((start, cdur, text))
+            caps.append((start, cdur, text, hl))
         else:
             import re as _re
             parts = [x for x in _re.split(r"(?<=[，；：])", text) if x.strip()]
@@ -213,18 +244,18 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
             seg_d = cdur / len(merged)
             for j, x in enumerate(merged):
                 caps.append((round(start + j * seg_d, 2), round(seg_d, 2),
-                             x.strip("，").rstrip("。；：")))
-    for i, (start, cdur, text) in enumerate(caps):
+                             x.strip("，").rstrip("。；："), hl))
+    for i, (start, cdur, text, hl) in enumerate(caps):
         body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
-                 f'data-duration="{cdur}"><span>{text}</span></div>')
+                 f'data-duration="{cdur}"><span>{_rich(text, hl)}</span></div>')
         tweens.append(
             f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
             f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
-    # 数据浮层：路点处的关键数据 chip（用户化标注，绿色高亮风格）
+    # 数据浮层：路点处的关键数据 chip（用户化标注，绿色高亮风格；限制在窗口内）
     chips = sc.get("chips") or []
     for i, (t, label, value) in enumerate(chips):
-        top = 300 + i * 165
-        side = "left: 90px;" if i % 2 == 0 else "right: 90px;"
+        top = WIN["top"] + 60 + i * 155
+        side = "left: 110px;" if i % 2 == 0 else "right: 130px;"
         body += (f'<div class="dchip" id="{comp_id}-chip{i}" data-start="{float(t) + 0.9:.2f}" '
                  f'data-duration="2.6">'
                  f'<div class="dchip-label">{label}</div>'
@@ -237,8 +268,13 @@ def comp_scroll_story(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         tweens.append(
             f'tl.to("#{comp_id}-chip{i}", {{ opacity: 0, duration: 0.3 }}, {float(t) + 0.9 + 2.3:.2f});')
 
+    # 短图场景：慢推（铺满后推近，无位移）
+    if short_img:
+        tweens.append(
+            f'tl.fromTo("#{comp_id}-shot", {{ scale: 1.0 }}, {{ scale: 1.12, duration: {dur}, '
+            f'ease: "none", transformOrigin: "50% 40%" }}, 0);')
     # 无路点场景（hook / 短图）：停在指定位置 + 慢推
-    if not waypoints and sc.get("plate_frac") is not None:
+    elif not waypoints and sc.get("plate_frac") is not None:
         tweens.append(
             f'tl.set("#{comp_id}-shot", {{ y: {-round(sc["plate_frac"] * scroll_range)} }}, 0);')
         tweens.append(
@@ -299,28 +335,38 @@ def comp_data_card(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
     rows = sc.get("data_rows") or []
     stat = sc.get("stat")
-    cues = sc.get("cues") or []
+    cues = _cues_for(sc, lang)
     body = ""
+    bg_css = ""
     if bg_image:
         body = (f'<div class="bghold" data-layout-ignore>'
                 f'<img src="assets/{comp_id}-bg{bg_image.suffix}" alt=""></div>'
                 f'<div class="bgdim" data-layout-ignore></div>')
+        # 真实页面底图（多为亮色白底）必须重暗化，否则白字数据卡不可读
+        bg_css = """
+    .bghold { position: absolute; inset: 0; overflow: hidden; }
+    .bghold img { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      object-fit: cover; }
+    .bgdim { position: absolute; inset: 0;
+      background: linear-gradient(rgba(10,10,11,0.80), rgba(10,10,11,0.88)); }
+    """
     body += f"""
     <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
     {_brand(vol, seg_label)}
     """
     css = f"""
-    #{comp_id}-claim {{ position: absolute; left: 60px; top: 180px; right: 60px;
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 300px; right: 60px;
       font-size: 48px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
       display: flex; justify-content: space-between; align-items: flex-end; }}
     #{comp_id}-claim::after {{ content: '{(sc.get("source_note") or "")}'; font-size: 24px;
       color: #8b98a9; font-weight: 400; }}
     """
+    css += bg_css
     tweens = [
         f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, y: 24 }}, '
         f'{{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }}, 0.25);',
     ]
-    top = 300
+    top = WIN['top'] + 40   # claim(300) 之下，行起点
     if stat:
         body += (f'<div id="{comp_id}-stat" class="clip en brand" data-start="0.4" '
                  f'data-duration="20">{stat}</div>')
@@ -356,7 +402,7 @@ def comp_data_card(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         cend = cues[i + 1]["t"] if i + 1 < len(cues) else dur
         cdur = max(round(cend - start, 2), 0.8)
         body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
-                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+                 f'data-duration="{cdur}"><span>{_rich(cue["text"].rstrip("。"), cue.get("highlight"))}</span></div>')
         tweens.append(
             f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
             f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
@@ -369,10 +415,18 @@ def comp_ai_visual(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     """AI 生成图场景：全幅慢推 + 大字断言 + 逐句字幕（氛围/示意，标注 AI-GENERATED）"""
     img_src = f"assets/{comp_id}{img_path.suffix}"
     claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
-    cues = sc.get("cues") or []
+    cues = _cues_for(sc, lang)
+    # 片头封面卡（用户 2026-12-04 要求：居中标注"第几周"+ 该周日期范围）
+    cover = ""
+    if sc.get("cover_title"):
+        cover_sub = sc.get("cover_sub") or ""
+        cover = (f'<div id="{comp_id}-cover" class="clip" data-start="0.2" data-duration="20">'
+                 f'<div class="cover-title">{sc["cover_title"]}</div>'
+                 f'<div class="cover-sub">{cover_sub}</div></div>')
     body = f"""
     <div class="bghold" data-layout-ignore><img id="{comp_id}-bg" src="{img_src}" alt=""></div>
     <div class="bgdim" data-layout-ignore></div>
+    {cover}
     <div id="{comp_id}-claim" class="clip" data-start="0.15" data-duration="20">{claim}</div>
     <div id="{comp_id}-tag" class="clip en" data-start="0.3" data-duration="20">AI-GENERATED</div>
     {_brand(vol, seg_label)}
@@ -383,26 +437,48 @@ def comp_ai_visual(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
       object-fit: cover; }}
     .bgdim {{ position: absolute; inset: 0;
       background: linear-gradient(rgba(10,10,11,0.35), rgba(10,10,11,0.55)); }}
-    #{comp_id}-claim {{ position: absolute; left: 60px; top: 180px; right: 60px;
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 300px; right: 60px;
       font-size: 56px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
       text-shadow: 0 4px 24px rgba(10,10,11,0.8);
       display: flex; justify-content: space-between; align-items: flex-end; }}
-    #{comp_id}-tag {{ position: absolute; right: 60px; top: 246px; font-size: 22px;
+    #{comp_id}-tag {{ position: absolute; right: 60px; top: 366px; font-size: 22px;
       letter-spacing: 4px; color: rgba(242,245,249,0.55); }}
     """
-    tweens = [
-        f'tl.fromTo("#{comp_id}-bg", {{ scale: 1.08 }}, {{ scale: 1.18, duration: {dur}, '
-        f'ease: "none" }}, 0);',
-        f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, filter: "blur(8px)" }}, '
-        f'{{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }}, 0.15);',
-        f'tl.fromTo("#{comp_id}-tag", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.3);',
-    ]
+    if sc.get("cover_title"):
+        css += f"""
+    #{comp_id}-cover {{ position: absolute; left: 0; right: 0; top: 42%;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      text-shadow: 0 6px 30px rgba(10,10,11,0.9); }}
+    #{comp_id}-cover .cover-title {{ font-size: 64px; font-weight: 800; color: #f2f5f9;
+      letter-spacing: 6px; }}
+    #{comp_id}-cover .cover-sub {{ font-size: 34px; font-weight: 600; color: #4d9fff;
+      letter-spacing: 3px; }}
+    """
+        tweens = [
+            f'tl.fromTo("#{comp_id}-bg", {{ scale: 1.08 }}, {{ scale: 1.18, duration: {dur}, '
+            f'ease: "none" }}, 0);',
+            f'tl.fromTo("#{comp_id}-cover", {{ opacity: 0, scale: 0.92 }}, '
+            f'{{ opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }}, 0.2);',
+            f'tl.to("#{comp_id}-cover", {{ opacity: 0, scale: 1.04, duration: 0.4, '
+            f'ease: "power2.in" }}, 4.4);',
+            f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, filter: "blur(8px)" }}, '
+            f'{{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }}, 0.15);',
+            f'tl.fromTo("#{comp_id}-tag", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.3);',
+        ]
+    else:
+        tweens = [
+            f'tl.fromTo("#{comp_id}-bg", {{ scale: 1.08 }}, {{ scale: 1.18, duration: {dur}, '
+            f'ease: "none" }}, 0);',
+            f'tl.fromTo("#{comp_id}-claim", {{ opacity: 0, filter: "blur(8px)" }}, '
+            f'{{ opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }}, 0.15);',
+            f'tl.fromTo("#{comp_id}-tag", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0.3);',
+        ]
     for i, cue in enumerate(cues):
         start = cue["t"] if i > 0 else 0.15
         cend = cues[i + 1]["t"] if i + 1 < len(cues) else dur
         cdur = max(round(cend - start, 2), 0.8)
         body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
-                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+                 f'data-duration="{cdur}"><span>{_rich(cue["text"].rstrip("。"), cue.get("highlight"))}</span></div>')
         tweens.append(
             f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
             f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
@@ -415,7 +491,7 @@ def comp_window_image(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     """窗口图片场景：真实文章配图在浏览器窗口内慢推 + 断言 + 逐句字幕"""
     img_src = f"assets/{comp_id}{img_path.suffix}"
     claim = sc.get(f"text_overlay_{lang}") or sc.get("text_overlay") or ""
-    cues = sc.get("cues") or []
+    cues = _cues_for(sc, lang)
     body = f"""
     <div class="bwin" id="{comp_id}-win">
       <div class="bbar">
@@ -429,7 +505,7 @@ def comp_window_image(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
     {_brand(vol, seg_label)}
     """
     css = f"""
-    #{comp_id}-claim {{ position: absolute; left: 60px; top: 172px; right: 60px;
+    #{comp_id}-claim {{ position: absolute; left: 60px; top: 300px; right: 60px;
       font-size: 44px; font-weight: 800; color: #f2f5f9; letter-spacing: 2px;
       display: flex; justify-content: space-between; align-items: flex-end; }}
     #{comp_id}-claim::after {{ content: '{(sc.get("source_note") or "")}'; font-size: 24px;
@@ -448,7 +524,7 @@ def comp_window_image(pb: dict, sc: dict, comp_id: str, dur: float, vol: int,
         cend = (cues[i + 1]["t"] if i + 1 < len(cues) else dur)
         cdur = max(round(cend - start, 2), 0.8)
         body += (f'<div class="cap" id="{comp_id}-cap{i}" data-start="{start}" '
-                 f'data-duration="{cdur}"><span>{cue["text"].rstrip("。")}</span></div>')
+                 f'data-duration="{cdur}"><span>{_rich(cue["text"].rstrip("。"), cue.get("highlight"))}</span></div>')
         tweens.append(
             f'tl.fromTo("#{comp_id}-cap{i}", {{ opacity: 0, y: 18 }}, '
             f'{{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, {start});')
@@ -484,7 +560,8 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
         hosts, cursor = [], 0.0
         for sc in plan["scenes"]:
             comp_id = sc["id"]
-            dur = sc["seconds"]
+            # 语言级时长：seconds_{lang} 优先（双语各自对齐实测音轨），缺省共享 seconds
+            dur = sc.get(f"seconds_{lang}") or sc["seconds"]
             st = sc["type"]
             seg_label = SEG_LABELS.get(sc["seg"], "")
             if st == "scroll_story":
@@ -547,9 +624,10 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
             (rdir / "compositions" / f"{comp_id}.html").write_text(html, encoding="utf-8")
             hosts.append((comp_id, round(cursor, 2), dur))
             nxt = plan["scenes"][min(plan["scenes"].index(sc) + 1, len(plan["scenes"]) - 1)]
-            # 段间间隔须与音轨拼接 GAP 一致（0.3s），否则视频每段比音频早 0.1s、
-            # 累计漂移且片尾 outro 语音被截断；段内连续（音频无停顿）
-            step_gap = 0.3 if nxt["seg"] != sc["seg"] else 0.0
+            # 段间间隔须与音轨拼接 GAP 一致（config voice.gap_seconds），
+            # 否则视频每段比音频早、累计漂移且片尾 outro 语音被截断；段内连续（音频无停顿）
+            step_gap = float(_load_config().get("voice", {}).get("gap_seconds", 0.4)) \
+                if nxt["seg"] != sc["seg"] else 0.0
             cursor += dur + step_gap
         total = round(cursor, 2)
 
@@ -605,6 +683,17 @@ def run_render(ep_dir: Path, force: bool = False, langs: list[str] | None = None
                                cwd=rdir, capture_output=True, text=True, timeout=1500, env=env)
             info["video"] = str(out) if (r.returncode == 0 and out.exists()) else None
             log.info(f"[{lang}] {'成片 → ' + str(out) if info['video'] else '渲染失败'}")
+            # 修复多挂载渲染的底部未填充白条（全局层，见 WHITE_STRIP_FIX 注释）
+            if info["video"]:
+                fx = out.with_suffix(".fix.mp4")
+                subprocess.run(
+                    ["ffmpeg", "-y", "-loglevel", "error", "-i", str(out),
+                     "-vf", (f"drawbox=x=0:y={WHITE_STRIP_FIX['y']}:w=1080:h={WHITE_STRIP_FIX['h']}:"
+                             f"color={WHITE_STRIP_FIX['color']}:t=fill"),
+                     "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-c:a", "copy",
+                     str(fx)], check=True)
+                fx.replace(out)
+                log.info(f"[{lang}] 底部白条已覆盖（品牌暗色）")
     return {"ok": ok, "built": built}
 
 

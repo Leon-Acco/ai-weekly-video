@@ -1,0 +1,19 @@
+{
+  "stage": "compose",
+  "status": "completed",
+  "updated_at": "2026-12-04T08:36:14.675675+00:00",
+  "human_approved": true,
+  "artifacts": [
+    "artifacts/narration_alignment.json",
+    "artifacts/board_plan.json",
+    "renders/hf-knowledge-board/index.html",
+    "renders/AI-Knowledge.zh.mp4"
+  ],
+  "partial_progress": {
+    "revision": "creator-v3-official-footage",
+    "duration": 52.43,
+    "format": "1920x1080"
+  },
+  "notes": "v3 官方素材版：三段演示截取自官方文档视频（任务下发/独立Space/自动播放，creator 出镜），一段为本机 CDP 实录交叉验证；旁白 v3 体验叙事并织入官网卖点（免费/Chrome 登录态/独立 Space）；hook 泄漏'走'经隔离头检定位裁剪（0.40s），成片头部转写确认无残留；hyperframes check 通过。未做人耳完整听审。",
+  "error": null
+}

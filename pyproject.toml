@@ -22,7 +22,8 @@ dependencies = [
 
 [tool.uv.sources]
 # 本地 VoiceStudio 仓库的 omnivoice 包（torch 等大依赖走 uv 全局缓存，不重复下载）
-omnivoice = { path = "/Users/zhangchao/workspace/agent/open-source/VoiceStudio" }
+# 相对路径约定：VoiceStudio 克隆到 ~/workspace/agent/open-source/（仓库的上级同级，见 SETUP.md）
+omnivoice = { path = "../../open-source/VoiceStudio" }
 
 [project.scripts]
 weekly-video = "weekly_video.cli:main"

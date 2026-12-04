@@ -289,7 +289,7 @@ def main():
     sp = sub.add_parser("tts", help="OmniVoice 配音（zh/en）→ narration.{zh,en}.mp3")
     ep_args(sp)
     sp.add_argument("--force", action="store_true")
-    sp.add_argument("--lang", help="逗号分隔语言，例如 zh；默认 zh,en")
+    sp.add_argument("--lang", help="逗号分隔语言，例如 zh,en；默认 zh（en 按需显式指定）")
     try:
         from weekly_video import tts as tts_mod
         if hasattr(tts_mod, "run_tts"):

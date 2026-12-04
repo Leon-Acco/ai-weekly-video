@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "style": "technical-board-light",
+  "reference_application": "学习参考片的图示对象、逐步出现与数据流；不复制灰黑底、水印、声音或图片。沿用已确认中文口播；演示场景嵌入本机实测录屏 footage。",
+  "scenes": [
+    {
+      "id": "kb01",
+      "seg": "hook",
+      "title": "我把任务丢给了浏览器",
+      "nodes": [
+        {
+          "id": "human",
+          "kind": "person",
+          "x": 120,
+          "y": 330,
+          "w": 260,
+          "h": 250,
+          "label": "普通浏览器：人来点",
+          "font_size": 48
+        },
+        {
+          "id": "agent",
+          "kind": "model",
+          "x": 1540,
+          "y": 330,
+          "w": 260,
+          "h": 250,
+          "label": "ego-lite：Agent 来开",
+          "font_size": 48
+        },
+        {
+          "id": "neq",
+          "kind": "label",
+          "x": 810,
+          "y": 330,
+          "w": 260,
+          "h": 210,
+          "label": "专为 AI",
+          "font_size": 128,
+          "body": "≠",
+          "show": 1,
+          "role": "muted"
+        },
+        {
+          "id": "tag",
+          "kind": "label",
+          "x": 640,
+          "y": 690,
+          "w": 640,
+          "h": 70,
+          "label": "Chromium · 人机共用",
+          "font_size": 48,
+          "show": 2
+        },
+        {
+          "id": "name",
+          "kind": "label",
+          "x": 640,
+          "y": 200,
+          "w": 640,
+          "h": 70,
+          "label": "ego-lite",
+          "font_size": 72,
+          "show": 2
+        }
+      ],
+      "edges": [
+        {
+          "id": "h-to-a",
+          "from": "human",
+          "to": "agent",
+          "show": 0,
+          "label": "谁来开？",
+          "hide": 2,
+          "label_x": 640,
+          "label_y": 250
+        }
+      ],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 0,
+          "target": "neq",
+          "delay": 0.5
+        },
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "tag",
+          "delay": 0.4
+        },
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "name",
+          "delay": 0.4
+        }
+      ]
+    },
+    {
+      "id": "kb02",
+      "seg": "intro",
+      "title": "ego-lite：人和 AI Agent 共用",
+      "nodes": [
+        {
+          "id": "k1",
+          "kind": "label",
+          "x": 210,
+          "y": 380,
+          "w": 460,
+          "h": 110,
+          "label": "① 任务空间",
+          "font_size": 60,
+          "show": 0
+        },
+        {
+          "id": "k2",
+          "kind": "label",
+          "x": 730,
+          "y": 380,
+          "w": 460,
+          "h": 110,
+          "label": "② 语义快照",
+          "font_size": 60,
+          "show": 1
+        },
+        {
+          "id": "k3",
+          "kind": "label",
+          "x": 1250,
+          "y": 380,
+          "w": 460,
+          "h": 110,
+          "label": "③ 人机交接",
+          "font_size": 60,
+          "show": 2
+        },
+        {
+          "id": "badge",
+          "kind": "label",
+          "x": 640,
+          "y": 640,
+          "w": 640,
+          "h": 70,
+          "label": "以下四段：本机实测录制",
+          "font_size": 42,
+          "show": 4,
+          "role": "muted"
+        },
+        {
+          "id": "doc",
+          "kind": "document",
+          "x": 810,
+          "y": 180,
+          "w": 300,
+          "h": 130,
+          "label": "ego-browser skill v2.2.1",
+          "show": 0,
+          "font_size": 48
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 0,
+          "target": "k1",
+          "delay": 0.2
+        },
+        {
+          "kind": "fade",
+          "cue": 1,
+          "target": "k2",
+          "delay": 0.2
+        },
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "k3",
+          "delay": 0.2
+        },
+        {
+          "kind": "fade",
+          "cue": 4,
+          "target": "badge",
+          "delay": 0.3
+        }
+      ]
+    },
+    {
+      "id": "kb03",
+      "seg": "d1",
+      "title": "官方演示：任务下发 → 专属工作区",
+      "footage": {
+        "path": "assets/footage/off_usage_task.mp4",
+        "media_start": 0,
+        "media_end": 12.0,
+        "source_tag": "官方文档演示视频 egolite.ai/docs：任务下发与专属工作区",
+        "privacy_reviewed": true,
+        "fit_duration": true
+      },
+      "nodes": [
+        {
+          "id": "d1tail",
+          "kind": "label",
+          "x": 560,
+          "y": 750,
+          "w": 800,
+          "h": 60,
+          "label": "无障碍树 + 引用编号 @ref",
+          "font_size": 42,
+          "show": 1
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 1,
+          "target": "d1tail",
+          "delay": 0.2
+        }
+      ]
+    },
+    {
+      "id": "kb04",
+      "seg": "d2",
+      "title": "官方演示：每个任务独立 Space",
+      "footage": {
+        "path": "assets/footage/off_usage_spaces.mp4",
+        "media_start": 0,
+        "media_end": 7.0,
+        "source_tag": "官方文档演示视频：独立 Space 总览",
+        "privacy_reviewed": true,
+        "fit_duration": true
+      },
+      "nodes": [
+        {
+          "id": "d2tail",
+          "kind": "label",
+          "x": 560,
+          "y": 750,
+          "w": 800,
+          "h": 60,
+          "label": "按可见名称定位 → 填入 → 提交",
+          "font_size": 42,
+          "show": 2
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "d2tail",
+          "delay": 0.2
+        }
+      ]
+    },
+    {
+      "id": "kb05",
+      "seg": "d3",
+      "title": "官方演示：任务完成，自动播放",
+      "footage": {
+        "path": "assets/footage/off_usage_done.mp4",
+        "media_start": 0,
+        "media_end": 7.5,
+        "source_tag": "官方文档演示视频：任务完成自动播放",
+        "privacy_reviewed": true,
+        "fit_duration": true
+      },
+      "nodes": [
+        {
+          "id": "d3tail",
+          "kind": "label",
+          "x": 560,
+          "y": 750,
+          "w": 800,
+          "h": 60,
+          "label": "evaluate() → 5 条标题 + 链接",
+          "font_size": 42,
+          "show": 2
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "d3tail",
+          "delay": 0.2
+        }
+      ]
+    },
+    {
+      "id": "kb06",
+      "seg": "d4",
+      "title": "本机实测：语义操作一遍过",
+      "footage": {
+        "path": "assets/footage/d2_search.mp4",
+        "media_start": 0,
+        "media_end": 11.23,
+        "source_tag": "本机 ego-browser CDP 实录：GitHub 语义搜索",
+        "privacy_reviewed": true,
+        "fit_duration": true
+      },
+      "nodes": [
+        {
+          "id": "d4tail",
+          "kind": "label",
+          "x": 560,
+          "y": 750,
+          "w": 800,
+          "h": 60,
+          "label": "填表 → 勾选 → 提交 → 服务器确认",
+          "font_size": 42,
+          "show": 1
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 1,
+          "target": "d4tail",
+          "delay": 0.2
+        }
+      ]
+    },
+    {
+      "id": "kb07",
+      "seg": "handoff",
+      "title": "handOff()：人机交接",
+      "nodes": [
+        {
+          "id": "agent2",
+          "kind": "model",
+          "x": 200,
+          "y": 330,
+          "w": 260,
+          "h": 250,
+          "label": "Agent",
+          "font_size": 48
+        },
+        {
+          "id": "user",
+          "kind": "person",
+          "x": 1460,
+          "y": 330,
+          "w": 260,
+          "h": 250,
+          "label": "你",
+          "font_size": 48
+        },
+        {
+          "id": "q",
+          "kind": "label",
+          "x": 760,
+          "y": 180,
+          "w": 400,
+          "h": 70,
+          "label": "登录 / 验证码？",
+          "font_size": 42,
+          "show": 0
+        },
+        {
+          "id": "split",
+          "kind": "label",
+          "x": 760,
+          "y": 430,
+          "w": 400,
+          "h": 100,
+          "label": "handOff()",
+          "font_size": 60,
+          "body": "→ 人",
+          "show": 1
+        },
+        {
+          "id": "back",
+          "kind": "label",
+          "x": 760,
+          "y": 640,
+          "w": 400,
+          "h": 100,
+          "label": "takeOver()",
+          "font_size": 60,
+          "body": "← 接管",
+          "show": 2
+        },
+        {
+          "id": "motto",
+          "kind": "label",
+          "x": 560,
+          "y": 750,
+          "w": 800,
+          "h": 60,
+          "label": "人和 AI，各干各擅长的事",
+          "font_size": 42,
+          "show": 2
+        }
+      ],
+      "edges": [
+        {
+          "id": "give",
+          "from": "agent2",
+          "to": "user",
+          "show": 1,
+          "label": "控制权交还",
+          "label_x": 1000,
+          "label_y": 330
+        },
+        {
+          "id": "take",
+          "from": "user",
+          "to": "agent2",
+          "show": 2,
+          "label": "处理完接管",
+          "label_x": 1000,
+          "label_y": 560
+        }
+      ],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 0,
+          "target": "q",
+          "delay": 0.2
+        },
+        {
+          "kind": "travel",
+          "cue": 1,
+          "edge": "give",
+          "delay": 0.3,
+          "duration": 0.7
+        },
+        {
+          "kind": "travel",
+          "cue": 2,
+          "edge": "take",
+          "delay": 0.3,
+          "duration": 0.7
+        },
+        {
+          "kind": "fade",
+          "cue": 2,
+          "target": "motto",
+          "delay": 0.3
+        }
+      ]
+    },
+    {
+      "id": "kb08",
+      "seg": "outro",
+      "title": "你想让 Agent 操作浏览器吗？",
+      "nodes": [
+        {
+          "id": "u1",
+          "kind": "label",
+          "x": 210,
+          "y": 340,
+          "w": 460,
+          "h": 110,
+          "label": "工作文档",
+          "font_size": 48,
+          "show": 0
+        },
+        {
+          "id": "u2",
+          "kind": "label",
+          "x": 730,
+          "y": 340,
+          "w": 460,
+          "h": 110,
+          "label": "自己的笔记",
+          "font_size": 48,
+          "show": 0
+        },
+        {
+          "id": "u3",
+          "kind": "label",
+          "x": 1250,
+          "y": 340,
+          "w": 460,
+          "h": 110,
+          "label": "日常网页操作",
+          "font_size": 48,
+          "show": 0
+        },
+        {
+          "id": "u4",
+          "kind": "label",
+          "x": 460,
+          "y": 580,
+          "w": 1000,
+          "h": 90,
+          "label": "都可以交给它",
+          "font_size": 42,
+          "show": 1
+        },
+        {
+          "id": "ask",
+          "kind": "label",
+          "x": 460,
+          "y": 700,
+          "w": 1000,
+          "h": 110,
+          "label": "你想让 Agent 替你操作浏览器吗？评论区聊聊",
+          "font_size": 48,
+          "show": 1
+        }
+      ],
+      "edges": [],
+      "actions": [
+        {
+          "kind": "fade",
+          "cue": 0,
+          "target": "u4",
+          "delay": 0.3
+        },
+        {
+          "kind": "fade",
+          "cue": 1,
+          "target": "ask",
+          "delay": 0.2
+        }
+      ]
+    }
+  ]
+}

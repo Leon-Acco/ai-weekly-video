@@ -127,6 +127,55 @@ def qc_trim(wav_path: Path, target_text: str, language: str = "zh") -> dict:
     return {"ok": startswith_ok, "ratio": round(ratio, 3), "asr": asr[:60],
             "trimmed": start_t > 0.05}
 
+def clean_head_transient(wav_path: Path) -> dict:
+    """克隆声线段首瞬态爆音清理（根本修复，波形层能量检测）。
+
+    背景：克隆模式（ref_audio 续写）会在段首产生 50ms 级瞬态爆音——它不是
+    可转写文本，qc_trim 的文本定位裁剪无法捕获，且每次合成都会出现。
+    原理：定位"持续语音起点"（连续 3 个 10ms 窗 rms>0.06），若起点之前存在
+    瞬态（任一窗 rms>0.05），将起点前的全部样本置零，并在起点处加 5ms 淡入
+    防止削波咔声。干净头部（无瞬态）不动。
+    """
+    import numpy as np
+    import soundfile as sf
+    x, sr = sf.read(wav_path, dtype="float32", always_2d=True)
+    mono = x[:, 0]
+    win = max(1, round(0.010 * sr))            # 10ms 分析窗
+    scan = min(len(mono), round(0.5 * sr))     # 只扫描前 500ms
+    rms = [float(np.sqrt(np.mean(mono[i:i + win] ** 2))) for i in range(0, scan, win)]
+    # 持续语音起点：连续 ≥12 窗（120ms）rms>0.04 且均值>0.08。
+    # 旧版"连续 3 窗"会把 20~30ms 的爆音误判成语音起点而漏检（s5 实测踩坑）；
+    # 爆音最长 ~50ms，120ms 连续阈值只有真语音能撑住。
+    onset_win = None
+    run_len = 12
+    for i in range(len(rms) - run_len):
+        run = rms[i:i + run_len]
+        if min(run) > 0.04 and float(np.mean(run)) > 0.08:
+            onset_win = i
+            break
+    if onset_win is None or onset_win == 0:
+        return {"cleaned": False, "reason": "no_headroom" if onset_win == 0 else "no_onset"}
+    # 攻击 spike 防护：若起点窗能量 > 起点 60~180ms 中位数的 2.5 倍，
+    # 说明爆音贴着首字攻击——每次后移 1 窗（10ms）削掉，最多 5 窗。
+    if onset_win + 18 < len(rms):
+        med = float(np.median(rms[onset_win + 6:onset_win + 18])) or 0.08
+        moved = 0
+        while onset_win < len(rms) and rms[onset_win] > 2.5 * med and moved < 5:
+            onset_win += 1
+            moved += 1
+    head = rms[:onset_win]
+    if not head or max(head) < 0.02:
+        return {"cleaned": False, "reason": "head_clean", "onset": round(onset_win * win / sr, 3)}
+    cut = onset_win * win
+    y = x.copy()
+    y[:cut, :] = 0.0
+    fade = min(max(1, round(0.005 * sr)), len(y) - cut)
+    y[cut:cut + fade, :] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)[:, None]
+    sf.write(wav_path, y, sr, subtype="PCM_16")
+    return {"cleaned": True, "cut_seconds": round(cut / sr, 3),
+            "onset": round(onset_win * win / sr, 3)}
+
+
 def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
     """合成单段。返回是否成功。"""
     try:
@@ -163,6 +212,13 @@ def synth_segment(text: str, voice_cfg: dict, out_wav: Path, model) -> bool:
                 log.warning(f"  qc 相似度不足 ({qc['ratio']}): {qc['asr']}")
         except Exception as e:  # noqa: BLE001
             log.warning(f"  qc 跳过: {e}")
+        # 波形层段首爆音清理（克隆模式每次都会出现的系统性瞬态）
+        try:
+            hc = clean_head_transient(out_wav)
+            if hc.get("cleaned"):
+                log.info(f"  段首爆音清理：置零前 {hc['cut_seconds']}s（语音起点 {hc['onset']}s）")
+        except Exception as e:  # noqa: BLE001
+            log.warning(f"  段首清理跳过: {e}")
         return True
     except Exception as e:  # noqa: BLE001
         log.error(f"合成失败({text[:24]}...): {e}")
@@ -246,11 +302,9 @@ def _tts_one_language(lang: str, script: dict, audio_dir: Path, vcfg: dict,
 
 
 def run_tts(ep_dir: Path, force: bool = False, langs: list[str] | None = None) -> dict:
-    """为指定语言合成配音；知识项目默认中文，旧项目保持双语，模型只加载一次。"""
+    """为指定语言合成配音；默认只出中文（用户 2026-12-04 决策：en 按需显式传 --lang en），模型只加载一次。"""
     if langs is None:
-        project_path = ep_dir / "project.json"
-        project = json.loads(project_path.read_text(encoding="utf-8")) if project_path.exists() else {}
-        langs = ["zh"] if project.get("pipeline") == "knowledge-daily" else ["zh", "en"]
+        langs = ["zh"]
     if not langs or any(lang not in ("zh", "en") for lang in langs):
         raise ValueError("配音语言只支持 zh、en")
     langs = list(dict.fromkeys(langs))

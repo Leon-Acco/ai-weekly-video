@@ -1,0 +1,16 @@
+{
+  "project_id": "2026-12-04-ego-lite",
+  "series": "ai-knowledge",
+  "pipeline": "knowledge-daily",
+  "style": "ai-knowledge",
+  "date": "2026-12-04",
+  "title": "ego-lite：给 AI Agent 用的浏览器",
+  "source_doc": "/Users/zhangchao/workspace/agent/projects/ai-weekly-video/knowledge/ego-lite-source.md",
+  "visual_language": "technical-board-light",
+  "approval_mode": "final-review",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  }
+}

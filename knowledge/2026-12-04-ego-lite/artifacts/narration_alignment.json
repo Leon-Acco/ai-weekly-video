@@ -1,0 +1,256 @@
+{
+  "revision": "creator-v3-official-footage",
+  "method": "Whisper词时间戳+字符匹配；缺字区间插值",
+  "gap_seconds": 0.4,
+  "audio_seconds": 50.42,
+  "duration": 50.43333333333333,
+  "segments": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "duration": 6.39,
+      "cues": [
+        {
+          "text": "我把一个任务直接丢给了浏览器：帮我打开 YouTube，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 0.0,
+          "duration": 3.34
+        },
+        {
+          "text": "放 Never Gonna Give You Up。，",
+          "highlight": [],
+          "local_start": 3.34,
+          "start": 3.34,
+          "duration": 1.66
+        },
+        {
+          "text": "然后，它自己就完成了。",
+          "highlight": [],
+          "local_start": 5.0,
+          "start": 5.0,
+          "duration": 1.39
+        }
+      ],
+      "asr": "我把一个任务直接丢给了浏览器,帮我打开YouTube,放Never Gonna Give You Up,然后他自己就完成了。",
+      "match_ratio": 0.9815
+    },
+    {
+      "id": "intro",
+      "start": 6.79,
+      "duration": 8.44,
+      "cues": [
+        {
+          "text": "这个浏览器叫 ego-lite，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 6.79,
+          "duration": 1.94
+        },
+        {
+          "text": "人和 AI Agent 共用。，",
+          "highlight": [],
+          "local_start": 1.94,
+          "start": 8.73,
+          "duration": 1.4
+        },
+        {
+          "text": "官方说它免费，",
+          "highlight": [],
+          "local_start": 3.34,
+          "start": 10.13,
+          "duration": 1.04
+        },
+        {
+          "text": "还能直接用你 Chrome 里已登录的账号。，",
+          "highlight": [],
+          "local_start": 4.38,
+          "start": 11.17,
+          "duration": 2.5
+        },
+        {
+          "text": "这段演示，来自官方文档。",
+          "highlight": [],
+          "local_start": 6.88,
+          "start": 13.67,
+          "duration": 1.56
+        }
+      ],
+      "asr": "这个浏览器叫EgoLight，人和AI Agent 共用,官方说它免费,还能直接用你Colm里已登录的账号。这段演示来自官方文档。",
+      "match_ratio": 0.9402
+    },
+    {
+      "id": "d1",
+      "start": 15.63,
+      "duration": 6.04,
+      "cues": [
+        {
+          "text": "注意看：任务下发之后，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 15.63,
+          "duration": 1.84
+        },
+        {
+          "text": "它开了一个自己的浏览器工作区——不打扰你正在看的任何页面。，",
+          "highlight": [],
+          "local_start": 1.84,
+          "start": 17.47,
+          "duration": 4.2
+        }
+      ],
+      "asr": "注意看,任务下发之后,他开了一个自己的浏览器工作区,不打扰你正在看的任何页面。",
+      "match_ratio": 0.9714
+    },
+    {
+      "id": "d2",
+      "start": 22.07,
+      "duration": 4.87,
+      "cues": [
+        {
+          "text": "它的每个任务都有独立 Space，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 22.07,
+          "duration": 2.2
+        },
+        {
+          "text": "Agent 在哪个空间浏览，",
+          "highlight": [],
+          "local_start": 2.2,
+          "start": 24.27,
+          "duration": 1.66
+        },
+        {
+          "text": "一眼就能看到。，",
+          "highlight": [],
+          "local_start": 3.86,
+          "start": 25.93,
+          "duration": 1.01
+        }
+      ],
+      "asr": "他的每个任务都有独立Space Agent，在哪个空间浏览,一眼就能看到。",
+      "match_ratio": 0.9697
+    },
+    {
+      "id": "d3",
+      "start": 27.34,
+      "duration": 5.2,
+      "cues": [
+        {
+          "text": "几秒之后，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 27.34,
+          "duration": 0.8
+        },
+        {
+          "text": "视频找到了，",
+          "highlight": [],
+          "local_start": 0.8,
+          "start": 28.14,
+          "duration": 0.64
+        },
+        {
+          "text": "页面打开了，",
+          "highlight": [],
+          "local_start": 1.44,
+          "start": 28.78,
+          "duration": 1.18
+        },
+        {
+          "text": "自己开始播放。，",
+          "highlight": [],
+          "local_start": 2.62,
+          "start": 29.96,
+          "duration": 0.96
+        },
+        {
+          "text": "全程我没碰一下鼠标。",
+          "highlight": [],
+          "local_start": 3.58,
+          "start": 30.92,
+          "duration": 1.62
+        }
+      ],
+      "asr": "几秒之后视频找到了页面,打开了,自己开始播放,全程我没碰一下鼠标。",
+      "match_ratio": 1.0
+    },
+    {
+      "id": "d4",
+      "start": 32.94,
+      "duration": 5.96,
+      "cues": [
+        {
+          "text": "我自己也在本机实测了一遍：语义定位搜索框，逐字打字，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 32.94,
+          "duration": 4.26
+        },
+        {
+          "text": "提交表单——一样的真实。，",
+          "highlight": [],
+          "local_start": 4.26,
+          "start": 37.2,
+          "duration": 1.7
+        }
+      ],
+      "asr": "我自己也在本集识测了一遍,予以定位搜索框,逐字打字提交表单,一样的真实。",
+      "match_ratio": 0.875
+    },
+    {
+      "id": "handoff",
+      "start": 39.3,
+      "duration": 5.3,
+      "cues": [
+        {
+          "text": "登录和验证码它会交还给人，",
+          "highlight": [],
+          "local_start": 0,
+          "start": 39.3,
+          "duration": 2.24
+        },
+        {
+          "text": "处理完再接管回来。，",
+          "highlight": [],
+          "local_start": 2.24,
+          "start": 41.54,
+          "duration": 1.3
+        },
+        {
+          "text": "人和 AI，各干各擅长的。",
+          "highlight": [],
+          "local_start": 3.54,
+          "start": 42.84,
+          "duration": 1.76
+        }
+      ],
+      "asr": "登陆和验证码它会交还给人处理完,再接管回来,人和AI各干各擅长的。",
+      "match_ratio": 0.9667
+    },
+    {
+      "id": "outro",
+      "start": 45.0,
+      "duration": 5.42,
+      "cues": [
+        {
+          "text": "工作文档、自己的笔记，都可以交给它。",
+          "highlight": [],
+          "local_start": 0,
+          "start": 45.0,
+          "duration": 2.64
+        },
+        {
+          "text": "你想让 Agent 操作你的浏览器吗？，评论区聊。",
+          "highlight": [],
+          "local_start": 2.64,
+          "start": 47.64,
+          "duration": 2.78
+        }
+      ],
+      "asr": "工作文档，自己的笔记都可以交给它。你想让Agent操作你的浏览器吗?评论区聊。",
+      "match_ratio": 1.0
+    }
+  ]
+}

@@ -18,7 +18,7 @@ log = logging.getLogger("publish")
 PROJ_ROOT = Path(__file__).resolve().parent.parent
 
 # macOS 系统字体（封面渲染）
-FONT_ZH = "/System/Library/Fonts/PingFang.ttc"
+FONT_ZH = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 FONT_EN = "/System/Library/Fonts/Helvetica.ttc"
 
 
@@ -37,7 +37,7 @@ def _load_hero_image(ep_dir: Path, manifest: dict):
 
 
 def make_cover(ep_dir: Path, project: dict, headline: str, sub_line: str,
-               manifest: dict, out_path: Path) -> Path:
+               manifest: dict, out_path: Path, tagline: str | None = None) -> Path:
     """品牌模板封面：1080×1920"""
     from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
@@ -84,6 +84,17 @@ def make_cover(ep_dir: Path, project: dict, headline: str, sub_line: str,
     for line in lines:
         center(line, y, f_mid, "#f2f5f9")
         y += 140
+    # 周数 + 该周日期范围（用户要求：封面中部标注第几周与覆盖日期）
+    if tagline:
+        center(tagline, y + 50, font(54, zh=True), "#cbd5e1")
+    try:
+        from datetime import date as _date
+        ws = _date.fromisoformat(project["week_start"])
+        we = _date.fromisoformat(project["week_end"])
+        week_line = f"第 {we.isocalendar().week} 周 · {ws.month}.{ws.day} — {we.month}.{we.day}"
+        center(week_line, y + 170, font(46, zh=True), "#4d9fff")
+    except Exception:  # noqa: BLE001
+        pass
     center(sub_line, H - 280, font(44), "#cbd5e1")            # 底部 VOL·WEEK
     draw.rectangle([(0, H - 12), (W, H)], fill="#3b82f6")     # 品牌色底条
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -105,10 +116,15 @@ def run_publish(ep_dir: Path) -> dict:
         pub = ep_dir / "publish" / lang
         pub.mkdir(parents=True, exist_ok=True)
 
-        headline = selected["theme"]["headline"] if lang == "en" else \
-            selected["theme"].get("one_liner") or selected["theme"]["headline"]
+        headline = selected["theme"]["headline"]
+        # 中文封面附加一句短主张（取 one_liner 破折号后的结论短句，≤16 字）
+        tagline = None
+        if lang == "zh" and selected["theme"].get("one_liner"):
+            tail = selected["theme"]["one_liner"].split("——")[-1]
+            if len(tail) <= 18:
+                tagline = tail
         cover = make_cover(ep_dir, project, headline, sub_line, manifest,
-                           pub / "cover.png")
+                           pub / "cover.png", tagline=tagline)
 
         # sources.md（来源清单——人工审核逐条核对）
         lines = [f"# Sources · {project['iso_week']} ({lang})\n"]
